@@ -22,14 +22,20 @@ async function main(){
       const context=AeroCalculatorBridge.contextFor('ICN','NRT');
       return AeroCalculatorPlatform.getRows(context,{airline:'all',baseMonth:'2026-11',targetMonth:'2026-12'}).map(r=>({code:r.code,base:r.base,target:r.target,comparison:r.comparison}));
     });
-    assert.deepEqual(december.filter(r=>r.target).map(r=>r.code).sort(),['BX','KE','LJ','OZ','ZE'],'only the five verified December notices enter the calculator');
+    assert.deepEqual(december.filter(r=>r.target).map(r=>r.code).sort(),['7C','BX','KE','LJ','OZ','TW','ZE'],'only the seven verified December notices enter the calculator');
+    const decemberTW=december.find(r=>r.code==='TW');assert.equal(decemberTW.base.amount,76000);assert.equal(decemberTW.target.amount,69600);assert.equal(decemberTW.target.currency,'KRW');assert.equal(decemberTW.comparison.valid,true);assert.equal(decemberTW.comparison.difference,-6400);assert.equal(decemberTW.target.effectiveTo,'2026-12-31');
+    const jejuCases=[['ICN','PVG',43,40],['PUS','KIX',43,40],['ICN','KIX',54,51],['PUS','CRK',66,61],['ICN','CRK',79,73],['PUS','GUM',79,73],['ICN','GUM',89,82],['ICN','SIN',103,95]];
+    for(const [origin,destination,previous,next] of jejuCases){
+      const result=await page.evaluate(({origin,destination})=>{const c=AeroCalculatorBridge.contextFor(origin,destination);const base=AeroCalculatorPlatform.recordFor(c,'7C','2026-11'),target=AeroCalculatorPlatform.recordFor(c,'7C','2026-12');return{base,target,comparison:AeroCalculatorCore.compare(base,target)};},{origin,destination});
+      assert.equal(result.base.amount,previous,'7C November '+origin+'-'+destination);assert.equal(result.target.amount,next,'7C December '+origin+'-'+destination);assert.equal(result.target.currency,'USD');assert.equal(result.comparison.valid,true);assert.equal(result.comparison.difference,next-previous);
+    }
     for(const [code,oldAmount,newAmount]of [['LJ',54,50],['ZE',54,51]]){const row=december.find(r=>r.code===code);assert.equal(row.base.amount,oldAmount);assert.equal(row.target.amount,newAmount);assert.equal(row.target.currency,'USD');assert.equal(row.comparison.valid,true);assert.equal(row.comparison.difference,newAmount-oldAmount);}
     const decemberBX=december.find(r=>r.code==='BX');assert.equal(decemberBX.target.currency,'USD');assert.equal(decemberBX.base.amount,77);assert.equal(decemberBX.target.amount,71);assert.equal(decemberBX.comparison.valid,true);assert.equal(decemberBX.comparison.difference,-6);assert.equal(decemberBX.target.effectiveTo,'2026-12-31');
     const decemberKE=december.find(r=>r.code==='KE'),decemberOZ=december.find(r=>r.code==='OZ');
     assert.equal(decemberKE.base.amount,76000);assert.equal(decemberKE.target.amount,69500);assert.equal(decemberKE.comparison.difference,-6500);assert.equal(decemberKE.comparison.valid,true);
     assert.equal(decemberOZ.base.amount,92200);assert.equal(decemberOZ.target.amount,84300);assert.equal(decemberOZ.comparison.difference,-7900);assert.equal(decemberOZ.comparison.valid,true);
     assert.equal(decemberKE.target.effectiveTo,'2026-12-31');assert.equal(decemberOZ.target.effectiveFrom,'2026-12-01');assert.equal(decemberOZ.target.effectiveTo,'2026-12-16','Asiana is never expanded to a whole-month rate');
-    for(const result of december.filter(r=>!['BX','KE','LJ','OZ','ZE'].includes(r.code))){assert.equal(result.target,null);assert.equal(result.comparison.valid,false);}
+    for(const result of december.filter(r=>!['7C','BX','KE','LJ','OZ','TW','ZE'].includes(r.code))){assert.equal(result.target,null);assert.equal(result.comparison.valid,false);}
     assert.equal(await page.locator('#savingBestJune').innerText(),'KRW 69,500 / USD 50','December minima stay separate by original currency');
     for(const language of ['ko','en','ja','zh','fr','de']){
       await page.evaluate(language=>{setCurrentLang(language);applyLanguage();AeroCalculatorBridge.update();},language);
@@ -67,7 +73,8 @@ async function main(){
     await page.selectOption('#savingAirlineFilter','KE');await page.locator('#savingTargetMonth').fill('2027-01');assert(!(await row.innerText()).includes('KRW 76,000'));assert((await row.innerText()).includes('확인 중'));assert(!(await row.innerText()).includes('KRW 0'));
     await page.locator('#savingTargetMonth').fill('2026-11');await route('PUS','NRT');await page.selectOption('#savingAirlineFilter','BX');const bx=await page.locator('tr[data-airline="BX"]').innerText();assert(bx.includes('USD 37'));assert(bx.includes('USD 43'));assert(bx.includes('+USD 6'));assert(bx.includes('+16.22%'));
     await route('PUS','UBN');const ubn=await page.locator('tr[data-airline="BX"]').innerText();assert(ubn.includes('USD 78'));assert(ubn.includes('USD 90'));assert(ubn.includes('+USD 12'));assert((await page.locator('#calculatorAssumption').innerText()).includes('현재 운항일'));
-    assert.equal(await page.evaluate(()=>SAVING_DESTINATIONS.some(r=>r.code==='CJU-UBN'||r.code==='ICN-UBN')),false,'no unsubstantiated UBN departure is added');
+    assert.equal(await page.evaluate(()=>SAVING_DESTINATIONS.some(r=>(r.code==='CJU-UBN'||r.code==='ICN-UBN')&&r.airlines.includes('BX'))),false,'BX UBN applicability remains restricted to the reviewed PUS origin');
+    assert.equal(await page.evaluate(()=>SAVING_DESTINATIONS.some(r=>r.code==='ICN-UBN'&&r.airlines.includes('TW'))),true,'the separately reviewed TW December ICN-UBN route remains available');
     await page.setViewportSize({width:390,height:844});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);assert(await page.locator('tr[data-airline="BX"]').isVisible());
     const out=path.join(root,'tmp','platform-verification');fs.mkdirSync(out,{recursive:true});await page.screenshot({path:path.join(out,'calculator-comparison-mobile.png'),fullPage:true});
     await page.evaluate(()=>{document.getElementById('savingOrigin').value='';document.getElementById('savingDestination').value='';});await page.locator('#savingCalcBtn').click();assert.equal(await page.locator('#savingTableWrap').getAttribute('data-result-status'),'no_result');assert.equal(await page.evaluate(()=>dataLayer.filter(x=>x[0]==='event'&&x[1]==='route_no_result').length),1);

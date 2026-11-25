@@ -1,0 +1,2584 @@
+{
+  "reviewedAt": "2026-11-19T06:50:02.498Z",
+  "scope": "User-requested afternoon TW notice addition; morning09:00 market cutoff and source archive preserved",
+  "sources": [
+    {
+      "airline": "TW",
+      "url": "https://www.trinityairways.com/app/customerCenter/notice/retrieve/12752",
+      "publishedDate": "2026-11-19",
+      "publishedAt": null,
+      "publishedAtDisplay": "2026-11-19 09:03",
+      "publicationTimezoneExplicit": false,
+      "publicationTimePrecision": "minute_timezone_unspecified",
+      "collectedAt": "2026-11-19T06:50:02.246Z",
+      "sourceVerifiedAt": "2026-11-19T06:50:02.498Z",
+      "bands": [
+        "0~599 mi",
+        "600~1,199 mi",
+        "1,200~1,799 mi",
+        "1,800~2,399 mi",
+        "2,400~3,999 mi",
+        "4,000~4,999 mi",
+        "5,000+ mi"
+      ],
+      "originalDistanceLabels": [
+        "~ 600 미만",
+        "600 ~ 1,200 미만",
+        "1,200 ~ 1,800 미만",
+        "1,800 ~ 2,400 미만",
+        "2,400 ~ 4,000 미만",
+        "4,000 ~ 5,000 미만",
+        "5,000 이상"
+      ],
+      "amounts": [
+        40100,
+        69600,
+        86900,
+        112400,
+        121700,
+        null,
+        272900
+      ],
+      "november": [
+        43400,
+        76000,
+        95000,
+        123500,
+        133000,
+        null,
+        299800
+      ],
+      "majorRoutesKo": [
+        "인천-후쿠오카; 대구-후쿠오카; 청주-후쿠오카; 부산-후쿠오카; 제주-후쿠오카; 인천-사가; 대구-사가; 부산-사가; 인천-오이타; 부산-오이타; 인천-구마모토; 대구-구마모토; 인천-오사카; 대구-오사카; 부산-오사카; 제주-오사카; 청주-오사카; 인천-가고시마; 제주-나고야; 인천-고베; 인천-칭다오; 인천-지난; 인천-선양; 대구-옌지; 청주-옌지; 인천-다싱; 인천-린이",
+        "인천-나고야; 인천-오키나와; 대구-오키나와; 인천-나리타; 대구-나리타; 제주-나리타; 부산-나리타; 인천-삿포로; 대구-삿포로; 부산-삿포로; 인천-아사히가와; 청주-아사히카와; 김포-타이베이(송산); 대구-타이베이(타오위안); 부산-타이베이(타오위안); 제주-타이베이(타오위안); 청주-타이베이(타오위안); 인천-타이중; 부산-타이중; 인천-가오슝; 김포-가오슝; 부산-가오슝; 제주-가오슝; 인천-원저우; 인천-우한; 대구-장자제; 양양-옌지; 인천-윈청; 인천-하이라얼; 대구-후허하오터; 제주-홍콩; 제주-마카오",
+        "인천-홍콩; 대구-홍콩; 부산-홍콩; 인천-마카오; 인천-산야; 부산-산야; 인천-하이커우; 제주-난닝; 인천-하노이; 대구-하노이; 부산-하노이; 대구-세부; 인천-칼리보; 대구-칼리보; 인천-클락; 대구-클락; 인천-울란바토르; 대구-울란바토르; 청주-울란바토르",
+        "인천-괌; 대구-괌; 인천-사이판; 인천-방콕(수완나품/돈므앙); 대구-방콕(수완나품); 청주-방콕; 인천-치앙마이; 대구-치앙마이; 부산-치앙마이; 인천-비엔티안; 대구-비엔티안; 부산-비엔티안; 인천-호치민; 인천-다낭; 대구-다낭; 부산-다낭; 청주-다낭; 인천-나트랑; 대구-나트랑; 청주-나트랑; 부산-나트랑; 인천-푸꾸옥; 인천-세부; 인천-코타키나발루; 대구-코타키나발루; 부산-코타키나발루; 인천-씨엠립",
+        "인천-푸켓; 인천-싱가포르; 제주-싱가포르; 청주-발리; 인천-자카르타; 인천-비슈케크; 인천-타슈켄트",
+        "",
+        "인천-시드니; 인천-자그레브; 인천-바르셀로나; 인천-로마; 인천-파리; 인천-프랑크푸르트; 인천-밴쿠버"
+      ],
+      "originalRoutesKo": [
+        [
+          "인천-후쿠오카",
+          "대구-후쿠오카",
+          "청주-후쿠오카",
+          "부산-후쿠오카",
+          "제주-후쿠오카",
+          "인천-사가",
+          "대구-사가",
+          "부산-사가",
+          "인천-오이타",
+          "부산-오이타",
+          "인천-구마모토",
+          "대구-구마모토",
+          "인천-오사카",
+          "대구-오사카",
+          "부산-오사카",
+          "제주-오사카",
+          "청주-오사카",
+          "인천-가고시마",
+          "제주-나고야",
+          "인천-고베",
+          "인천-칭다오",
+          "인천-지난",
+          "인천-선양",
+          "대구-옌지",
+          "청주-옌지",
+          "인천-다싱",
+          "인천-린이"
+        ],
+        [
+          "인천-나고야",
+          "인천-오키나와",
+          "대구-오키나와",
+          "인천-나리타",
+          "대구-나리타",
+          "제주-나리타",
+          "부산-나리타",
+          "인천-삿포로",
+          "대구-삿포로",
+          "부산-삿포로",
+          "인천-아사히가와",
+          "청주-아사히카와",
+          "김포-타이베이(송산)",
+          "대구-타이베이(타오위안)",
+          "부산-타이베이(타오위안)",
+          "제주-타이베이(타오위안)",
+          "청주-타이베이(타오위안)",
+          "인천-타이중",
+          "부산-타이중",
+          "인천-가오슝",
+          "김포-가오슝",
+          "부산-가오슝",
+          "제주-가오슝",
+          "인천-원저우",
+          "인천-우한",
+          "대구-장자제",
+          "양양-옌지",
+          "인천-윈청",
+          "인천-하이라얼",
+          "대구-후허하오터",
+          "제주-홍콩",
+          "제주-마카오"
+        ],
+        [
+          "인천-홍콩",
+          "대구-홍콩",
+          "부산-홍콩",
+          "인천-마카오",
+          "인천-산야",
+          "부산-산야",
+          "인천-하이커우",
+          "제주-난닝",
+          "인천-하노이",
+          "대구-하노이",
+          "부산-하노이",
+          "대구-세부",
+          "인천-칼리보",
+          "대구-칼리보",
+          "인천-클락",
+          "대구-클락",
+          "인천-울란바토르",
+          "대구-울란바토르",
+          "청주-울란바토르"
+        ],
+        [
+          "인천-괌",
+          "대구-괌",
+          "인천-사이판",
+          "인천-방콕(수완나품/돈므앙)",
+          "대구-방콕(수완나품)",
+          "청주-방콕",
+          "인천-치앙마이",
+          "대구-치앙마이",
+          "부산-치앙마이",
+          "인천-비엔티안",
+          "대구-비엔티안",
+          "부산-비엔티안",
+          "인천-호치민",
+          "인천-다낭",
+          "대구-다낭",
+          "부산-다낭",
+          "청주-다낭",
+          "인천-나트랑",
+          "대구-나트랑",
+          "청주-나트랑",
+          "부산-나트랑",
+          "인천-푸꾸옥",
+          "인천-세부",
+          "인천-코타키나발루",
+          "대구-코타키나발루",
+          "부산-코타키나발루",
+          "인천-씨엠립"
+        ],
+        [
+          "인천-푸켓",
+          "인천-싱가포르",
+          "제주-싱가포르",
+          "청주-발리",
+          "인천-자카르타",
+          "인천-비슈케크",
+          "인천-타슈켄트"
+        ],
+        [],
+        [
+          "인천-시드니",
+          "인천-자그레브",
+          "인천-바르셀로나",
+          "인천-로마",
+          "인천-파리",
+          "인천-프랑크푸르트",
+          "인천-밴쿠버"
+        ]
+      ],
+      "routesByGroup": [
+        [
+          "ICN-FUK",
+          "TAE-FUK",
+          "CJJ-FUK",
+          "PUS-FUK",
+          "CJU-FUK",
+          "ICN-HSG",
+          "TAE-HSG",
+          "PUS-HSG",
+          "ICN-OIT",
+          "PUS-OIT",
+          "ICN-KMJ",
+          "TAE-KMJ",
+          "ICN-KIX",
+          "TAE-KIX",
+          "PUS-KIX",
+          "CJU-KIX",
+          "CJJ-KIX",
+          "ICN-KOJ",
+          "CJU-NGO",
+          "ICN-UKB",
+          "ICN-TAO",
+          "ICN-TNA",
+          "ICN-SHE",
+          "TAE-YNJ",
+          "CJJ-YNJ"
+        ],
+        [
+          "ICN-NGO",
+          "ICN-OKA",
+          "TAE-OKA",
+          "ICN-NRT",
+          "TAE-NRT",
+          "CJU-NRT",
+          "PUS-NRT",
+          "ICN-CTS",
+          "TAE-CTS",
+          "PUS-CTS",
+          "ICN-AKJ",
+          "CJJ-AKJ",
+          "GMP-TSA",
+          "TAE-TPE",
+          "PUS-TPE",
+          "CJU-TPE",
+          "CJJ-TPE",
+          "ICN-RMQ",
+          "PUS-RMQ",
+          "ICN-KHH",
+          "GMP-KHH",
+          "PUS-KHH",
+          "CJU-KHH",
+          "TAE-DYG",
+          "TAE-HET",
+          "CJU-HKG",
+          "CJU-MFM"
+        ],
+        [
+          "ICN-HKG",
+          "TAE-HKG",
+          "PUS-HKG",
+          "ICN-MFM",
+          "ICN-SYX",
+          "PUS-SYX",
+          "ICN-HAK",
+          "ICN-HAN",
+          "TAE-HAN",
+          "PUS-HAN",
+          "TAE-CEB",
+          "ICN-KLO",
+          "TAE-KLO",
+          "ICN-CRK",
+          "TAE-CRK",
+          "ICN-UBN",
+          "TAE-UBN",
+          "CJJ-UBN"
+        ],
+        [
+          "ICN-GUM",
+          "TAE-GUM",
+          "ICN-SPN",
+          "ICN-BKK",
+          "ICN-DMK",
+          "TAE-BKK",
+          "ICN-CNX",
+          "TAE-CNX",
+          "PUS-CNX",
+          "ICN-VTE",
+          "TAE-VTE",
+          "PUS-VTE",
+          "ICN-SGN",
+          "ICN-DAD",
+          "TAE-DAD",
+          "PUS-DAD",
+          "CJJ-DAD",
+          "ICN-CXR",
+          "TAE-CXR",
+          "CJJ-CXR",
+          "PUS-CXR",
+          "ICN-PQC",
+          "ICN-CEB",
+          "ICN-BKI",
+          "TAE-BKI",
+          "PUS-BKI",
+          "ICN-SAI"
+        ],
+        [
+          "ICN-HKT",
+          "ICN-SIN",
+          "CJU-SIN",
+          "CJJ-DPS",
+          "ICN-CGK",
+          "ICN-BSZ",
+          "ICN-TAS"
+        ],
+        [],
+        [
+          "ICN-SYD",
+          "ICN-ZAG",
+          "ICN-BCN",
+          "ICN-FCO",
+          "ICN-CDG",
+          "ICN-FRA",
+          "ICN-YVR"
+        ]
+      ],
+      "currency": "KRW",
+      "direction": "one_way",
+      "departureCountry": "KR",
+      "ticketingStart": "2026-12-01",
+      "ticketingEnd": "2026-12-31",
+      "rawFiles": [
+        {
+          "path": "artifacts/review-verification/december-tw-nov19/TW_202612_official_notice.html",
+          "sha256": "61f0cd3060de76a4b8f822b598fc84eaf62101b1da375f42820ce86b8c9ddf81",
+          "bytes": 90507
+        }
+      ],
+      "conditions": {
+        "allPaidAndFreeTickets": true,
+        "exemption": {
+          "type": "infant",
+          "ageLessThanYears": 2,
+          "occupiesSeat": false
+        },
+        "originBased": true,
+        "afterPurchaseSurchargeIncreaseAdditionalCollection": false,
+        "afterPurchaseSurchargeDecreaseRefund": false,
+        "currencyConversionStatement": "USD-denominated surcharge converted to KRW using average FX over the same reference fuel-price calculation period",
+        "publishedUsdAmounts": null,
+        "publishedPeriodAverageFx": null,
+        "publishedOfficialMopsMean": null,
+        "roundTripAmount": null,
+        "roundTripCaveat": "Only one-way table published; no universal doubling rule established.",
+        "routeTableCaveat": "Literal listed Korean route names retained, including Incheon Bangkok both Suvarnabhumi/DonMueang and CheongjuBangkok airport unspecified; no unverified IATA mapping added."
+      },
+      "sourceCaveats": [
+        {
+          "kind": "stale_table_caption",
+          "text": "First fare-table caption says2026년11월, but article title and explicit period12/1–31 say December2026. Preserve original; do not rewrite source."
+        },
+        {
+          "kind": "missing_group6",
+          "text": "Group6 4000–5000mi shows dash in both amount and route tables. Preserve null, never0."
+        },
+        {
+          "kind": "publication_timezone",
+          "text": "09:03 published local minute appears on officialKorean page; timezone and exactseconds are not printed."
+        }
+      ],
+      "routeMapping": {
+        "sourceUrl": "https://www.trinityairways.com/app/customerCenter/notice/retrieve/12752",
+        "sourceSha256": "61f0cd3060de76a4b8f822b598fc84eaf62101b1da375f42820ce86b8c9ddf81",
+        "sourceVerifiedAt": "2026-11-19T06:50:02.498Z",
+        "createdAt": "2026-11-19T06:55:14.062Z",
+        "basis": "119 source route literals preserved. Existing repository name/code dictionaries are supplemented by independently retrieved official airline or airport-operator sources for ambiguous or missing airport identities. Explicit notice route groups determine prices, never distance or old route bands.",
+        "sourceLiteralRouteCount": 119,
+        "resolvedLiteralCount": 110,
+        "partiallyResolvedLiteralCount": 0,
+        "unresolvedLiteralCount": 9,
+        "resolvedIataRouteCount": 111,
+        "distinctIataAirportCount": 62,
+        "routesByGroup": [
+          [
+            "ICN-FUK",
+            "TAE-FUK",
+            "CJJ-FUK",
+            "PUS-FUK",
+            "CJU-FUK",
+            "ICN-HSG",
+            "TAE-HSG",
+            "PUS-HSG",
+            "ICN-OIT",
+            "PUS-OIT",
+            "ICN-KMJ",
+            "TAE-KMJ",
+            "ICN-KIX",
+            "TAE-KIX",
+            "PUS-KIX",
+            "CJU-KIX",
+            "CJJ-KIX",
+            "ICN-KOJ",
+            "CJU-NGO",
+            "ICN-UKB",
+            "ICN-TAO",
+            "ICN-TNA",
+            "ICN-SHE",
+            "TAE-YNJ",
+            "CJJ-YNJ"
+          ],
+          [
+            "ICN-NGO",
+            "ICN-OKA",
+            "TAE-OKA",
+            "ICN-NRT",
+            "TAE-NRT",
+            "CJU-NRT",
+            "PUS-NRT",
+            "ICN-CTS",
+            "TAE-CTS",
+            "PUS-CTS",
+            "ICN-AKJ",
+            "CJJ-AKJ",
+            "GMP-TSA",
+            "TAE-TPE",
+            "PUS-TPE",
+            "CJU-TPE",
+            "CJJ-TPE",
+            "ICN-RMQ",
+            "PUS-RMQ",
+            "ICN-KHH",
+            "GMP-KHH",
+            "PUS-KHH",
+            "CJU-KHH",
+            "TAE-DYG",
+            "TAE-HET",
+            "CJU-HKG",
+            "CJU-MFM"
+          ],
+          [
+            "ICN-HKG",
+            "TAE-HKG",
+            "PUS-HKG",
+            "ICN-MFM",
+            "ICN-SYX",
+            "PUS-SYX",
+            "ICN-HAK",
+            "ICN-HAN",
+            "TAE-HAN",
+            "PUS-HAN",
+            "TAE-CEB",
+            "ICN-KLO",
+            "TAE-KLO",
+            "ICN-CRK",
+            "TAE-CRK",
+            "ICN-UBN",
+            "TAE-UBN",
+            "CJJ-UBN"
+          ],
+          [
+            "ICN-GUM",
+            "TAE-GUM",
+            "ICN-SPN",
+            "ICN-BKK",
+            "ICN-DMK",
+            "TAE-BKK",
+            "ICN-CNX",
+            "TAE-CNX",
+            "PUS-CNX",
+            "ICN-VTE",
+            "TAE-VTE",
+            "PUS-VTE",
+            "ICN-SGN",
+            "ICN-DAD",
+            "TAE-DAD",
+            "PUS-DAD",
+            "CJJ-DAD",
+            "ICN-CXR",
+            "TAE-CXR",
+            "CJJ-CXR",
+            "PUS-CXR",
+            "ICN-PQC",
+            "ICN-CEB",
+            "ICN-BKI",
+            "TAE-BKI",
+            "PUS-BKI",
+            "ICN-SAI"
+          ],
+          [
+            "ICN-HKT",
+            "ICN-SIN",
+            "CJU-SIN",
+            "CJJ-DPS",
+            "ICN-CGK",
+            "ICN-BSZ",
+            "ICN-TAS"
+          ],
+          [],
+          [
+            "ICN-SYD",
+            "ICN-ZAG",
+            "ICN-BCN",
+            "ICN-FCO",
+            "ICN-CDG",
+            "ICN-FRA",
+            "ICN-YVR"
+          ]
+        ],
+        "sourceAmountsByGroup": [
+          40100,
+          69600,
+          86900,
+          112400,
+          121700,
+          null,
+          272900
+        ],
+        "unresolved": [
+          {
+            "group": 1,
+            "literal": "인천-다싱",
+            "status": "unresolved",
+            "reason": "No existing Korean dictionary binding for다싱; do not substitutePEK(베이징)."
+          },
+          {
+            "group": 1,
+            "literal": "인천-린이",
+            "status": "unresolved",
+            "reason": "No existing Korean dictionary binding for린이."
+          },
+          {
+            "group": 2,
+            "literal": "인천-원저우",
+            "status": "unresolved",
+            "reason": "No existing Korean dictionary binding for원저우."
+          },
+          {
+            "group": 2,
+            "literal": "인천-우한",
+            "status": "unresolved",
+            "reason": "WUH appears as route-feed code but no Korean label binding; routefeed alone is not an authoritative name-code dictionary."
+          },
+          {
+            "group": 2,
+            "literal": "양양-옌지",
+            "status": "unresolved",
+            "reason": "Origin Korean label missing from existingdictionary; KR_AIRPORT_CODES containsYNY but does not by itself establish양양 binding."
+          },
+          {
+            "group": 2,
+            "literal": "인천-윈청",
+            "status": "unresolved",
+            "reason": "No existing Korean dictionary binding for윈청."
+          },
+          {
+            "group": 2,
+            "literal": "인천-하이라얼",
+            "status": "unresolved",
+            "reason": "No existing Korean dictionary binding for하이라얼."
+          },
+          {
+            "group": 3,
+            "literal": "제주-난닝",
+            "status": "unresolved",
+            "reason": "No existing Korean dictionary binding for난닝."
+          },
+          {
+            "group": 4,
+            "literal": "청주-방콕",
+            "status": "unresolved",
+            "reason": "Source청주-방콕 does not name airport; legacyCJJ-BKK alone cannot distinguishSuvarnabhumi/DonMueang.",
+            "candidateCodes": [
+              "BKK",
+              "DMK"
+            ]
+          }
+        ],
+        "decisions": [
+          {
+            "group": 1,
+            "literal": "인천-후쿠오카",
+            "status": "resolved",
+            "route": "ICN-FUK",
+            "basis": {
+              "code": "FUK",
+              "basis": "Existing Korean airport label or keyword matches source name",
+              "files": [
+                "public/_shared.js",
+                "public/fuel-surcharge-calculator.html"
+              ]
+            }
+          },
+          {
+            "group": 1,
+            "literal": "대구-후쿠오카",
+            "status": "resolved",
+            "route": "TAE-FUK",
+            "basis": {
+              "code": "FUK",
+              "basis": "Existing Korean airport label or keyword matches source name",
+              "files": [
+                "public/_shared.js",
+                "public/fuel-surcharge-calculator.html"
+              ]
+            }
+          },
+          {
+            "group": 1,
+            "literal": "청주-후쿠오카",
+            "status": "resolved",
+            "route": "CJJ-FUK",
+            "basis": {
+              "code": "FUK",
+              "basis": "Existing Korean airport label or keyword matches source name",
+              "files": [
+                "public/_shared.js",
+                "public/fuel-surcharge-calculator.html"
+              ]
+            }
+          },
+          {
+            "group": 1,
+            "literal": "부산-후쿠오카",
+            "status": "resolved",
+            "route": "PUS-FUK",
+            "basis": {
+              "code": "FUK",
+              "basis": "Existing Korean airport label or keyword matches source name",
+              "files": [
+                "public/_shared.js",
+                "public/fuel-surcharge-calculator.html"
+              ]
+            }
+          },
+          {
+            "group": 1,
+            "literal": "제주-후쿠오카",
+            "status": "resolved",
+            "route": "CJU-FUK",
+            "basis": {
+              "code": "FUK",
+              "basis": "Existing Korean airport label or keyword matches source name",
+              "files": [
+                "public/_shared.js",
+                "public/fuel-surcharge-calculator.html"
+              ]
+            }
+          },
+          {
+            "group": 1,
+            "literal": "인천-사가",
+            "status": "resolved",
+            "route": "ICN-HSG",
+            "basis": {
+              "code": "HSG",
+              "basis": "TW official May 2026 promotion explicitly pairs ICN 인천 and HSG 사가. Only airport-name/code identity is reused; prices and availability are not reused.",
+              "officialSources": [
+                {
+                  "id": "TW-HSG",
+                  "url": "https://www.trinityairways.com/app/promotion/event/retrieve/%2BknUZPs4V8rUE83m8PUw7A%3D%3D/being/n",
+                  "originalHtmlSha256": "d0a2849496f299e90b169a03ed8d10af810d6b951db3ffe916e2102124ea6a85",
+                  "checkedAt": "2026-11-19T06:57:17.609Z",
+                  "savedHtml": "airport-identity/TW-HSG.html"
+                }
+              ]
+            }
+          },
+          {
+            "group": 1,
+            "literal": "대구-사가",
+            "status": "resolved",
+            "route": "TAE-HSG",
+            "basis": {
+              "code": "HSG",
+              "basis": "TW official May 2026 promotion explicitly pairs ICN 인천 and HSG 사가. Only airport-name/code identity is reused; prices and availability are not reused.",
+              "officialSources": [
+                {
+                  "id": "TW-HSG",
+                  "url": "https://www.trinityairways.com/app/promotion/event/retrieve/%2BknUZPs4V8rUE83m8PUw7A%3D%3D/being/n",
+                  "originalHtmlSha256": "d0a2849496f299e90b169a03ed8d10af810d6b951db3ffe916e2102124ea6a85",
+                  "checkedAt": "2026-11-19T06:57:17.609Z",
+                  "savedHtml": "airport-identity/TW-HSG.html"
+                }
+              ]
+            }
+          },
+          {
+            "group": 1,
+            "literal": "부산-사가",
+            "status": "resolved",
+            "route": "PUS-HSG",
+            "basis": {
+              "code": "HSG",
+              "basis": "TW official May 2026 promotion explicitly pairs ICN 인천 and HSG 사가. Only airport-name/code identity is reused; prices and availability are not reused.",
+              "officialSources": [
+                {
+                  "id": "TW-HSG",
+                  "url": "https://www.trinityairways.com/app/promotion/event/retrieve/%2BknUZPs4V8rUE83m8PUw7A%3D%3D/being/n",
+                  "originalHtmlSha256": "d0a2849496f299e90b169a03ed8d10af810d6b951db3ffe916e2102124ea6a85",
+                  "checkedAt": "2026-11-19T06:57:17.609Z",
+                  "savedHtml": "airport-identity/TW-HSG.html"
+                }
+              ]
+            }
+          },
+          {
+            "group": 1,
+            "literal": "인천-오이타",
+            "status": "resolved",
+            "route": "ICN-OIT",
+            "basis": {
+              "code": "OIT",
+              "basis": "Existing Korean airport label or keyword matches source name",
+              "files": [
+                "public/_shared.js",
+                "public/fuel-surcharge-calculator.html"
+              ]
+            }
+          },
+          {
+            "group": 1,
+            "literal": "부산-오이타",
+            "status": "resolved",
+            "route": "PUS-OIT",
+            "basis": {
+              "code": "OIT",
+              "basis": "Existing Korean airport label or keyword matches source name",
+              "files": [
+                "public/_shared.js",
+                "public/fuel-surcharge-calculator.html"
+              ]
+            }
+          },
+          {
+            "group": 1,
+            "literal": "인천-구마모토",
+            "status": "resolved",
+            "route": "ICN-KMJ",
+            "basis": {
+              "code": "KMJ",
+              "basis": "Existing Korean airport label or keyword matches source name",
+              "files": [
+                "public/_shared.js",
+                "public/fuel-surcharge-calculator.html"
+              ]
+            }
+          },
+          {
+            "group": 1,
+            "literal": "대구-구마모토",
+            "status": "resolved",
+            "route": "TAE-KMJ",
+            "basis": {
+              "code": "KMJ",
+              "basis": "Existing Korean airport label or keyword matches source name",
+              "files": [
+                "public/_shared.js",
+                "public/fuel-surcharge-calculator.html"
+              ]
+            }
+          },
+          {
+            "group": 1,
+            "literal": "인천-오사카",
+            "status": "resolved",
+            "route": "ICN-KIX",
+            "basis": {
+              "code": "KIX",
+              "basis": "Existing Korean airport label or keyword matches source name",
+              "files": [
+                "public/_shared.js",
+                "public/fuel-surcharge-calculator.html"
+              ]
+            }
+          },
+          {
+            "group": 1,
+            "literal": "대구-오사카",
+            "status": "resolved",
+            "route": "TAE-KIX",
+            "basis": {
+              "code": "KIX",
+              "basis": "Existing Korean airport label or keyword matches source name",
+              "files": [
+                "public/_shared.js",
+                "public/fuel-surcharge-calculator.html"
+              ]
+            }
+          },
+          {
+            "group": 1,
+            "literal": "부산-오사카",
+            "status": "resolved",
+            "route": "PUS-KIX",
+            "basis": {
+              "code": "KIX",
+              "basis": "Existing Korean airport label or keyword matches source name",
+              "files": [
+                "public/_shared.js",
+                "public/fuel-surcharge-calculator.html"
+              ]
+            }
+          },
+          {
+            "group": 1,
+            "literal": "제주-오사카",
+            "status": "resolved",
+            "route": "CJU-KIX",
+            "basis": {
+              "code": "KIX",
+              "basis": "Existing Korean airport label or keyword matches source name",
+              "files": [
+                "public/_shared.js",
+                "public/fuel-surcharge-calculator.html"
+              ]
+            }
+          },
+          {
+            "group": 1,
+            "literal": "청주-오사카",
+            "status": "resolved",
+            "route": "CJJ-KIX",
+            "basis": {
+              "code": "KIX",
+              "basis": "Existing Korean airport label or keyword matches source name",
+              "files": [
+                "public/_shared.js",
+                "public/fuel-surcharge-calculator.html"
+              ]
+            }
+          },
+          {
+            "group": 1,
+            "literal": "인천-가고시마",
+            "status": "resolved",
+            "route": "ICN-KOJ",
+            "basis": {
+              "code": "KOJ",
+              "basis": "Existing Korean airport label or keyword matches source name",
+              "files": [
+                "public/_shared.js",
+                "public/fuel-surcharge-calculator.html"
+              ]
+            }
+          },
+          {
+            "group": 1,
+            "literal": "제주-나고야",
+            "status": "resolved",
+            "route": "CJU-NGO",
+            "basis": {
+              "code": "NGO",
+              "basis": "Existing Korean airport label or keyword matches source name",
+              "files": [
+                "public/_shared.js",
+                "public/fuel-surcharge-calculator.html"
+              ]
+            }
+          },
+          {
+            "group": 1,
+            "literal": "인천-고베",
+            "status": "resolved",
+            "route": "ICN-UKB",
+            "basis": {
+              "code": "UKB",
+              "basis": "Existing Korean airport label or keyword matches source name",
+              "files": [
+                "public/_shared.js",
+                "public/fuel-surcharge-calculator.html"
+              ]
+            }
+          },
+          {
+            "group": 1,
+            "literal": "인천-칭다오",
+            "status": "resolved",
+            "route": "ICN-TAO",
+            "basis": {
+              "code": "TAO",
+              "basis": "Existing Korean airport label or keyword matches source name",
+              "files": [
+                "public/_shared.js",
+                "public/fuel-surcharge-calculator.html"
+              ]
+            }
+          },
+          {
+            "group": 1,
+            "literal": "인천-지난",
+            "status": "resolved",
+            "route": "ICN-TNA",
+            "basis": {
+              "code": "TNA",
+              "basis": "Fresh TW route page explicitly pairs 서울/인천 ICN and 지난 TNA.",
+              "officialSources": [
+                {
+                  "id": "TW-current-routes",
+                  "url": "https://www.trinityairways.com/app/upcomingDeparture/route",
+                  "originalHtmlSha256": "4e420db83bcb9eb534d8394fe7ec99ded9fd69238e3c70decd5c0b12ea267e00",
+                  "checkedAt": "2026-11-19T06:57:17.450Z",
+                  "savedHtml": "airport-identity/TW-current-routes.html"
+                }
+              ]
+            }
+          },
+          {
+            "group": 1,
+            "literal": "인천-선양",
+            "status": "resolved",
+            "route": "ICN-SHE",
+            "basis": {
+              "code": "SHE",
+              "basis": "Existing Korean airport label or keyword matches source name",
+              "files": [
+                "public/_shared.js",
+                "public/fuel-surcharge-calculator.html"
+              ]
+            }
+          },
+          {
+            "group": 1,
+            "literal": "대구-옌지",
+            "status": "resolved",
+            "route": "TAE-YNJ",
+            "basis": {
+              "code": "YNJ",
+              "basis": "Existing Korean airport label or keyword matches source name",
+              "files": [
+                "public/_shared.js",
+                "public/fuel-surcharge-calculator.html"
+              ]
+            }
+          },
+          {
+            "group": 1,
+            "literal": "청주-옌지",
+            "status": "resolved",
+            "route": "CJJ-YNJ",
+            "basis": {
+              "code": "YNJ",
+              "basis": "Existing Korean airport label or keyword matches source name",
+              "files": [
+                "public/_shared.js",
+                "public/fuel-surcharge-calculator.html"
+              ]
+            }
+          },
+          {
+            "group": 1,
+            "literal": "인천-다싱",
+            "status": "unresolved",
+            "reason": "No existing Korean dictionary binding for다싱; do not substitutePEK(베이징)."
+          },
+          {
+            "group": 1,
+            "literal": "인천-린이",
+            "status": "unresolved",
+            "reason": "No existing Korean dictionary binding for린이."
+          },
+          {
+            "group": 2,
+            "literal": "인천-나고야",
+            "status": "resolved",
+            "route": "ICN-NGO",
+            "basis": {
+              "code": "NGO",
+              "basis": "Existing Korean airport label or keyword matches source name",
+              "files": [
+                "public/_shared.js",
+                "public/fuel-surcharge-calculator.html"
+              ]
+            }
+          },
+          {
+            "group": 2,
+            "literal": "인천-오키나와",
+            "status": "resolved",
+            "route": "ICN-OKA",
+            "basis": {
+              "code": "OKA",
+              "basis": "Existing Korean airport label or keyword matches source name",
+              "files": [
+                "public/_shared.js",
+                "public/fuel-surcharge-calculator.html"
+              ]
+            }
+          },
+          {
+            "group": 2,
+            "literal": "대구-오키나와",
+            "status": "resolved",
+            "route": "TAE-OKA",
+            "basis": {
+              "code": "OKA",
+              "basis": "Existing Korean airport label or keyword matches source name",
+              "files": [
+                "public/_shared.js",
+                "public/fuel-surcharge-calculator.html"
+              ]
+            }
+          },
+          {
+            "group": 2,
+            "literal": "인천-나리타",
+            "status": "resolved",
+            "route": "ICN-NRT",
+            "basis": {
+              "code": "NRT",
+              "basis": "Existing AIRPORT_KEYWORDS.NRT includes나리타; SAVING_AIRPORT_LABELS.NRT=도쿄/나리타",
+              "files": [
+                "public/_shared.js",
+                "public/fuel-surcharge-calculator.html"
+              ]
+            }
+          },
+          {
+            "group": 2,
+            "literal": "대구-나리타",
+            "status": "resolved",
+            "route": "TAE-NRT",
+            "basis": {
+              "code": "NRT",
+              "basis": "Existing AIRPORT_KEYWORDS.NRT includes나리타; SAVING_AIRPORT_LABELS.NRT=도쿄/나리타",
+              "files": [
+                "public/_shared.js",
+                "public/fuel-surcharge-calculator.html"
+              ]
+            }
+          },
+          {
+            "group": 2,
+            "literal": "제주-나리타",
+            "status": "resolved",
+            "route": "CJU-NRT",
+            "basis": {
+              "code": "NRT",
+              "basis": "Existing AIRPORT_KEYWORDS.NRT includes나리타; SAVING_AIRPORT_LABELS.NRT=도쿄/나리타",
+              "files": [
+                "public/_shared.js",
+                "public/fuel-surcharge-calculator.html"
+              ]
+            }
+          },
+          {
+            "group": 2,
+            "literal": "부산-나리타",
+            "status": "resolved",
+            "route": "PUS-NRT",
+            "basis": {
+              "code": "NRT",
+              "basis": "Existing AIRPORT_KEYWORDS.NRT includes나리타; SAVING_AIRPORT_LABELS.NRT=도쿄/나리타",
+              "files": [
+                "public/_shared.js",
+                "public/fuel-surcharge-calculator.html"
+              ]
+            }
+          },
+          {
+            "group": 2,
+            "literal": "인천-삿포로",
+            "status": "resolved",
+            "route": "ICN-CTS",
+            "basis": {
+              "code": "CTS",
+              "basis": "Existing Korean airport label or keyword matches source name",
+              "files": [
+                "public/_shared.js",
+                "public/fuel-surcharge-calculator.html"
+              ]
+            }
+          },
+          {
+            "group": 2,
+            "literal": "대구-삿포로",
+            "status": "resolved",
+            "route": "TAE-CTS",
+            "basis": {
+              "code": "CTS",
+              "basis": "Existing Korean airport label or keyword matches source name",
+              "files": [
+                "public/_shared.js",
+                "public/fuel-surcharge-calculator.html"
+              ]
+            }
+          },
+          {
+            "group": 2,
+            "literal": "부산-삿포로",
+            "status": "resolved",
+            "route": "PUS-CTS",
+            "basis": {
+              "code": "CTS",
+              "basis": "Existing Korean airport label or keyword matches source name",
+              "files": [
+                "public/_shared.js",
+                "public/fuel-surcharge-calculator.html"
+              ]
+            }
+          },
+          {
+            "group": 2,
+            "literal": "인천-아사히가와",
+            "status": "resolved",
+            "route": "ICN-AKJ",
+            "basis": {
+              "code": "AKJ",
+              "basis": "Orthographic variant of아사히카와; SAVING_AIRPORT_LABELS.AKJ exact city label and legacy ICN-AKJ route",
+              "files": [
+                "public/fuel-surcharge-calculator.html",
+                "public/index.html"
+              ]
+            }
+          },
+          {
+            "group": 2,
+            "literal": "청주-아사히카와",
+            "status": "resolved",
+            "route": "CJJ-AKJ",
+            "basis": {
+              "code": "AKJ",
+              "basis": "Exact SAVING_AIRPORT_LABELS.AKJ",
+              "files": [
+                "public/fuel-surcharge-calculator.html"
+              ]
+            }
+          },
+          {
+            "group": 2,
+            "literal": "김포-타이베이(송산)",
+            "status": "resolved",
+            "route": "GMP-TSA",
+            "basis": {
+              "code": "TSA",
+              "basis": "Explicit송산 in source; DecemberZE literal김포-송산 corresponds toGMP-TSA in samegroup",
+              "files": [
+                "public/december-notices.js"
+              ]
+            }
+          },
+          {
+            "group": 2,
+            "literal": "대구-타이베이(타오위안)",
+            "status": "resolved",
+            "route": "TAE-TPE",
+            "basis": {
+              "code": "TPE",
+              "basis": "Explicit타오위안 in source; DecemberLJ literal타이베이/타오위안 corresponds toICN/PUS/CJU-TPE in samegroup; existingTPE label타이베이",
+              "files": [
+                "public/december-notices.js",
+                "public/_shared.js"
+              ]
+            }
+          },
+          {
+            "group": 2,
+            "literal": "부산-타이베이(타오위안)",
+            "status": "resolved",
+            "route": "PUS-TPE",
+            "basis": {
+              "code": "TPE",
+              "basis": "Explicit타오위안 in source; DecemberLJ literal타이베이/타오위안 corresponds toICN/PUS/CJU-TPE in samegroup; existingTPE label타이베이",
+              "files": [
+                "public/december-notices.js",
+                "public/_shared.js"
+              ]
+            }
+          },
+          {
+            "group": 2,
+            "literal": "제주-타이베이(타오위안)",
+            "status": "resolved",
+            "route": "CJU-TPE",
+            "basis": {
+              "code": "TPE",
+              "basis": "Explicit타오위안 in source; DecemberLJ literal타이베이/타오위안 corresponds toICN/PUS/CJU-TPE in samegroup; existingTPE label타이베이",
+              "files": [
+                "public/december-notices.js",
+                "public/_shared.js"
+              ]
+            }
+          },
+          {
+            "group": 2,
+            "literal": "청주-타이베이(타오위안)",
+            "status": "resolved",
+            "route": "CJJ-TPE",
+            "basis": {
+              "code": "TPE",
+              "basis": "Explicit타오위안 in source; DecemberLJ literal타이베이/타오위안 corresponds toICN/PUS/CJU-TPE in samegroup; existingTPE label타이베이",
+              "files": [
+                "public/december-notices.js",
+                "public/_shared.js"
+              ]
+            }
+          },
+          {
+            "group": 2,
+            "literal": "인천-타이중",
+            "status": "resolved",
+            "route": "ICN-RMQ",
+            "basis": {
+              "code": "RMQ",
+              "basis": "Fresh TW route page explicitly pairs 타이중 and RMQ. Reject legacy TXG mapping for this international airport.",
+              "officialSources": [
+                {
+                  "id": "TW-current-routes",
+                  "url": "https://www.trinityairways.com/app/upcomingDeparture/route",
+                  "originalHtmlSha256": "4e420db83bcb9eb534d8394fe7ec99ded9fd69238e3c70decd5c0b12ea267e00",
+                  "checkedAt": "2026-11-19T06:57:17.450Z",
+                  "savedHtml": "airport-identity/TW-current-routes.html"
+                }
+              ]
+            }
+          },
+          {
+            "group": 2,
+            "literal": "부산-타이중",
+            "status": "resolved",
+            "route": "PUS-RMQ",
+            "basis": {
+              "code": "RMQ",
+              "basis": "Fresh TW route page explicitly pairs 타이중 and RMQ. Reject legacy TXG mapping for this international airport.",
+              "officialSources": [
+                {
+                  "id": "TW-current-routes",
+                  "url": "https://www.trinityairways.com/app/upcomingDeparture/route",
+                  "originalHtmlSha256": "4e420db83bcb9eb534d8394fe7ec99ded9fd69238e3c70decd5c0b12ea267e00",
+                  "checkedAt": "2026-11-19T06:57:17.450Z",
+                  "savedHtml": "airport-identity/TW-current-routes.html"
+                }
+              ]
+            }
+          },
+          {
+            "group": 2,
+            "literal": "인천-가오슝",
+            "status": "resolved",
+            "route": "ICN-KHH",
+            "basis": {
+              "code": "KHH",
+              "basis": "Existing Korean airport label or keyword matches source name",
+              "files": [
+                "public/_shared.js",
+                "public/fuel-surcharge-calculator.html"
+              ]
+            }
+          },
+          {
+            "group": 2,
+            "literal": "김포-가오슝",
+            "status": "resolved",
+            "route": "GMP-KHH",
+            "basis": {
+              "code": "KHH",
+              "basis": "Existing Korean airport label or keyword matches source name",
+              "files": [
+                "public/_shared.js",
+                "public/fuel-surcharge-calculator.html"
+              ]
+            }
+          },
+          {
+            "group": 2,
+            "literal": "부산-가오슝",
+            "status": "resolved",
+            "route": "PUS-KHH",
+            "basis": {
+              "code": "KHH",
+              "basis": "Existing Korean airport label or keyword matches source name",
+              "files": [
+                "public/_shared.js",
+                "public/fuel-surcharge-calculator.html"
+              ]
+            }
+          },
+          {
+            "group": 2,
+            "literal": "제주-가오슝",
+            "status": "resolved",
+            "route": "CJU-KHH",
+            "basis": {
+              "code": "KHH",
+              "basis": "Existing Korean airport label or keyword matches source name",
+              "files": [
+                "public/_shared.js",
+                "public/fuel-surcharge-calculator.html"
+              ]
+            }
+          },
+          {
+            "group": 2,
+            "literal": "인천-원저우",
+            "status": "unresolved",
+            "reason": "No existing Korean dictionary binding for원저우."
+          },
+          {
+            "group": 2,
+            "literal": "인천-우한",
+            "status": "unresolved",
+            "reason": "WUH appears as route-feed code but no Korean label binding; routefeed alone is not an authoritative name-code dictionary."
+          },
+          {
+            "group": 2,
+            "literal": "대구-장자제",
+            "status": "resolved",
+            "route": "TAE-DYG",
+            "basis": {
+              "code": "DYG",
+              "basis": "Existing Korean airport label or keyword matches source name",
+              "files": [
+                "public/_shared.js",
+                "public/fuel-surcharge-calculator.html"
+              ]
+            }
+          },
+          {
+            "group": 2,
+            "literal": "양양-옌지",
+            "status": "unresolved",
+            "reason": "Origin Korean label missing from existingdictionary; KR_AIRPORT_CODES containsYNY but does not by itself establish양양 binding."
+          },
+          {
+            "group": 2,
+            "literal": "인천-윈청",
+            "status": "unresolved",
+            "reason": "No existing Korean dictionary binding for윈청."
+          },
+          {
+            "group": 2,
+            "literal": "인천-하이라얼",
+            "status": "unresolved",
+            "reason": "No existing Korean dictionary binding for하이라얼."
+          },
+          {
+            "group": 2,
+            "literal": "대구-후허하오터",
+            "status": "resolved",
+            "route": "TAE-HET",
+            "basis": {
+              "code": "HET",
+              "basis": "DecemberZE samegroup literal인천-후허하오터 paired withICN-HET. Airport-code identity reused forTAE origin; no scheduled-flight claim.",
+              "files": [
+                "public/december-notices.js"
+              ]
+            }
+          },
+          {
+            "group": 2,
+            "literal": "제주-홍콩",
+            "status": "resolved",
+            "route": "CJU-HKG",
+            "basis": {
+              "code": "HKG",
+              "basis": "Existing Korean airport label or keyword matches source name",
+              "files": [
+                "public/_shared.js",
+                "public/fuel-surcharge-calculator.html"
+              ]
+            }
+          },
+          {
+            "group": 2,
+            "literal": "제주-마카오",
+            "status": "resolved",
+            "route": "CJU-MFM",
+            "basis": {
+              "code": "MFM",
+              "basis": "Existing Korean airport label or keyword matches source name",
+              "files": [
+                "public/_shared.js",
+                "public/fuel-surcharge-calculator.html"
+              ]
+            }
+          },
+          {
+            "group": 3,
+            "literal": "인천-홍콩",
+            "status": "resolved",
+            "route": "ICN-HKG",
+            "basis": {
+              "code": "HKG",
+              "basis": "Existing Korean airport label or keyword matches source name",
+              "files": [
+                "public/_shared.js",
+                "public/fuel-surcharge-calculator.html"
+              ]
+            }
+          },
+          {
+            "group": 3,
+            "literal": "대구-홍콩",
+            "status": "resolved",
+            "route": "TAE-HKG",
+            "basis": {
+              "code": "HKG",
+              "basis": "Existing Korean airport label or keyword matches source name",
+              "files": [
+                "public/_shared.js",
+                "public/fuel-surcharge-calculator.html"
+              ]
+            }
+          },
+          {
+            "group": 3,
+            "literal": "부산-홍콩",
+            "status": "resolved",
+            "route": "PUS-HKG",
+            "basis": {
+              "code": "HKG",
+              "basis": "Existing Korean airport label or keyword matches source name",
+              "files": [
+                "public/_shared.js",
+                "public/fuel-surcharge-calculator.html"
+              ]
+            }
+          },
+          {
+            "group": 3,
+            "literal": "인천-마카오",
+            "status": "resolved",
+            "route": "ICN-MFM",
+            "basis": {
+              "code": "MFM",
+              "basis": "Existing Korean airport label or keyword matches source name",
+              "files": [
+                "public/_shared.js",
+                "public/fuel-surcharge-calculator.html"
+              ]
+            }
+          },
+          {
+            "group": 3,
+            "literal": "인천-산야",
+            "status": "resolved",
+            "route": "ICN-SYX",
+            "basis": {
+              "code": "SYX",
+              "basis": "Orthographic variant of싼야; SAVING_AIRPORT_LABELS.SYX and AIRPORT_KEYWORDS.SYX include싼야/sanya",
+              "files": [
+                "public/_shared.js",
+                "public/fuel-surcharge-calculator.html"
+              ]
+            }
+          },
+          {
+            "group": 3,
+            "literal": "부산-산야",
+            "status": "resolved",
+            "route": "PUS-SYX",
+            "basis": {
+              "code": "SYX",
+              "basis": "Orthographic variant of싼야; SAVING_AIRPORT_LABELS.SYX and AIRPORT_KEYWORDS.SYX include싼야/sanya",
+              "files": [
+                "public/_shared.js",
+                "public/fuel-surcharge-calculator.html"
+              ]
+            }
+          },
+          {
+            "group": 3,
+            "literal": "인천-하이커우",
+            "status": "resolved",
+            "route": "ICN-HAK",
+            "basis": {
+              "code": "HAK",
+              "basis": "Exact SAVING_AIRPORT_LABELS.HAK",
+              "files": [
+                "public/fuel-surcharge-calculator.html"
+              ]
+            }
+          },
+          {
+            "group": 3,
+            "literal": "제주-난닝",
+            "status": "unresolved",
+            "reason": "No existing Korean dictionary binding for난닝."
+          },
+          {
+            "group": 3,
+            "literal": "인천-하노이",
+            "status": "resolved",
+            "route": "ICN-HAN",
+            "basis": {
+              "code": "HAN",
+              "basis": "Existing Korean airport label or keyword matches source name",
+              "files": [
+                "public/_shared.js",
+                "public/fuel-surcharge-calculator.html"
+              ]
+            }
+          },
+          {
+            "group": 3,
+            "literal": "대구-하노이",
+            "status": "resolved",
+            "route": "TAE-HAN",
+            "basis": {
+              "code": "HAN",
+              "basis": "Existing Korean airport label or keyword matches source name",
+              "files": [
+                "public/_shared.js",
+                "public/fuel-surcharge-calculator.html"
+              ]
+            }
+          },
+          {
+            "group": 3,
+            "literal": "부산-하노이",
+            "status": "resolved",
+            "route": "PUS-HAN",
+            "basis": {
+              "code": "HAN",
+              "basis": "Existing Korean airport label or keyword matches source name",
+              "files": [
+                "public/_shared.js",
+                "public/fuel-surcharge-calculator.html"
+              ]
+            }
+          },
+          {
+            "group": 3,
+            "literal": "대구-세부",
+            "status": "resolved",
+            "route": "TAE-CEB",
+            "basis": {
+              "code": "CEB",
+              "basis": "Existing Korean airport label or keyword matches source name",
+              "files": [
+                "public/_shared.js",
+                "public/fuel-surcharge-calculator.html"
+              ]
+            }
+          },
+          {
+            "group": 3,
+            "literal": "인천-칼리보",
+            "status": "resolved",
+            "route": "ICN-KLO",
+            "basis": {
+              "code": "KLO",
+              "basis": "AIRPORT_KEYWORDS.KLO includes칼리보; airport.KLO is보라카이(칼리보)",
+              "files": [
+                "public/_shared.js"
+              ]
+            }
+          },
+          {
+            "group": 3,
+            "literal": "대구-칼리보",
+            "status": "resolved",
+            "route": "TAE-KLO",
+            "basis": {
+              "code": "KLO",
+              "basis": "AIRPORT_KEYWORDS.KLO includes칼리보; airport.KLO is보라카이(칼리보)",
+              "files": [
+                "public/_shared.js"
+              ]
+            }
+          },
+          {
+            "group": 3,
+            "literal": "인천-클락",
+            "status": "resolved",
+            "route": "ICN-CRK",
+            "basis": {
+              "code": "CRK",
+              "basis": "Existing Korean airport label or keyword matches source name",
+              "files": [
+                "public/_shared.js",
+                "public/fuel-surcharge-calculator.html"
+              ]
+            }
+          },
+          {
+            "group": 3,
+            "literal": "대구-클락",
+            "status": "resolved",
+            "route": "TAE-CRK",
+            "basis": {
+              "code": "CRK",
+              "basis": "Existing Korean airport label or keyword matches source name",
+              "files": [
+                "public/_shared.js",
+                "public/fuel-surcharge-calculator.html"
+              ]
+            }
+          },
+          {
+            "group": 3,
+            "literal": "인천-울란바토르",
+            "status": "resolved",
+            "route": "ICN-UBN",
+            "basis": {
+              "code": "UBN",
+              "basis": "TW official notice names Ulaanbaatar Chinggis Khaan International Airport (UBN); airport operator explicitly publishes IATA CODE UBN. Reject legacy ULN mapping.",
+              "officialSources": [
+                {
+                  "id": "TW-UBN",
+                  "url": "https://www.trinityairways.com/app/customerCenter/notice/retrieve/12279",
+                  "originalHtmlSha256": "47abf458a02a41d45be58947a56c810fd435b0fbbb4ad1706b9a7e7d422537b6",
+                  "checkedAt": "2026-11-19T06:57:17.420Z",
+                  "savedHtml": "airport-identity/TW-UBN.html"
+                },
+                {
+                  "id": "UBN-operator",
+                  "url": "https://airlines.ulaanbaatar-airport.mn/",
+                  "originalHtmlSha256": "0788975db1b45ba4652644acc29515283a4362e27458d1acab5fe231a60ab2bd",
+                  "checkedAt": "2026-11-19T06:57:18.649Z",
+                  "savedHtml": "airport-identity/UBN-operator.html"
+                }
+              ]
+            }
+          },
+          {
+            "group": 3,
+            "literal": "대구-울란바토르",
+            "status": "resolved",
+            "route": "TAE-UBN",
+            "basis": {
+              "code": "UBN",
+              "basis": "TW official notice names Ulaanbaatar Chinggis Khaan International Airport (UBN); airport operator explicitly publishes IATA CODE UBN. Reject legacy ULN mapping.",
+              "officialSources": [
+                {
+                  "id": "TW-UBN",
+                  "url": "https://www.trinityairways.com/app/customerCenter/notice/retrieve/12279",
+                  "originalHtmlSha256": "47abf458a02a41d45be58947a56c810fd435b0fbbb4ad1706b9a7e7d422537b6",
+                  "checkedAt": "2026-11-19T06:57:17.420Z",
+                  "savedHtml": "airport-identity/TW-UBN.html"
+                },
+                {
+                  "id": "UBN-operator",
+                  "url": "https://airlines.ulaanbaatar-airport.mn/",
+                  "originalHtmlSha256": "0788975db1b45ba4652644acc29515283a4362e27458d1acab5fe231a60ab2bd",
+                  "checkedAt": "2026-11-19T06:57:18.649Z",
+                  "savedHtml": "airport-identity/UBN-operator.html"
+                }
+              ]
+            }
+          },
+          {
+            "group": 3,
+            "literal": "청주-울란바토르",
+            "status": "resolved",
+            "route": "CJJ-UBN",
+            "basis": {
+              "code": "UBN",
+              "basis": "TW official notice names Ulaanbaatar Chinggis Khaan International Airport (UBN); airport operator explicitly publishes IATA CODE UBN. Reject legacy ULN mapping.",
+              "officialSources": [
+                {
+                  "id": "TW-UBN",
+                  "url": "https://www.trinityairways.com/app/customerCenter/notice/retrieve/12279",
+                  "originalHtmlSha256": "47abf458a02a41d45be58947a56c810fd435b0fbbb4ad1706b9a7e7d422537b6",
+                  "checkedAt": "2026-11-19T06:57:17.420Z",
+                  "savedHtml": "airport-identity/TW-UBN.html"
+                },
+                {
+                  "id": "UBN-operator",
+                  "url": "https://airlines.ulaanbaatar-airport.mn/",
+                  "originalHtmlSha256": "0788975db1b45ba4652644acc29515283a4362e27458d1acab5fe231a60ab2bd",
+                  "checkedAt": "2026-11-19T06:57:18.649Z",
+                  "savedHtml": "airport-identity/UBN-operator.html"
+                }
+              ]
+            }
+          },
+          {
+            "group": 4,
+            "literal": "인천-괌",
+            "status": "resolved",
+            "route": "ICN-GUM",
+            "basis": {
+              "code": "GUM",
+              "basis": "Existing Korean airport label or keyword matches source name",
+              "files": [
+                "public/_shared.js",
+                "public/fuel-surcharge-calculator.html"
+              ]
+            }
+          },
+          {
+            "group": 4,
+            "literal": "대구-괌",
+            "status": "resolved",
+            "route": "TAE-GUM",
+            "basis": {
+              "code": "GUM",
+              "basis": "Existing Korean airport label or keyword matches source name",
+              "files": [
+                "public/_shared.js",
+                "public/fuel-surcharge-calculator.html"
+              ]
+            }
+          },
+          {
+            "group": 4,
+            "literal": "인천-사이판",
+            "status": "resolved",
+            "route": "ICN-SPN",
+            "basis": {
+              "code": "SPN",
+              "basis": "Existing Korean airport label or keyword matches source name",
+              "files": [
+                "public/_shared.js",
+                "public/fuel-surcharge-calculator.html"
+              ]
+            }
+          },
+          {
+            "group": 4,
+            "literal": "인천-방콕(수완나품/돈므앙)",
+            "status": "resolved",
+            "resolvedRoutes": [
+              "ICN-BKK",
+              "ICN-DMK"
+            ],
+            "basis": {
+              "codes": [
+                "BKK",
+                "DMK"
+              ],
+              "basis": "December notice explicitly names both Suvarnabhumi and Don Mueang. Existing BKK binding preserved; official Don Mueang operator website title explicitly binds Donmueang International Airport and DMK. No destination airport inferred for the separate city-only CJJ-Bangkok literal.",
+              "officialSources": [
+                {
+                  "id": "DMK-operator",
+                  "url": "https://donmueang.airportthai.co.th/",
+                  "originalHtmlSha256": "0f119140252031f1cc2a629e90e037812ee8eb81c37a4de3f97550b56447f36a",
+                  "checkedAt": "2026-11-19T06:57:21.961Z",
+                  "savedHtml": "airport-identity/DMK-operator.html"
+                }
+              ]
+            }
+          },
+          {
+            "group": 4,
+            "literal": "대구-방콕(수완나품)",
+            "status": "resolved",
+            "route": "TAE-BKK",
+            "basis": {
+              "code": "BKK",
+              "basis": "Source explicitly namesSuvarnabhumi. ExistingTW TAE-BKK mapping and BKK destination방콕 reused; DMK not mapped.",
+              "files": [
+                "public/index.html",
+                "public/_shared.js"
+              ]
+            }
+          },
+          {
+            "group": 4,
+            "literal": "청주-방콕",
+            "status": "unresolved",
+            "reason": "Source청주-방콕 does not name airport; legacyCJJ-BKK alone cannot distinguishSuvarnabhumi/DonMueang.",
+            "candidateCodes": [
+              "BKK",
+              "DMK"
+            ]
+          },
+          {
+            "group": 4,
+            "literal": "인천-치앙마이",
+            "status": "resolved",
+            "route": "ICN-CNX",
+            "basis": {
+              "code": "CNX",
+              "basis": "Existing Korean airport label or keyword matches source name",
+              "files": [
+                "public/_shared.js",
+                "public/fuel-surcharge-calculator.html"
+              ]
+            }
+          },
+          {
+            "group": 4,
+            "literal": "대구-치앙마이",
+            "status": "resolved",
+            "route": "TAE-CNX",
+            "basis": {
+              "code": "CNX",
+              "basis": "Existing Korean airport label or keyword matches source name",
+              "files": [
+                "public/_shared.js",
+                "public/fuel-surcharge-calculator.html"
+              ]
+            }
+          },
+          {
+            "group": 4,
+            "literal": "부산-치앙마이",
+            "status": "resolved",
+            "route": "PUS-CNX",
+            "basis": {
+              "code": "CNX",
+              "basis": "Existing Korean airport label or keyword matches source name",
+              "files": [
+                "public/_shared.js",
+                "public/fuel-surcharge-calculator.html"
+              ]
+            }
+          },
+          {
+            "group": 4,
+            "literal": "인천-비엔티안",
+            "status": "resolved",
+            "route": "ICN-VTE",
+            "basis": {
+              "code": "VTE",
+              "basis": "Existing Korean airport label or keyword matches source name",
+              "files": [
+                "public/_shared.js",
+                "public/fuel-surcharge-calculator.html"
+              ]
+            }
+          },
+          {
+            "group": 4,
+            "literal": "대구-비엔티안",
+            "status": "resolved",
+            "route": "TAE-VTE",
+            "basis": {
+              "code": "VTE",
+              "basis": "Existing Korean airport label or keyword matches source name",
+              "files": [
+                "public/_shared.js",
+                "public/fuel-surcharge-calculator.html"
+              ]
+            }
+          },
+          {
+            "group": 4,
+            "literal": "부산-비엔티안",
+            "status": "resolved",
+            "route": "PUS-VTE",
+            "basis": {
+              "code": "VTE",
+              "basis": "Existing Korean airport label or keyword matches source name",
+              "files": [
+                "public/_shared.js",
+                "public/fuel-surcharge-calculator.html"
+              ]
+            }
+          },
+          {
+            "group": 4,
+            "literal": "인천-호치민",
+            "status": "resolved",
+            "route": "ICN-SGN",
+            "basis": {
+              "code": "SGN",
+              "basis": "Orthographic variant of호찌민; existingSGN labels and previous explicitICN-SGN mapping",
+              "files": [
+                "public/_shared.js",
+                "public/index.html"
+              ]
+            }
+          },
+          {
+            "group": 4,
+            "literal": "인천-다낭",
+            "status": "resolved",
+            "route": "ICN-DAD",
+            "basis": {
+              "code": "DAD",
+              "basis": "Existing Korean airport label or keyword matches source name",
+              "files": [
+                "public/_shared.js",
+                "public/fuel-surcharge-calculator.html"
+              ]
+            }
+          },
+          {
+            "group": 4,
+            "literal": "대구-다낭",
+            "status": "resolved",
+            "route": "TAE-DAD",
+            "basis": {
+              "code": "DAD",
+              "basis": "Existing Korean airport label or keyword matches source name",
+              "files": [
+                "public/_shared.js",
+                "public/fuel-surcharge-calculator.html"
+              ]
+            }
+          },
+          {
+            "group": 4,
+            "literal": "부산-다낭",
+            "status": "resolved",
+            "route": "PUS-DAD",
+            "basis": {
+              "code": "DAD",
+              "basis": "Existing Korean airport label or keyword matches source name",
+              "files": [
+                "public/_shared.js",
+                "public/fuel-surcharge-calculator.html"
+              ]
+            }
+          },
+          {
+            "group": 4,
+            "literal": "청주-다낭",
+            "status": "resolved",
+            "route": "CJJ-DAD",
+            "basis": {
+              "code": "DAD",
+              "basis": "Existing Korean airport label or keyword matches source name",
+              "files": [
+                "public/_shared.js",
+                "public/fuel-surcharge-calculator.html"
+              ]
+            }
+          },
+          {
+            "group": 4,
+            "literal": "인천-나트랑",
+            "status": "resolved",
+            "route": "ICN-CXR",
+            "basis": {
+              "code": "CXR",
+              "basis": "Fresh TW route page explicitly pairs 나트랑 CXR with ICN, PUS, CJJ, and TAE. Reject legacy NHA mapping.",
+              "officialSources": [
+                {
+                  "id": "TW-current-routes",
+                  "url": "https://www.trinityairways.com/app/upcomingDeparture/route",
+                  "originalHtmlSha256": "4e420db83bcb9eb534d8394fe7ec99ded9fd69238e3c70decd5c0b12ea267e00",
+                  "checkedAt": "2026-11-19T06:57:17.450Z",
+                  "savedHtml": "airport-identity/TW-current-routes.html"
+                }
+              ]
+            }
+          },
+          {
+            "group": 4,
+            "literal": "대구-나트랑",
+            "status": "resolved",
+            "route": "TAE-CXR",
+            "basis": {
+              "code": "CXR",
+              "basis": "Fresh TW route page explicitly pairs 나트랑 CXR with ICN, PUS, CJJ, and TAE. Reject legacy NHA mapping.",
+              "officialSources": [
+                {
+                  "id": "TW-current-routes",
+                  "url": "https://www.trinityairways.com/app/upcomingDeparture/route",
+                  "originalHtmlSha256": "4e420db83bcb9eb534d8394fe7ec99ded9fd69238e3c70decd5c0b12ea267e00",
+                  "checkedAt": "2026-11-19T06:57:17.450Z",
+                  "savedHtml": "airport-identity/TW-current-routes.html"
+                }
+              ]
+            }
+          },
+          {
+            "group": 4,
+            "literal": "청주-나트랑",
+            "status": "resolved",
+            "route": "CJJ-CXR",
+            "basis": {
+              "code": "CXR",
+              "basis": "Fresh TW route page explicitly pairs 나트랑 CXR with ICN, PUS, CJJ, and TAE. Reject legacy NHA mapping.",
+              "officialSources": [
+                {
+                  "id": "TW-current-routes",
+                  "url": "https://www.trinityairways.com/app/upcomingDeparture/route",
+                  "originalHtmlSha256": "4e420db83bcb9eb534d8394fe7ec99ded9fd69238e3c70decd5c0b12ea267e00",
+                  "checkedAt": "2026-11-19T06:57:17.450Z",
+                  "savedHtml": "airport-identity/TW-current-routes.html"
+                }
+              ]
+            }
+          },
+          {
+            "group": 4,
+            "literal": "부산-나트랑",
+            "status": "resolved",
+            "route": "PUS-CXR",
+            "basis": {
+              "code": "CXR",
+              "basis": "Fresh TW route page explicitly pairs 나트랑 CXR with ICN, PUS, CJJ, and TAE. Reject legacy NHA mapping.",
+              "officialSources": [
+                {
+                  "id": "TW-current-routes",
+                  "url": "https://www.trinityairways.com/app/upcomingDeparture/route",
+                  "originalHtmlSha256": "4e420db83bcb9eb534d8394fe7ec99ded9fd69238e3c70decd5c0b12ea267e00",
+                  "checkedAt": "2026-11-19T06:57:17.450Z",
+                  "savedHtml": "airport-identity/TW-current-routes.html"
+                }
+              ]
+            }
+          },
+          {
+            "group": 4,
+            "literal": "인천-푸꾸옥",
+            "status": "resolved",
+            "route": "ICN-PQC",
+            "basis": {
+              "code": "PQC",
+              "basis": "DecemberZE literal인천/부산-푸꾸옥 paired withICN/PUS-PQC; shareddictionary푸쿠옥 spelling",
+              "files": [
+                "public/december-notices.js",
+                "public/_shared.js"
+              ]
+            }
+          },
+          {
+            "group": 4,
+            "literal": "인천-세부",
+            "status": "resolved",
+            "route": "ICN-CEB",
+            "basis": {
+              "code": "CEB",
+              "basis": "Existing Korean airport label or keyword matches source name",
+              "files": [
+                "public/_shared.js",
+                "public/fuel-surcharge-calculator.html"
+              ]
+            }
+          },
+          {
+            "group": 4,
+            "literal": "인천-코타키나발루",
+            "status": "resolved",
+            "route": "ICN-BKI",
+            "basis": {
+              "code": "BKI",
+              "basis": "Existing Korean airport label or keyword matches source name",
+              "files": [
+                "public/_shared.js",
+                "public/fuel-surcharge-calculator.html"
+              ]
+            }
+          },
+          {
+            "group": 4,
+            "literal": "대구-코타키나발루",
+            "status": "resolved",
+            "route": "TAE-BKI",
+            "basis": {
+              "code": "BKI",
+              "basis": "Existing Korean airport label or keyword matches source name",
+              "files": [
+                "public/_shared.js",
+                "public/fuel-surcharge-calculator.html"
+              ]
+            }
+          },
+          {
+            "group": 4,
+            "literal": "부산-코타키나발루",
+            "status": "resolved",
+            "route": "PUS-BKI",
+            "basis": {
+              "code": "BKI",
+              "basis": "Existing Korean airport label or keyword matches source name",
+              "files": [
+                "public/_shared.js",
+                "public/fuel-surcharge-calculator.html"
+              ]
+            }
+          },
+          {
+            "group": 4,
+            "literal": "인천-씨엠립",
+            "status": "resolved",
+            "route": "ICN-SAI",
+            "basis": {
+              "code": "SAI",
+              "basis": "Vietnam Airlines official airport transition announcement states Siem Reap Angkor International Airport (IATA SAI) replaced REP on 16 October 2023. Reject legacy REP mapping.",
+              "officialSources": [
+                {
+                  "id": "SAI-VietnamAirlines",
+                  "url": "https://enews.vietnamairlines.com/2023/10/vietnam-airlines-operates-at-the-new-airport-in-siem-reap/",
+                  "originalHtmlSha256": "262b4d09dbeb3d85e318c642f2674f07bc47d89902f0b87a54ba50f92557546f",
+                  "checkedAt": "2026-11-19T06:57:19.154Z",
+                  "savedHtml": "airport-identity/SAI-VietnamAirlines.html"
+                }
+              ]
+            }
+          },
+          {
+            "group": 5,
+            "literal": "인천-푸켓",
+            "status": "resolved",
+            "route": "ICN-HKT",
+            "basis": {
+              "code": "HKT",
+              "basis": "Orthographic variant of푸껫; airport.HKT label and existingTW ICN-HKT",
+              "files": [
+                "public/_shared.js",
+                "public/index.html"
+              ]
+            }
+          },
+          {
+            "group": 5,
+            "literal": "인천-싱가포르",
+            "status": "resolved",
+            "route": "ICN-SIN",
+            "basis": {
+              "code": "SIN",
+              "basis": "Existing Korean airport label or keyword matches source name",
+              "files": [
+                "public/_shared.js",
+                "public/fuel-surcharge-calculator.html"
+              ]
+            }
+          },
+          {
+            "group": 5,
+            "literal": "제주-싱가포르",
+            "status": "resolved",
+            "route": "CJU-SIN",
+            "basis": {
+              "code": "SIN",
+              "basis": "Existing Korean airport label or keyword matches source name",
+              "files": [
+                "public/_shared.js",
+                "public/fuel-surcharge-calculator.html"
+              ]
+            }
+          },
+          {
+            "group": 5,
+            "literal": "청주-발리",
+            "status": "resolved",
+            "route": "CJJ-DPS",
+            "basis": {
+              "code": "DPS",
+              "basis": "Existing Korean airport label or keyword matches source name",
+              "files": [
+                "public/_shared.js",
+                "public/fuel-surcharge-calculator.html"
+              ]
+            }
+          },
+          {
+            "group": 5,
+            "literal": "인천-자카르타",
+            "status": "resolved",
+            "route": "ICN-CGK",
+            "basis": {
+              "code": "CGK",
+              "basis": "Existing Korean airport label or keyword matches source name",
+              "files": [
+                "public/_shared.js",
+                "public/fuel-surcharge-calculator.html"
+              ]
+            }
+          },
+          {
+            "group": 5,
+            "literal": "인천-비슈케크",
+            "status": "resolved",
+            "route": "ICN-BSZ",
+            "basis": {
+              "code": "BSZ",
+              "basis": "TW official code-change notice explicitly states FRU changes to BSZ and pairs ICN→비슈케크(BSZ), effective for carrier from 11 August 2025. Reject BIS (Bismarck) and retired FRU.",
+              "officialSources": [
+                {
+                  "id": "TW-BSZ-change",
+                  "url": "https://www.trinityairways.com/app/customerCenter/notice/retrieve/12410",
+                  "originalHtmlSha256": "d06dd0fd9267632fabc518eef909c82e5d69ad2653efdb8974084ee0e595d7bc",
+                  "checkedAt": "2026-11-19T06:57:17.470Z",
+                  "savedHtml": "airport-identity/TW-BSZ-change.html"
+                }
+              ]
+            }
+          },
+          {
+            "group": 5,
+            "literal": "인천-타슈켄트",
+            "status": "resolved",
+            "route": "ICN-TAS",
+            "basis": {
+              "code": "TAS",
+              "basis": "Existing Korean airport label or keyword matches source name",
+              "files": [
+                "public/_shared.js",
+                "public/fuel-surcharge-calculator.html"
+              ]
+            }
+          },
+          {
+            "group": 7,
+            "literal": "인천-시드니",
+            "status": "resolved",
+            "route": "ICN-SYD",
+            "basis": {
+              "code": "SYD",
+              "basis": "Existing Korean airport label or keyword matches source name",
+              "files": [
+                "public/_shared.js",
+                "public/fuel-surcharge-calculator.html"
+              ]
+            }
+          },
+          {
+            "group": 7,
+            "literal": "인천-자그레브",
+            "status": "resolved",
+            "route": "ICN-ZAG",
+            "basis": {
+              "code": "ZAG",
+              "basis": "Existing Korean airport label or keyword matches source name",
+              "files": [
+                "public/_shared.js",
+                "public/fuel-surcharge-calculator.html"
+              ]
+            }
+          },
+          {
+            "group": 7,
+            "literal": "인천-바르셀로나",
+            "status": "resolved",
+            "route": "ICN-BCN",
+            "basis": {
+              "code": "BCN",
+              "basis": "Existing Korean airport label or keyword matches source name",
+              "files": [
+                "public/_shared.js",
+                "public/fuel-surcharge-calculator.html"
+              ]
+            }
+          },
+          {
+            "group": 7,
+            "literal": "인천-로마",
+            "status": "resolved",
+            "route": "ICN-FCO",
+            "basis": {
+              "code": "FCO",
+              "basis": "Existing Korean airport label or keyword matches source name",
+              "files": [
+                "public/_shared.js",
+                "public/fuel-surcharge-calculator.html"
+              ]
+            }
+          },
+          {
+            "group": 7,
+            "literal": "인천-파리",
+            "status": "resolved",
+            "route": "ICN-CDG",
+            "basis": {
+              "code": "CDG",
+              "basis": "Existing Korean airport label or keyword matches source name",
+              "files": [
+                "public/_shared.js",
+                "public/fuel-surcharge-calculator.html"
+              ]
+            }
+          },
+          {
+            "group": 7,
+            "literal": "인천-프랑크푸르트",
+            "status": "resolved",
+            "route": "ICN-FRA",
+            "basis": {
+              "code": "FRA",
+              "basis": "Existing Korean airport label or keyword matches source name",
+              "files": [
+                "public/_shared.js",
+                "public/fuel-surcharge-calculator.html"
+              ]
+            }
+          },
+          {
+            "group": 7,
+            "literal": "인천-밴쿠버",
+            "status": "resolved",
+            "route": "ICN-YVR",
+            "basis": {
+              "code": "YVR",
+              "basis": "Existing Korean airport label or keyword matches source name",
+              "files": [
+                "public/_shared.js",
+                "public/fuel-surcharge-calculator.html"
+              ]
+            }
+          }
+        ],
+        "aliases": {
+          "나리타": {
+            "code": "NRT",
+            "basis": "Existing AIRPORT_KEYWORDS.NRT includes나리타; SAVING_AIRPORT_LABELS.NRT=도쿄/나리타",
+            "files": [
+              "public/_shared.js",
+              "public/fuel-surcharge-calculator.html"
+            ]
+          },
+          "아사히가와": {
+            "code": "AKJ",
+            "basis": "Orthographic variant of아사히카와; SAVING_AIRPORT_LABELS.AKJ exact city label and legacy ICN-AKJ route",
+            "files": [
+              "public/fuel-surcharge-calculator.html",
+              "public/index.html"
+            ]
+          },
+          "아사히카와": {
+            "code": "AKJ",
+            "basis": "Exact SAVING_AIRPORT_LABELS.AKJ",
+            "files": [
+              "public/fuel-surcharge-calculator.html"
+            ]
+          },
+          "타이베이(송산)": {
+            "code": "TSA",
+            "basis": "Explicit송산 in source; DecemberZE literal김포-송산 corresponds toGMP-TSA in samegroup",
+            "files": [
+              "public/december-notices.js"
+            ]
+          },
+          "타이베이(타오위안)": {
+            "code": "TPE",
+            "basis": "Explicit타오위안 in source; DecemberLJ literal타이베이/타오위안 corresponds toICN/PUS/CJU-TPE in samegroup; existingTPE label타이베이",
+            "files": [
+              "public/december-notices.js",
+              "public/_shared.js"
+            ]
+          },
+          "후허하오터": {
+            "code": "HET",
+            "basis": "DecemberZE samegroup literal인천-후허하오터 paired withICN-HET. Airport-code identity reused forTAE origin; no scheduled-flight claim.",
+            "files": [
+              "public/december-notices.js"
+            ]
+          },
+          "산야": {
+            "code": "SYX",
+            "basis": "Orthographic variant of싼야; SAVING_AIRPORT_LABELS.SYX and AIRPORT_KEYWORDS.SYX include싼야/sanya",
+            "files": [
+              "public/_shared.js",
+              "public/fuel-surcharge-calculator.html"
+            ]
+          },
+          "하이커우": {
+            "code": "HAK",
+            "basis": "Exact SAVING_AIRPORT_LABELS.HAK",
+            "files": [
+              "public/fuel-surcharge-calculator.html"
+            ]
+          },
+          "칼리보": {
+            "code": "KLO",
+            "basis": "AIRPORT_KEYWORDS.KLO includes칼리보; airport.KLO is보라카이(칼리보)",
+            "files": [
+              "public/_shared.js"
+            ]
+          },
+          "방콕(수완나품)": {
+            "code": "BKK",
+            "basis": "Source explicitly names Suvarnabhumi. Existing TW TAE-BKK mapping and BKK destination binding reused. DMK is separately resolved only where the December source explicitly names Don Mueang.",
+            "files": [
+              "public/index.html",
+              "public/_shared.js"
+            ]
+          },
+          "호치민": {
+            "code": "SGN",
+            "basis": "Orthographic variant of호찌민; existingSGN labels and previous explicitICN-SGN mapping",
+            "files": [
+              "public/_shared.js",
+              "public/index.html"
+            ]
+          },
+          "푸꾸옥": {
+            "code": "PQC",
+            "basis": "DecemberZE literal인천/부산-푸꾸옥 paired withICN/PUS-PQC; shareddictionary푸쿠옥 spelling",
+            "files": [
+              "public/december-notices.js",
+              "public/_shared.js"
+            ]
+          },
+          "푸켓": {
+            "code": "HKT",
+            "basis": "Orthographic variant of푸껫; airport.HKT label and existingTW ICN-HKT",
+            "files": [
+              "public/_shared.js",
+              "public/index.html"
+            ]
+          },
+          "사가": {
+            "code": "HSG",
+            "basis": "TW official May 2026 promotion explicitly pairs ICN 인천 and HSG 사가. Only airport-name/code identity is reused; prices and availability are not reused.",
+            "officialSources": [
+              {
+                "id": "TW-HSG",
+                "url": "https://www.trinityairways.com/app/promotion/event/retrieve/%2BknUZPs4V8rUE83m8PUw7A%3D%3D/being/n",
+                "originalHtmlSha256": "d0a2849496f299e90b169a03ed8d10af810d6b951db3ffe916e2102124ea6a85",
+                "checkedAt": "2026-11-19T06:57:17.609Z",
+                "savedHtml": "airport-identity/TW-HSG.html"
+              }
+            ]
+          },
+          "지난": {
+            "code": "TNA",
+            "basis": "Fresh TW route page explicitly pairs 서울/인천 ICN and 지난 TNA.",
+            "officialSources": [
+              {
+                "id": "TW-current-routes",
+                "url": "https://www.trinityairways.com/app/upcomingDeparture/route",
+                "originalHtmlSha256": "4e420db83bcb9eb534d8394fe7ec99ded9fd69238e3c70decd5c0b12ea267e00",
+                "checkedAt": "2026-11-19T06:57:17.450Z",
+                "savedHtml": "airport-identity/TW-current-routes.html"
+              }
+            ]
+          },
+          "타이중": {
+            "code": "RMQ",
+            "basis": "Fresh TW route page explicitly pairs 타이중 and RMQ. Reject legacy TXG mapping for this international airport.",
+            "officialSources": [
+              {
+                "id": "TW-current-routes",
+                "url": "https://www.trinityairways.com/app/upcomingDeparture/route",
+                "originalHtmlSha256": "4e420db83bcb9eb534d8394fe7ec99ded9fd69238e3c70decd5c0b12ea267e00",
+                "checkedAt": "2026-11-19T06:57:17.450Z",
+                "savedHtml": "airport-identity/TW-current-routes.html"
+              }
+            ]
+          },
+          "울란바토르": {
+            "code": "UBN",
+            "basis": "TW official notice names Ulaanbaatar Chinggis Khaan International Airport (UBN); airport operator explicitly publishes IATA CODE UBN. Reject legacy ULN mapping.",
+            "officialSources": [
+              {
+                "id": "TW-UBN",
+                "url": "https://www.trinityairways.com/app/customerCenter/notice/retrieve/12279",
+                "originalHtmlSha256": "47abf458a02a41d45be58947a56c810fd435b0fbbb4ad1706b9a7e7d422537b6",
+                "checkedAt": "2026-11-19T06:57:17.420Z",
+                "savedHtml": "airport-identity/TW-UBN.html"
+              },
+              {
+                "id": "UBN-operator",
+                "url": "https://airlines.ulaanbaatar-airport.mn/",
+                "originalHtmlSha256": "0788975db1b45ba4652644acc29515283a4362e27458d1acab5fe231a60ab2bd",
+                "checkedAt": "2026-11-19T06:57:18.649Z",
+                "savedHtml": "airport-identity/UBN-operator.html"
+              }
+            ]
+          },
+          "나트랑": {
+            "code": "CXR",
+            "basis": "Fresh TW route page explicitly pairs 나트랑 CXR with ICN, PUS, CJJ, and TAE. Reject legacy NHA mapping.",
+            "officialSources": [
+              {
+                "id": "TW-current-routes",
+                "url": "https://www.trinityairways.com/app/upcomingDeparture/route",
+                "originalHtmlSha256": "4e420db83bcb9eb534d8394fe7ec99ded9fd69238e3c70decd5c0b12ea267e00",
+                "checkedAt": "2026-11-19T06:57:17.450Z",
+                "savedHtml": "airport-identity/TW-current-routes.html"
+              }
+            ]
+          },
+          "씨엠립": {
+            "code": "SAI",
+            "basis": "Vietnam Airlines official airport transition announcement states Siem Reap Angkor International Airport (IATA SAI) replaced REP on 16 October 2023. Reject legacy REP mapping.",
+            "officialSources": [
+              {
+                "id": "SAI-VietnamAirlines",
+                "url": "https://enews.vietnamairlines.com/2023/10/vietnam-airlines-operates-at-the-new-airport-in-siem-reap/",
+                "originalHtmlSha256": "262b4d09dbeb3d85e318c642f2674f07bc47d89902f0b87a54ba50f92557546f",
+                "checkedAt": "2026-11-19T06:57:19.154Z",
+                "savedHtml": "airport-identity/SAI-VietnamAirlines.html"
+              }
+            ]
+          },
+          "비슈케크": {
+            "code": "BSZ",
+            "basis": "TW official code-change notice explicitly states FRU changes to BSZ and pairs ICN→비슈케크(BSZ), effective for carrier from 11 August 2025. Reject BIS (Bismarck) and retired FRU.",
+            "officialSources": [
+              {
+                "id": "TW-BSZ-change",
+                "url": "https://www.trinityairways.com/app/customerCenter/notice/retrieve/12410",
+                "originalHtmlSha256": "d06dd0fd9267632fabc518eef909c82e5d69ad2653efdb8974084ee0e595d7bc",
+                "checkedAt": "2026-11-19T06:57:17.470Z",
+                "savedHtml": "airport-identity/TW-BSZ-change.html"
+              }
+            ]
+          },
+          "돈므앙": {
+            "code": "DMK",
+            "basis": "Official airport-operator homepage title Donmueang International Airport | DMK.",
+            "officialSources": [
+              {
+                "id": "DMK-operator",
+                "url": "https://donmueang.airportthai.co.th/",
+                "originalHtmlSha256": "0f119140252031f1cc2a629e90e037812ee8eb81c37a4de3f97550b56447f36a",
+                "checkedAt": "2026-11-19T06:57:21.961Z",
+                "savedHtml": "airport-identity/DMK-operator.html"
+              }
+            ]
+          }
+        },
+        "dictionarySources": {
+          "public/_shared.js": {
+            "sha256": "bd503a838ce6d60847d81af1e135f15e7b2274945041cd5a96fbcd0c3c348b46"
+          },
+          "public/fuel-surcharge-calculator.html": {
+            "sha256": "f7e4698d9e3fa6521935b978facc03bf53484ef68a7ee8c4b69ee5b90b3946e3"
+          },
+          "public/december-notices.js": {
+            "sha256": "eafe651defbf7e0b75900f82ee94d61ef63ebcdba5f7133e9b1622edb8dddd4a"
+          },
+          "public/index.html": {
+            "sha256": "92f5fb217b8e09878c35b333fd452ad48c6b554e79603af9c78777b3c7df2796"
+          }
+        },
+        "importantPolicy": [
+          "Use explicitnotice routegroup beforegreat-circle distance; ICN-KIX remainsgroup1.",
+          "No missinggroup6 amount orroute inferred: routesByGroup[5]=[].",
+          "Unknown or unresolvedroute must not receive a December confirmed amount through distancefallback.",
+          "This maps surcharge applicability, not flight availability or schedules.",
+          "LegacyTW routebands are never used as price-band evidence; only reviewedairport-code identity reused.",
+          "Do not remap obsolete/conflicting city or airport codes TXG, NHA, ULN, REP, FRU, BIS into the newly confirmed route list without a separate user-facing identity treatment."
+        ],
+        "mappingCompletedAt": "2026-11-19T06:59:21.394Z",
+        "frozen": true,
+        "officialIdentitySources": [
+          {
+            "id": "TW-HSG",
+            "url": "https://www.trinityairways.com/app/promotion/event/retrieve/%2BknUZPs4V8rUE83m8PUw7A%3D%3D/being/n",
+            "originalHtmlSha256": "d0a2849496f299e90b169a03ed8d10af810d6b951db3ffe916e2102124ea6a85",
+            "checkedAt": "2026-11-19T06:57:17.609Z",
+            "savedHtml": "airport-identity/TW-HSG.html"
+          },
+          {
+            "id": "TW-current-routes",
+            "url": "https://www.trinityairways.com/app/upcomingDeparture/route",
+            "originalHtmlSha256": "4e420db83bcb9eb534d8394fe7ec99ded9fd69238e3c70decd5c0b12ea267e00",
+            "checkedAt": "2026-11-19T06:57:17.450Z",
+            "savedHtml": "airport-identity/TW-current-routes.html"
+          },
+          {
+            "id": "TW-UBN",
+            "url": "https://www.trinityairways.com/app/customerCenter/notice/retrieve/12279",
+            "originalHtmlSha256": "47abf458a02a41d45be58947a56c810fd435b0fbbb4ad1706b9a7e7d422537b6",
+            "checkedAt": "2026-11-19T06:57:17.420Z",
+            "savedHtml": "airport-identity/TW-UBN.html"
+          },
+          {
+            "id": "UBN-operator",
+            "url": "https://airlines.ulaanbaatar-airport.mn/",
+            "originalHtmlSha256": "0788975db1b45ba4652644acc29515283a4362e27458d1acab5fe231a60ab2bd",
+            "checkedAt": "2026-11-19T06:57:18.649Z",
+            "savedHtml": "airport-identity/UBN-operator.html"
+          },
+          {
+            "id": "SAI-VietnamAirlines",
+            "url": "https://enews.vietnamairlines.com/2023/10/vietnam-airlines-operates-at-the-new-airport-in-siem-reap/",
+            "originalHtmlSha256": "262b4d09dbeb3d85e318c642f2674f07bc47d89902f0b87a54ba50f92557546f",
+            "checkedAt": "2026-11-19T06:57:19.154Z",
+            "savedHtml": "airport-identity/SAI-VietnamAirlines.html"
+          },
+          {
+            "id": "TW-BSZ-change",
+            "url": "https://www.trinityairways.com/app/customerCenter/notice/retrieve/12410",
+            "originalHtmlSha256": "d06dd0fd9267632fabc518eef909c82e5d69ad2653efdb8974084ee0e595d7bc",
+            "checkedAt": "2026-11-19T06:57:17.470Z",
+            "savedHtml": "airport-identity/TW-BSZ-change.html"
+          },
+          {
+            "id": "DMK-operator",
+            "url": "https://donmueang.airportthai.co.th/",
+            "originalHtmlSha256": "0f119140252031f1cc2a629e90e037812ee8eb81c37a4de3f97550b56447f36a",
+            "checkedAt": "2026-11-19T06:57:21.961Z",
+            "savedHtml": "airport-identity/DMK-operator.html"
+          }
+        ],
+        "officialIdentityCaveats": [
+          "Official identity documents establish airport codes, not current timetables, discounts, or seat availability. December surcharge applicability comes only from notice 12752.",
+          "AOT code-table URL returned HTTP 403 and is not used as original-page evidence; the successful official Don Mueang website is used for DMK.",
+          "The Cambodia government URL returned HTTP 200 but its saved text did not expose the airport-code statement, so it is not used as primary evidence. Successful Vietnam Airlines original text establishes SAI.",
+          "CJJ-Bangkok remains unresolved: the December notice does not distinguish BKK/DMK, and historical promotional schedules alone are insufficient.",
+          "The morning 09:00 cutoff hold remains intact; this mapping belongs to the separately authorized afternoon TW addition."
+        ]
+      },
+      "capture": {
+        "url": "https://www.trinityairways.com/app/customerCenter/notice/retrieve/12752",
+        "finalUrl": "https://www.trinityairways.com/app/customerCenter/notice/retrieve/12752",
+        "status": 403,
+        "requestedAt": "2026-11-19T06:50:49.652Z",
+        "capturedAt": "2026-11-19T06:50:50.765Z",
+        "title": "Access Denied",
+        "validOriginalNoticeCapture": false,
+        "file": "TW_20261119_browser_blocked.png",
+        "browserVersion": "157.0.8103.80",
+        "screenshotSha256": "a2025c3028304cdfa35d7d1f69ca353a347f2ad6fd403d9127adb00251e6e342",
+        "pdfFile": null,
+        "limitation": "Actual Chrome157 officialURL load returned403 AccessDenied. Screenshot is blocked transport evidence only; no noticePNG/PDF fabricated.",
+        "pdfCreated": false
+      }
+    }
+  ]
+}

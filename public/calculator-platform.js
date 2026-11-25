@@ -27,6 +27,7 @@
     ['Korea-origin one-way amount × passengers. Amounts still being checked are excluded from comparisons and minimums. Currencies are shown separately.','韓国発片道金額×人数です。確認中の金額は比較・最安値から除外し、通貨別に表示します。','韩国出发单程金额×人数。核实中的金额不计入比较及最低金额，各币种分别显示。','Montant aller simple au départ de Corée × voyageurs. Les montants en vérification sont exclus des comparaisons et minima. Les devises sont séparées.','Einfacher Flug ab Korea × Personen. Noch ungeprüfte Beträge sind von Vergleichen und Mindestwerten ausgeschlossen. Währungen werden getrennt angezeigt.'],
     [' This is a PUS–UBN surcharge lookup, not confirmation of operating dates or seat availability. ',' 釜山発UBNの公示料金検索であり、現在の運航日や空席を確認するものではありません。 ',' 这是釜山至UBN附加费查询，不代表已确认当前航班日期或余位。 ',' Recherche de surtaxe PUS–UBN, sans confirmation des dates de vol ni des places disponibles. ',' Zuschlagsabfrage PUS–UBN; keine Bestätigung aktueller Flugtage oder freier Plätze. '],
     ['Airline route source','航空会社の路線資料','航司航线来源','Source de la ligne aérienne','Streckenquelle der Airline'],
+    [' This route is listed in the December TW surcharge notice; this does not confirm flight schedules or seat availability. ',' この路線はTWの12月燃油サーチャージ公示の対象です。運航日や空席の確認を意味しません。 ',' 此航线列于TW十二月燃油附加费公告，不代表已确认航班日期或余位。 ',' Cette ligne figure dans l’avis TW de décembre ; cela ne confirme ni les horaires ni les places disponibles. ',' Diese Strecke steht in der TW-Zuschlagsmitteilung für Dezember; Flugzeiten und freie Plätze sind damit nicht bestätigt. '],
     ['Compare fuel surcharges by route, airline and ticketing month','路線・航空会社・発券月別の燃油サーチャージ比較','按航线、航司及出票月份比较燃油附加费','Comparer les surtaxes par ligne, compagnie et mois d’émission','Zuschläge nach Strecke, Airline und Ausstellungsmonat vergleichen'],
     ['Compare monthly notices for the same airline, band and currency.','同じ航空会社・区分・通貨の公示を月別に比較します。','按月比较同一航司、区间及币种的公告。','Comparez les avis mensuels d’une même compagnie, tranche et devise.','Monatliche Mitteilungen derselben Airline, Tarifgruppe und Währung vergleichen.'],
     ['“Checking” refers to this site’s review, not whether the airline has published a notice. Confirm the final amount when booking.','「確認中」は当サイトの確認状況であり、航空会社が未発表という意味ではありません。最終金額は予約時に確認してください。','“核实中”指本站核实状态，不代表航司尚未发布公告。最终金额请在预订时确认。','« Vérification en cours » décrit notre examen, pas l’absence d’un avis de la compagnie. Confirmez le montant final à la réservation.','„Prüfung läuft“ beschreibt unsere Prüfung, nicht eine fehlende Airline-Mitteilung. Endbetrag bei der Buchung bestätigen.'],
@@ -80,6 +81,18 @@
       window.SAVING_INDEX_ROUTE_MAP[route.airline][key]=data.rows[index].range;
       if(!window.SAVING_DESTINATIONS.some(function(item){return item.code===key;}))window.SAVING_DESTINATIONS.push({code:key,name:key,dep:route.origin,arr:route.destination,airlines:[route.airline],scope:route.scope});
     });
+    // December applicability adds lookup choices without changing older route bands.
+    var tw=window.AeroDecemberNotices&&window.AeroDecemberNotices.getNotice('TW');
+    if(tw&&Array.isArray(tw.routesByGroup))tw.routesByGroup.forEach(function(group,index){
+      if(!core.money(tw.amounts[index]))return;
+      group.forEach(function(key){
+        var pair=key.split('-');
+        if(pair.length!==2||!pair.every(function(code){return /^[A-Z]{3}$/.test(code);}))return;
+        var item=window.SAVING_DESTINATIONS.find(function(route){return route.code===key||(route.dep===pair[0]&&route.arr===pair[1]);});
+        if(item){if(item.airlines.indexOf('TW')<0)item.airlines.push('TW');}
+        else window.SAVING_DESTINATIONS.push({code:key,name:key,dep:pair[0],arr:pair[1],airlines:['TW'],scope:'surcharge_applicability',scheduleVerified:false});
+      });
+    });
     if(window.renderSavingCalculator)window.renderSavingCalculator();
   }
   function noticeIndex(notice,route,matched,data){
@@ -92,6 +105,14 @@
     var selected=month==='2026-12'?{present:false}:core.selectFeedRecord(feedRecords,{airline:code,origin:context.origin,destination:context.destination,month:month,direction:'one_way'});
     if(selected.present)return core.reconcile(selected.record);
     var route=context.origin+'-'+context.destination, matched=bridge.findRow(code,route), data=window.SAVING_COMPARE_DATA[code];
+    if(month==='2026-12'&&(code==='TW'||code==='7C')){
+      var twApi=window.AeroDecemberNotices,twNotice=twApi&&twApi.getNotice(code);
+      var twIndex=core.officialRouteGroupIndex(twNotice,context.origin,context.destination);
+      if(twIndex<0)return null;
+      var twRecord=twApi.record(code,twIndex,context.origin,context.destination);
+      if(!twRecord||!core.isConfirmed(twRecord))return null;
+      return core.reconcile(Object.assign({},twRecord,{basis:matched?(matched.row.range||matched.row.label):twRecord.basis}));
+    }
     if (!matched || !data) return null;
     var row=matched.row,index=data.rows.indexOf(row),notice=(window.NOVEMBER_2026_OFFICIAL_NOTICES||[]).find(function(n){return n.code===code;});
     var record={airline:code,origin:context.origin,destination:context.destination,month:month,currency:data.currency,direction:'one_way',basis:row.range || row.label,band:row.label,
@@ -188,6 +209,10 @@
     if(applicability){
       el('calculatorAssumption').appendChild(document.createTextNode(t(' 부산 출발 UBN 공시 금액 조회이며 현재 운항일·좌석 제공을 뜻하지 않습니다. ',' This is a PUS–UBN surcharge lookup, not confirmation of operating dates or seat availability. ')));
       var routeLink=document.createElement('a');routeLink.href=applicability.routeSourceUrl;routeLink.target='_blank';routeLink.rel='noopener noreferrer';routeLink.textContent=t('항공사 노선 근거','Airline route source');el('calculatorAssumption').appendChild(routeLink);
+    }
+    var twNotice=window.AeroDecemberNotices&&window.AeroDecemberNotices.getNotice('TW');
+    if((value.baseMonth==='2026-12'||value.targetMonth==='2026-12')&&(value.airline==='all'||value.airline==='TW')&&core.officialRouteGroupIndex(twNotice,value.origin,value.destination)>=0){
+      el('calculatorAssumption').appendChild(document.createTextNode(t(' TW 12월 유류할증료 공시에 명시된 노선 조회이며 운항일·좌석 제공을 확인한 정보는 아닙니다. ',' This route is listed in the December TW surcharge notice; this does not confirm flight schedules or seat availability. ')));
     }
     var title=document.querySelector('.saving-tool-title'),sub=document.querySelector('.saving-tool-sub'),badge=document.querySelector('.saving-tool-badge');
     title.textContent=t('노선·항공사·발권월별 유류할증료 비교','Compare fuel surcharges by route, airline and ticketing month');

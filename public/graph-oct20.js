@@ -136,10 +136,10 @@
   "ko": {
     "title": "유류할증료 데이터 아카이브 | 2026년 4월~12월 항공사별 비교",
     "h1": "2026년 4~12월 국제선 유류할증료 데이터 아카이브",
-    "summary": "11월은 11월 1~30일 발권 금액입니다. 12월은 대한항공·아시아나·에어부산·진에어·이스타항공 공시를 반영했으며, 나머지 4개사는 미확인입니다.",
-    "period": "대한항공·에어부산·진에어·이스타항공은 12월 1~31일, 아시아나는 1~16일 발권 기준입니다. 한국 출발 편도이며 BX·LJ·ZE 원문은 USD입니다. 아시아나 17일 이후 금액은 별도 확인이 필요합니다.",
+    "summary": "KE·OZ·BX·LJ·ZE·TW·7C는 12월 유류할증료 인하를 공시했습니다. RS·YP의 12월 국제선 여객 금액은 이번 확인에서 검증하지 못했습니다. YP는 12월 공지 제목만 확인했습니다.",
+    "period": "대한항공·에어부산·진에어·이스타항공·TW는 12월 1~31일, 아시아나는 1~16일 발권 기준입니다. 한국 출발 편도이며 BX·LJ·ZE 원문은 USD, TW는 KRW입니다. 아시아나 17일 이후 금액은 별도 확인이 필요합니다. 제주항공(7C): 12월 1~31일 발권 · 한국 출발 1인 편도 · USD",
     "answerTitle": "12월 공시 금액은 11월보다 어떻게 달라지나요?",
-    "answerBody": "확인된 5개사 12월 금액은 11월보다 낮습니다. 같은 항공사·노선군·원통화끼리 비교합니다. 진에어는 4개 구간만 공시되어 전체 평균 증감률을 표시하지 않습니다.",
+    "answerBody": "확인된 7개사 12월 금액은 11월보다 낮습니다. 같은 항공사·노선군·원통화끼리 비교합니다. 진에어는 4개 구간만 공시되어 전체 평균 증감률을 표시하지 않습니다. TW의 4,000~4,999마일 구간은 공시 금액이 없습니다.",
     "note": "최근 4개월은 9월·10월·11월·12월입니다. 전체를 선택하면 4월부터 표시합니다. 과거 월을 선택하면 해당 월과 직전 월을 비교합니다. 환산액은 사이트 비교용 환율 기준입니다.",
     "pending": "12월 공시 미확인",
     "dec": "2026년 12월",
@@ -150,15 +150,17 @@
     "ozPeriod": "발권 2026.12.01~12.16 · 한국 출발 편도. 12.17 이후 통합 항공사 금액 별도 확인",
     "bxPeriod": "발권 2026.12.01~12.31 · 한국 출발 편도 · 공시 USD",
     "ljPeriod": "발권 2026.12.01~12.31 · 한국 출발 편도 · USD · 항공사 GDS 공지",
-    "zePeriod": "발권 2026.12.01~12.31 · 한국 출발 편도 · USD · 항공사 GDS 공지"
+    "zePeriod": "발권 2026.12.01~12.31 · 한국 출발 편도 · USD · 항공사 GDS 공지",
+    "twPeriod": "발권 2026.12.01~12.31 · 한국 출발 편도 · 공시 KRW",
+    "jejuPeriod": "12월 1~31일 발권 · 한국 출발 1인 편도 · USD"
   },
   "en": {
     "title": "Fuel Surcharge Archive | April–December 2026 by Airline",
     "h1": "April–December 2026 International Fuel Surcharge Archive",
-    "summary": "November amounts apply to ticketing November 1–30. December includes Korean Air, Asiana, Air Busan, Jin Air and Eastar Jet; four airlines remain unverified.",
-    "period": "Korean Air, Air Busan, Jin Air and Eastar Jet: tickets issued December 1–31; Asiana: December 1–16. One-way from Korea; BX/LJ/ZE publish in USD. Check Asiana rates from December 17 separately.",
+    "summary": "KE, OZ, BX, LJ, ZE, TW and 7C have announced lower December surcharges. December passenger amounts for RS and YP remain unverified. Only the December notice title was accessible for YP.",
+    "period": "Korean Air, Air Busan, Jin Air, Eastar Jet and TW: tickets issued December 1–31; Asiana: December 1–16. One-way from Korea; BX/LJ/ZE publish in USD and TW in KRW. Check Asiana rates from December 17 separately. Jeju Air (7C): Tickets issued December 1–31 · one person, one way from Korea · USD",
     "answerTitle": "How do December notices compare with November?",
-    "answerBody": "Verified December amounts for five airlines are lower than November. Compare matching airline, route group and original currency. Jin Air publishes only four bands, so its overall average change is not shown.",
+    "answerBody": "Verified December amounts for seven airlines are lower than November. Compare matching airline, route group and original currency. Jin Air publishes only four bands, so its overall average change is not shown. TW has no published amount for the 4,000–4,999-mile band.",
     "note": "Latest four months: September, October, November and December. All shows April onward. Selecting a past month compares it with its preceding month. Conversions use site comparison rates.",
     "pending": "December notice unverified",
     "dec": "December 2026",
@@ -169,15 +171,17 @@
     "ozPeriod": "Ticketing Dec 1–16, 2026 · one-way from Korea. From Dec 17, check the integrated airline’s rates separately",
     "bxPeriod": "Ticketing Dec 1–31, 2026 · one-way from Korea · published USD",
     "ljPeriod": "Ticketing Dec 1–31, 2026 · one-way from Korea · USD · airline GDS notice",
-    "zePeriod": "Ticketing Dec 1–31, 2026 · one-way from Korea · USD · airline GDS notice"
+    "zePeriod": "Ticketing Dec 1–31, 2026 · one-way from Korea · USD · airline GDS notice",
+    "twPeriod": "Ticketing Dec 1–31, 2026 · one-way from Korea · published KRW",
+    "jejuPeriod": "Tickets issued December 1–31 · one person, one way from Korea · USD"
   },
   "ja": {
     "title": "燃油サーチャージアーカイブ | 2026年4月～12月",
     "h1": "2026年4月～12月 国際線燃油サーチャージアーカイブ",
-    "summary": "11月額は11月1～30日発券分。12月は大韓航空・アシアナ航空・エアプサン・ジンエアー・イースター航空を反映。他4社は未確認です。",
-    "period": "大韓航空・エアプサン・ジンエアー・イースター航空は12月1～31日、アシアナ航空は1～16日発券分。韓国発片道でBX・LJ・ZEはUSD。アシアナの17日以降は別途確認が必要です。",
+    "summary": "KE・OZ・BX・LJ・ZE・TW・7Cは12月の燃油サーチャージ引き下げを公示しました。 RS・YPの12月国際線旅客金額は未確認です。YPは12月公示の見出しのみ確認しました。",
+    "period": "大韓航空・エアプサン・ジンエアー・イースター航空・TWは12月1～31日、アシアナ航空は1～16日発券分。韓国発片道でBX・LJ・ZEはUSD、TWはKRWです。アシアナの17日以降は別途確認が必要です。 チェジュ航空（7C）: 12月1～31日発券・韓国発1人片道・USD",
     "answerTitle": "12月の公示金額は11月よりどう変わりますか？",
-    "answerBody": "確認済み5社の12月額は11月より低下。同じ航空会社・路線区分・公示通貨で比較します。ジンエアーは4区分のみ公示のため全体平均の増減率は表示しません。",
+    "answerBody": "確認済み7社の12月額は11月より低下。同じ航空会社・路線区分・公示通貨で比較します。ジンエアーは4区分のみ公示のため全体平均の増減率は表示しません。TWの4,000～4,999マイル区分には公示金額がありません。",
     "note": "直近4か月は9・10・11・12月。全てで4月から表示。過去の月を選ぶと直前月と比較します。換算額はサイト比較用レートです。",
     "pending": "12月公示未確認",
     "dec": "2026年12月",
@@ -188,15 +192,17 @@
     "ozPeriod": "発券2026年12月1～16日・韓国発片道。12月17日以降は統合航空会社の金額を別途確認",
     "bxPeriod": "2026年12月1～31日発券・韓国発片道・公示USD",
     "ljPeriod": "2026年12月1～31日発券・韓国発片道・USD・航空会社GDS公示",
-    "zePeriod": "2026年12月1～31日発券・韓国発片道・USD・航空会社GDS公示"
+    "zePeriod": "2026年12月1～31日発券・韓国発片道・USD・航空会社GDS公示",
+    "twPeriod": "2026年12月1～31日発券・韓国発片道・公示KRW",
+    "jejuPeriod": "12月1～31日発券・韓国発1人片道・USD"
   },
   "zh": {
     "title": "燃油附加费档案 | 2026年4月至12月",
     "h1": "2026年4月至12月国际线燃油附加费档案",
-    "summary": "11月金额适用于11月1日至30日出票。12月已核实大韩、韩亚、釜山、真航空及易斯达航空，其余4家尚未核实。",
-    "period": "大韩、釜山、真航空及易斯达为12月1日至31日出票，韩亚为1日至16日。均为韩国出发单程；BX、LJ、ZE以USD公告。韩亚17日起金额须另行核实。",
+    "summary": "KE、OZ、BX、LJ、ZE、TW及7C已公告下调12月燃油附加费。 RS、YP的12月国际客运金额尚未核实；YP仅确认了12月公告标题。",
+    "period": "大韩、釜山、真航空、易斯达及TW为12月1日至31日出票，韩亚为1日至16日。均为韩国出发单程；BX、LJ、ZE以USD公告，TW以KRW公告。韩亚17日起金额须另行核实。 济州航空（7C）: 12月1日至31日出票·韩国出发每人单程·USD",
     "answerTitle": "12月公告金额比11月如何变化？",
-    "answerBody": "已核实5家航司12月金额低于11月。按相同航司、航线组及原币种比较。真航空仅公布4个区间，因此不显示整体平均变化率。",
+    "answerBody": "已核实7家航司12月金额低于11月。按相同航司、航线组及原币种比较。真航空仅公布4个区间，因此不显示整体平均变化率。TW的4,000至4,999英里区间没有公告金额。",
     "note": "最近4个月为9、10、11、12月；全部显示4月起档案。选择历史月份时与其上月比较。换算金额使用网站比较汇率。",
     "pending": "12月公告尚未核实",
     "dec": "2026年12月",
@@ -207,15 +213,17 @@
     "ozPeriod": "出票2026年12月1日至16日 · 韩国出发单程。12月17日起查阅合并后航空公司的金额（须另行确认）",
     "bxPeriod": "2026年12月1日至31日出票·韩国出发单程·公告USD",
     "ljPeriod": "2026年12月1日至31日出票·韩国出发单程·USD·航司GDS公告",
-    "zePeriod": "2026年12月1日至31日出票·韩国出发单程·USD·航司GDS公告"
+    "zePeriod": "2026年12月1日至31日出票·韩国出发单程·USD·航司GDS公告",
+    "twPeriod": "2026年12月1日至31日出票·韩国出发单程·公告KRW",
+    "jejuPeriod": "12月1日至31日出票·韩国出发每人单程·USD"
   },
   "fr": {
     "title": "Archives des surtaxes | avril–décembre 2026",
     "h1": "Archives des surtaxes internationales avril–décembre 2026",
-    "summary": "Les montants de novembre concernent une émission du 1er au 30. Décembre couvre Korean Air, Asiana, Air Busan, Jin Air et Eastar Jet ; quatre compagnies restent non vérifiées.",
-    "period": "Émission du 1er au 31 décembre pour Korean Air, Air Busan, Jin Air et Eastar Jet ; du 1er au 16 pour Asiana. Aller simple depuis la Corée ; BX/LJ/ZE publient en USD. Vérifier séparément Asiana dès le 17.",
+    "summary": "KE, OZ, BX, LJ, ZE, TW et 7C ont annoncé une baisse des surcharges de décembre. Les montants passagers de décembre pour RS et YP restent non vérifiés. Seul le titre de l’avis YP était accessible.",
+    "period": "Émission du 1er au 31 décembre pour Korean Air, Air Busan, Jin Air, Eastar Jet et TW ; du 1er au 16 pour Asiana. Aller simple depuis la Corée ; BX/LJ/ZE publient en USD et TW en KRW. Vérifier séparément Asiana dès le 17. Jeju Air (7C): Émission du 1er au 31 décembre · une personne, aller simple de Corée · USD",
     "answerTitle": "Comment décembre évolue-t-il par rapport à novembre ?",
-    "answerBody": "Les montants vérifiés des cinq compagnies baissent en décembre. Comparer la même compagnie, le même groupe de lignes et la devise d’origine. Jin Air ne publie que quatre tranches : la variation moyenne globale reste non affichée.",
+    "answerBody": "Les montants vérifiés des sept compagnies baissent en décembre. Comparer la même compagnie, le même groupe de lignes et la devise d’origine. Jin Air ne publie que quatre tranches : la variation moyenne globale reste non affichée. TW ne publie aucun montant pour la tranche de 4 000 à 4 999 miles.",
     "note": "Quatre derniers mois : septembre, octobre, novembre, décembre. Tout affiche depuis avril. Un mois historique est comparé au précédent. Les conversions utilisent les taux comparatifs du site.",
     "pending": "Avis de décembre non vérifié",
     "dec": "Décembre 2026",
@@ -226,15 +234,17 @@
     "ozPeriod": "Émission du 1er au 16 déc. 2026 · aller simple depuis la Corée. Dès le 17 déc., vérifier séparément les montants de la compagnie intégrée",
     "bxPeriod": "Émission du 1er au 31 déc. 2026 · aller simple depuis la Corée · publication en USD",
     "ljPeriod": "Émission du 1er au 31 déc. 2026 · aller simple depuis la Corée · USD · avis GDS de la compagnie",
-    "zePeriod": "Émission du 1er au 31 déc. 2026 · aller simple depuis la Corée · USD · avis GDS de la compagnie"
+    "zePeriod": "Émission du 1er au 31 déc. 2026 · aller simple depuis la Corée · USD · avis GDS de la compagnie",
+    "twPeriod": "Émission du 1er au 31 déc. 2026 · aller simple depuis la Corée · publication en KRW",
+    "jejuPeriod": "Émission du 1er au 31 décembre · une personne, aller simple de Corée · USD"
   },
   "de": {
     "title": "Kerosinzuschlag-Archiv | April–Dezember 2026",
     "h1": "Internationales Kerosinzuschlag-Archiv April–Dezember 2026",
-    "summary": "November gilt für Ausstellungen vom 1.–30. November. Für Dezember sind Korean Air, Asiana, Air Busan, Jin Air und Eastar Jet geprüft; vier Airlines bleiben ungeprüft.",
-    "period": "Ausstellung vom 1.–31. Dezember bei Korean Air, Air Busan, Jin Air und Eastar Jet; vom 1.–16. bei Asiana. Einfacher Flug ab Korea; BX/LJ/ZE veröffentlichen in USD. Asiana ab dem 17. separat prüfen.",
+    "summary": "KE, OZ, BX, LJ, ZE, TW und 7C haben niedrigere Dezember-Zuschläge veröffentlicht. Die Dezember-Passagierbeträge für RS und YP bleiben ungeprüft. Bei YP war nur der Titel der Dezember-Mitteilung zugänglich.",
+    "period": "Ausstellung vom 1.–31. Dezember für Korean Air, Air Busan, Jin Air, Eastar Jet und TW; vom 1.–16. für Asiana. Einfach ab Korea; BX/LJ/ZE veröffentlichen in USD, TW in KRW. Asiana ab dem 17. gesondert prüfen. Jeju Air (7C): Ausstellung 1.–31. Dezember · eine Person, einfach ab Korea · USD",
     "answerTitle": "Wie verändert sich Dezember gegenüber November?",
-    "answerBody": "Die geprüften Dezemberbeträge der fünf Airlines sind niedriger als im November. Gleiche Airline, Streckengruppe und Originalwährung vergleichen. Jin Air veröffentlicht nur vier Gruppen; eine Änderung des Gesamtdurchschnitts wird deshalb nicht angezeigt.",
+    "answerBody": "Die geprüften Dezemberbeträge der sieben Airlines sind niedriger als im November. Gleiche Airline, Streckengruppe und Originalwährung vergleichen. Jin Air veröffentlicht nur vier Gruppen; eine Änderung des Gesamtdurchschnitts wird deshalb nicht angezeigt. TW veröffentlicht keinen Betrag für die Gruppe von 4.000 bis 4.999 Meilen.",
     "note": "Letzte vier Monate: September, Oktober, November, Dezember. Alle zeigt ab April. Historische Monate werden mit dem jeweiligen Vormonat verglichen. Umrechnungen nutzen Vergleichskurse der Website.",
     "pending": "Dezember-Mitteilung ungeprüft",
     "dec": "Dezember 2026",
@@ -245,7 +255,9 @@
     "ozPeriod": "Ausstellung 1.–16.12.2026 · einfach ab Korea. Ab 17.12. Beträge der integrierten Airline gesondert prüfen",
     "bxPeriod": "Ausstellung 1.–31.12.2026 · einfach ab Korea · veröffentlicht in USD",
     "ljPeriod": "Ausstellung 1.–31. Dez. 2026 · einfacher Flug ab Korea · USD · GDS-Mitteilung der Airline",
-    "zePeriod": "Ausstellung 1.–31. Dez. 2026 · einfacher Flug ab Korea · USD · GDS-Mitteilung der Airline"
+    "zePeriod": "Ausstellung 1.–31. Dez. 2026 · einfacher Flug ab Korea · USD · GDS-Mitteilung der Airline",
+    "twPeriod": "Ausstellung 1.–31. Dez. 2026 · einfacher Flug ab Korea · veröffentlicht in KRW",
+    "jejuPeriod": "Ausstellung 1.–31. Dezember · eine Person, einfach ab Korea · USD"
   }
 };
   var graphLabels={
@@ -264,7 +276,7 @@
     'graph.filter.nov':p.nov,'graph.th.nov':p.thNov,'graph.pending.nov':p.pending,'graph.notice.oct':p.octNotice,'graph.notice.nov':p.novNotice,
     'graph.filter.dec':decemberCopy[lang].dec,'graph.th.dec':decemberCopy[lang].thDec,'graph.pending.dec':decemberCopy[lang].pending,
     'graph.notice.dec':decemberCopy[lang].decNotice,'graph.change.template':decemberCopy[lang].compare,
-    'graph.period.dec.KE':decemberCopy[lang].kePeriod,'graph.period.dec.OZ':decemberCopy[lang].ozPeriod,'graph.period.dec.BX':decemberCopy[lang].bxPeriod,'graph.period.dec.LJ':decemberCopy[lang].ljPeriod,'graph.period.dec.ZE':decemberCopy[lang].zePeriod,
+    'graph.period.dec.KE':decemberCopy[lang].kePeriod,'graph.period.dec.OZ':decemberCopy[lang].ozPeriod,'graph.period.dec.BX':decemberCopy[lang].bxPeriod,'graph.period.dec.LJ':decemberCopy[lang].ljPeriod,'graph.period.dec.ZE':decemberCopy[lang].zePeriod,'graph.period.dec.TW':decemberCopy[lang].twPeriod,'graph.period.dec.7C':decemberCopy[lang].jejuPeriod,
     'graph.noBand':graphLabels[lang][0],'graph.rateUnavailable':graphLabels[lang][1],'graph.noData':graphLabels[lang][2],
     'graph.related.june':graphLabels[lang][3]
   };if(lang==='zh')values['airline.YP']='Air Premia (YP)';

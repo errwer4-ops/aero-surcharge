@@ -1,0 +1,116 @@
+{
+  "completedAt": "2026-11-25T00:40:33.808Z",
+  "cutoff": "2026-11-25T09:00:00+09:00",
+  "scope": "local modifications and verification only; no commit, push, deployment or external messages",
+  "passed": true,
+  "sourceDigest": "e45708e3fd6a7466fd6e916fe4396750325fe35258be975145d4485953438ebb",
+  "operationalDigest": "58fe3f43f77319c5970c8cded41e3d9ef55705e08d59d2e06c3b007507f8de5b",
+  "head": "76a2aab75609adf59edce55b611e1783e74d26e1",
+  "automatedTests": 132,
+  "release": {
+    "evidence": "artifacts/review-verification/2026-11-25T00-32-17-105Z/summary.json",
+    "startedAt": "2026-11-25T00:32:17.107Z",
+    "finishedAt": "2026-11-25T00:39:18.947Z",
+    "checks": [
+      {
+        "name": "native",
+        "exitCode": 0
+      },
+      {
+        "name": "static",
+        "exitCode": 0
+      },
+      {
+        "name": "data",
+        "exitCode": 0
+      },
+      {
+        "name": "service-data",
+        "exitCode": 0
+      },
+      {
+        "name": "urls",
+        "exitCode": 0
+      },
+      {
+        "name": "myrealtrip",
+        "exitCode": 0
+      },
+      {
+        "name": "platform",
+        "exitCode": 0
+      },
+      {
+        "name": "home-period",
+        "exitCode": 0
+      },
+      {
+        "name": "home-interactions",
+        "exitCode": 0
+      },
+      {
+        "name": "news-loading",
+        "exitCode": 0
+      },
+      {
+        "name": "graph-notices",
+        "exitCode": 0
+      },
+      {
+        "name": "locale-period",
+        "exitCode": 0
+      },
+      {
+        "name": "planner",
+        "exitCode": 0
+      },
+      {
+        "name": "calculator",
+        "exitCode": 0
+      },
+      {
+        "name": "seo-snapshot",
+        "exitCode": 0
+      }
+    ],
+    "sourceChangedDuringRun": false
+  },
+  "screens": {
+    "evidence": "artifacts/review-verification/market-nov25/verification/verification.json",
+    "completedAt": "2026-11-25T00:30:39.512Z",
+    "checks": 72,
+    "pages": 6,
+    "languages": 6,
+    "widths": [
+      1440,
+      390
+    ],
+    "delayedStabilitySeconds": 12.5,
+    "consoleErrors": 0,
+    "localAssetFailures": 0,
+    "externalRequestsBlocked": true
+  },
+  "preservation": {
+    "preexistingUntrackedFilesUnchanged": true,
+    "priorArticles": 200,
+    "priorSnapshots": 57,
+    "indexUnchanged": true
+  },
+  "notices": {
+    "confirmed": 7,
+    "numericAmounts": 44,
+    "newAirline": "7C",
+    "unverified": [
+      "RS",
+      "YP"
+    ]
+  },
+  "limitations": [
+    "External APIs and analytics blocked in local browser tests; no production analytics, affiliate conversion or deployment verification.",
+    "Official MOPS mean, official stage, period FX average, OZ December17+ and three unresolved Jeju route aliases remain unverified."
+  ],
+  "evidenceHashes": {
+    "release": "6160bd75c5a80374bf7794c0a8f8548d61a63def5460e0400ce3f123d335c23c",
+    "screens": "ec289e14af99f9253d2b38e268a73f7437294760eaa1914fa3aaff090486ee77"
+  }
+}

@@ -504,8 +504,11 @@
     var stale = /20260910|20260908|20260907|20260904|20260903|20260902|20260831|20260828|20260827|136163|1374|five-week-high|sept2-close|global-jetfuel-15685-down|asia-jetfuel-supply-fujairah|hormuz-kpler|blacklist-56/i;
     list = list.filter(function(item){
       var id = item && item.id ? String(item.id) : '';
+      // Current articles are reinserted below. Deduplicate before the legacy
+      // airline-name exception, including new IDs containing "jeju".
+      if(newsCards.some(function(card){ return card.id === id; })) return false;
       if(/september-surcharge|airpremia|tway|jeju|eastar|airseoul/i.test(id)) return true;
-      return !stale.test(id) && !newsCards.some(function(card){ return card.id === id; });
+      return !stale.test(id);
     });
     newsCards.slice().reverse().forEach(function(item){
       var localized = item.i18n[lang()] || item.i18n.en || item.i18n.ko;

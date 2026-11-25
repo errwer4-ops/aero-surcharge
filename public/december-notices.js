@@ -445,6 +445,404 @@ var notices=[
   "postPeriodRule": null,
   "infantExemption": "under_2_without_seat"
 }
+,
+{
+  "code": "TW",
+  "month": "2026-12",
+  "bands": [
+    "0~599 mi",
+    "600~1,199 mi",
+    "1,200~1,799 mi",
+    "1,800~2,399 mi",
+    "2,400~3,999 mi",
+    "4,000~4,999 mi",
+    "5,000+ mi"
+  ],
+  "amounts": [
+    40100,
+    69600,
+    86900,
+    112400,
+    121700,
+    null,
+    272900
+  ],
+  "december": [
+    40100,
+    69600,
+    86900,
+    112400,
+    121700,
+    null,
+    272900
+  ],
+  "november": [
+    43400,
+    76000,
+    95000,
+    123500,
+    133000,
+    null,
+    299800
+  ],
+  "majorRoutesKo": [
+    "인천-후쿠오카; 대구-후쿠오카; 청주-후쿠오카; 부산-후쿠오카; 제주-후쿠오카; 인천-사가; 대구-사가; 부산-사가; 인천-오이타; 부산-오이타; 인천-구마모토; 대구-구마모토; 인천-오사카; 대구-오사카; 부산-오사카; 제주-오사카; 청주-오사카; 인천-가고시마; 제주-나고야; 인천-고베; 인천-칭다오; 인천-지난; 인천-선양; 대구-옌지; 청주-옌지; 인천-다싱; 인천-린이",
+    "인천-나고야; 인천-오키나와; 대구-오키나와; 인천-나리타; 대구-나리타; 제주-나리타; 부산-나리타; 인천-삿포로; 대구-삿포로; 부산-삿포로; 인천-아사히가와; 청주-아사히카와; 김포-타이베이(송산); 대구-타이베이(타오위안); 부산-타이베이(타오위안); 제주-타이베이(타오위안); 청주-타이베이(타오위안); 인천-타이중; 부산-타이중; 인천-가오슝; 김포-가오슝; 부산-가오슝; 제주-가오슝; 인천-원저우; 인천-우한; 대구-장자제; 양양-옌지; 인천-윈청; 인천-하이라얼; 대구-후허하오터; 제주-홍콩; 제주-마카오",
+    "인천-홍콩; 대구-홍콩; 부산-홍콩; 인천-마카오; 인천-산야; 부산-산야; 인천-하이커우; 제주-난닝; 인천-하노이; 대구-하노이; 부산-하노이; 대구-세부; 인천-칼리보; 대구-칼리보; 인천-클락; 대구-클락; 인천-울란바토르; 대구-울란바토르; 청주-울란바토르",
+    "인천-괌; 대구-괌; 인천-사이판; 인천-방콕(수완나품/돈므앙); 대구-방콕(수완나품); 청주-방콕; 인천-치앙마이; 대구-치앙마이; 부산-치앙마이; 인천-비엔티안; 대구-비엔티안; 부산-비엔티안; 인천-호치민; 인천-다낭; 대구-다낭; 부산-다낭; 청주-다낭; 인천-나트랑; 대구-나트랑; 청주-나트랑; 부산-나트랑; 인천-푸꾸옥; 인천-세부; 인천-코타키나발루; 대구-코타키나발루; 부산-코타키나발루; 인천-씨엠립",
+    "인천-푸켓; 인천-싱가포르; 제주-싱가포르; 청주-발리; 인천-자카르타; 인천-비슈케크; 인천-타슈켄트",
+    "",
+    "인천-시드니; 인천-자그레브; 인천-바르셀로나; 인천-로마; 인천-파리; 인천-프랑크푸르트; 인천-밴쿠버"
+  ],
+  "routesByGroup": [
+    [
+      "ICN-FUK",
+      "TAE-FUK",
+      "CJJ-FUK",
+      "PUS-FUK",
+      "CJU-FUK",
+      "ICN-HSG",
+      "TAE-HSG",
+      "PUS-HSG",
+      "ICN-OIT",
+      "PUS-OIT",
+      "ICN-KMJ",
+      "TAE-KMJ",
+      "ICN-KIX",
+      "TAE-KIX",
+      "PUS-KIX",
+      "CJU-KIX",
+      "CJJ-KIX",
+      "ICN-KOJ",
+      "CJU-NGO",
+      "ICN-UKB",
+      "ICN-TAO",
+      "ICN-TNA",
+      "ICN-SHE",
+      "TAE-YNJ",
+      "CJJ-YNJ"
+    ],
+    [
+      "ICN-NGO",
+      "ICN-OKA",
+      "TAE-OKA",
+      "ICN-NRT",
+      "TAE-NRT",
+      "CJU-NRT",
+      "PUS-NRT",
+      "ICN-CTS",
+      "TAE-CTS",
+      "PUS-CTS",
+      "ICN-AKJ",
+      "CJJ-AKJ",
+      "GMP-TSA",
+      "TAE-TPE",
+      "PUS-TPE",
+      "CJU-TPE",
+      "CJJ-TPE",
+      "ICN-RMQ",
+      "PUS-RMQ",
+      "ICN-KHH",
+      "GMP-KHH",
+      "PUS-KHH",
+      "CJU-KHH",
+      "TAE-DYG",
+      "TAE-HET",
+      "CJU-HKG",
+      "CJU-MFM"
+    ],
+    [
+      "ICN-HKG",
+      "TAE-HKG",
+      "PUS-HKG",
+      "ICN-MFM",
+      "ICN-SYX",
+      "PUS-SYX",
+      "ICN-HAK",
+      "ICN-HAN",
+      "TAE-HAN",
+      "PUS-HAN",
+      "TAE-CEB",
+      "ICN-KLO",
+      "TAE-KLO",
+      "ICN-CRK",
+      "TAE-CRK",
+      "ICN-UBN",
+      "TAE-UBN",
+      "CJJ-UBN"
+    ],
+    [
+      "ICN-GUM",
+      "TAE-GUM",
+      "ICN-SPN",
+      "ICN-BKK",
+      "ICN-DMK",
+      "TAE-BKK",
+      "ICN-CNX",
+      "TAE-CNX",
+      "PUS-CNX",
+      "ICN-VTE",
+      "TAE-VTE",
+      "PUS-VTE",
+      "ICN-SGN",
+      "ICN-DAD",
+      "TAE-DAD",
+      "PUS-DAD",
+      "CJJ-DAD",
+      "ICN-CXR",
+      "TAE-CXR",
+      "CJJ-CXR",
+      "PUS-CXR",
+      "ICN-PQC",
+      "ICN-CEB",
+      "ICN-BKI",
+      "TAE-BKI",
+      "PUS-BKI",
+      "ICN-SAI"
+    ],
+    [
+      "ICN-HKT",
+      "ICN-SIN",
+      "CJU-SIN",
+      "CJJ-DPS",
+      "ICN-CGK",
+      "ICN-BSZ",
+      "ICN-TAS"
+    ],
+    [],
+    [
+      "ICN-SYD",
+      "ICN-ZAG",
+      "ICN-BCN",
+      "ICN-FCO",
+      "ICN-CDG",
+      "ICN-FRA",
+      "ICN-YVR"
+    ]
+  ],
+  "currency": "KRW",
+  "direction": "one_way",
+  "departureCountry": "KR",
+  "url": "https://www.trinityairways.com/app/customerCenter/notice/retrieve/12752",
+  "ticketingStart": "2026-12-01",
+  "ticketingEnd": "2026-12-31",
+  "noticeDate": "2026-11-19",
+  "noticePublishedAt": null,
+  "publishedAtDisplay": "2026-11-19 09:03",
+  "publicationTimePrecision": "minute_timezone_unspecified",
+  "publicationTimezoneExplicit": false,
+  "collectedAt": "2026-11-19T06:50:02.246Z",
+  "verifiedAt": "2026-11-19T06:50:02.498Z",
+  "status": "official_notice_verified_against_web",
+  "sourceKind": "consumer_official_site",
+  "dataStatus": "confirmed",
+  "officialStage": null,
+  "postPeriodRateConfirmed": null,
+  "postPeriodRule": null,
+  "infantExemption": "under_2_without_seat",
+  "applicationBasis": "ticketing_date",
+  "afterPurchaseAdjustment": false,
+  "missingBandIndices": [
+    5
+  ],
+  "routeMappingScope": "Only independently resolved airport-code routes are used for lookups; full published Korean route names retained in majorRoutesKo",
+  "routeMappingUnresolved": [
+    {
+      "group": 1,
+      "literal": "인천-다싱",
+      "status": "unresolved",
+      "reason": "No existing Korean dictionary binding for다싱; do not substitutePEK(베이징)."
+    },
+    {
+      "group": 1,
+      "literal": "인천-린이",
+      "status": "unresolved",
+      "reason": "No existing Korean dictionary binding for린이."
+    },
+    {
+      "group": 2,
+      "literal": "인천-원저우",
+      "status": "unresolved",
+      "reason": "No existing Korean dictionary binding for원저우."
+    },
+    {
+      "group": 2,
+      "literal": "인천-우한",
+      "status": "unresolved",
+      "reason": "WUH appears as route-feed code but no Korean label binding; routefeed alone is not an authoritative name-code dictionary."
+    },
+    {
+      "group": 2,
+      "literal": "양양-옌지",
+      "status": "unresolved",
+      "reason": "Origin Korean label missing from existingdictionary; KR_AIRPORT_CODES containsYNY but does not by itself establish양양 binding."
+    },
+    {
+      "group": 2,
+      "literal": "인천-윈청",
+      "status": "unresolved",
+      "reason": "No existing Korean dictionary binding for윈청."
+    },
+    {
+      "group": 2,
+      "literal": "인천-하이라얼",
+      "status": "unresolved",
+      "reason": "No existing Korean dictionary binding for하이라얼."
+    },
+    {
+      "group": 3,
+      "literal": "제주-난닝",
+      "status": "unresolved",
+      "reason": "No existing Korean dictionary binding for난닝."
+    },
+    {
+      "group": 4,
+      "literal": "청주-방콕",
+      "status": "unresolved",
+      "reason": "Source청주-방콕 does not name airport; legacyCJJ-BKK alone cannot distinguishSuvarnabhumi/DonMueang.",
+      "candidateCodes": [
+        "BKK",
+        "DMK"
+      ]
+    }
+  ],
+  "sourceTableCaptionCaveat": "Original fare table caption says November; article title and explicit ticketing period identify December. Original source preserved."
+},
+{
+  "code": "7C",
+  "month": "2026-12",
+  "bands": [
+    "1~500 mi",
+    "500~1,000 mi",
+    "1,000~1,500 mi",
+    "1,500~2,000 mi",
+    "2,000~2,500 mi",
+    "2,500 mi~"
+  ],
+  "amounts": [
+    40,
+    51,
+    61,
+    73,
+    82,
+    95
+  ],
+  "december": [
+    40,
+    51,
+    61,
+    73,
+    82,
+    95
+  ],
+  "november": [
+    43,
+    54,
+    66,
+    79,
+    89,
+    103
+  ],
+  "majorRoutesKo": [
+    "한국 - 후쿠오카, 오사카(부산발), 마쓰야마, 오이타, 히로시마, 가고시마, 나가사키, 웨이하이, 옌타이, 옌지, 칭다오, 난퉁, 상하이(푸동) (운항거리 1~500mile 미만)",
+    "한국 -오사카(인천/김포발), 도쿄, 삿포로, 오키나와, 나고야, 시즈오카, 하코다테, 고베, 자무스, 하얼빈, 스자좡, 타이베이, 베이징  (운항거리 500~1000mile 미만)",
+    "한국 - 홍콩, 마카오, 가오슝, 울란바타르, 장자제, 구이린, 클락(부산발) (운항거리 1000~1500mile 미만)",
+    "한국 - 마닐라, 세부, 클락, 보홀, 하노이, 다낭, 비엔티안(인천발), 괌(부산발), 사이판 (운항거리 1500~2000mile 미만)",
+    "한국 - 방콕, 비엔티안(부산발), 치앙마이, 달랏, 냐짱(나트랑), 호찌민, 푸꾸옥, 코타키나발루, 괌(인천발) (운항거리 2000~2500mile 미만)",
+    "한국 - 싱가포르, 덴파사르, 바탐 (운항거리 2500mile~ 이상)"
+  ],
+  "routesByGroup": [
+    [
+      "ICN-FUK",
+      "ICN-MYJ",
+      "ICN-OIT",
+      "ICN-HIJ",
+      "ICN-KOJ",
+      "ICN-NGS",
+      "ICN-WEH",
+      "ICN-YNT",
+      "ICN-YNJ",
+      "ICN-TAO",
+      "ICN-NTG",
+      "ICN-PVG",
+      "PUS-FUK",
+      "PUS-OIT",
+      "CJU-PVG",
+      "PUS-KIX"
+    ],
+    [
+      "ICN-NRT",
+      "ICN-CTS",
+      "ICN-OKA",
+      "ICN-NGO",
+      "ICN-FSZ",
+      "ICN-HKD",
+      "ICN-HRB",
+      "ICN-TPE",
+      "ICN-PEK",
+      "GMP-NRT",
+      "GMP-TPE",
+      "ICN-KIX",
+      "GMP-KIX"
+    ],
+    [
+      "ICN-HKG",
+      "ICN-MFM",
+      "ICN-KHH",
+      "ICN-DYG",
+      "ICN-KWL",
+      "CJU-HKG",
+      "PUS-CRK"
+    ],
+    [
+      "ICN-MNL",
+      "ICN-CEB",
+      "ICN-TAG",
+      "ICN-HAN",
+      "ICN-DAD",
+      "ICN-SPN",
+      "ICN-VTE",
+      "PUS-GUM",
+      "ICN-CRK"
+    ],
+    [
+      "ICN-BKK",
+      "ICN-CNX",
+      "ICN-DLI",
+      "ICN-SGN",
+      "ICN-PQC",
+      "ICN-BKI",
+      "ICN-GUM"
+    ],
+    [
+      "ICN-SIN",
+      "ICN-DPS",
+      "ICN-BTH"
+    ]
+  ],
+  "currency": "USD",
+  "direction": "one_way",
+  "departureCountry": "KR",
+  "url": "https://www.jejuair.net/ko/customerServiceCenter/noticeDetail.do?billboardNo=0000000890",
+  "officialDataUrl": "https://www.jejuair.net/ko/customerServiceCenter/noticeDetail.json",
+  "ticketingStart": "2026-12-01",
+  "ticketingEnd": "2026-12-31",
+  "noticeDate": "2026-11-19",
+  "noticePublishedAt": "2026-11-19",
+  "publicationTimePrecision": "date",
+  "collectedAt": "2026-11-25T00:05:38.498Z",
+  "verifiedAt": "2026-11-25T00:05:38.660Z",
+  "status": "official_notice_verified_against_web",
+  "sourceKind": "consumer_official_site",
+  "dataStatus": "confirmed",
+  "officialStage": null,
+  "postPeriodRateConfirmed": null,
+  "postPeriodRule": null,
+  "infantExemption": "under_2_without_seat",
+  "applicationBasis": "ticketing_date",
+  "afterPurchaseAdjustment": false,
+  "routeMappingScope": "Published destination groups and named origin exceptions, restricted to existing 7C route-code bindings. No new flight routes or schedules asserted. Unmapped existing aliases stay unconfirmed."
+}
 ];
 function freeze(value){if(value&&typeof value==='object'){Object.keys(value).forEach(function(k){freeze(value[k]);});Object.freeze(value);}return value;}
 function getNotice(code){return notices.find(function(n){return n.code===code;})||null;}
@@ -453,5 +851,5 @@ function record(code,index,origin,destination){
  var value={airline:code,month:'2026-12',origin:origin,destination:destination,currency:n.currency,direction:n.direction,departureCountry:n.departureCountry,basis:n.bands[index],band:n.bands[index],sourceBand:n.bands[index],bandIndex:index,amount:n.amounts[index],status:'unconfirmed',validationStatus:'passed',sourceUrl:n.url,publishedAt:n.noticeDate,collectedAt:n.collectedAt,effectiveFrom:n.ticketingStart,effectiveTo:n.ticketingEnd};
  var core=root.AeroCalculatorCore;if(!core&&typeof module==='object'&&module.exports)core=require('./calculator-platform-core.js');return core?core.reconcile(value):value;
 }
-return freeze({month:'2026-12',checkedAt:"2026-11-17T11:28:06.718Z",notices:notices,unverifiedAirlines:['7C','RS','TW','YP'],getNotice:getNotice,record:record});
+return freeze({month:'2026-12',checkedAt:"2026-11-25T00:05:38.660Z",notices:notices,unverifiedAirlines:['RS','YP'],getNotice:getNotice,record:record});
 });

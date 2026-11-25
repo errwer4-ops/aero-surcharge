@@ -1,0 +1,340 @@
+{
+  "reviewedAt": "2026-11-25T00:05:38.660Z",
+  "informationCutoff": "2026-11-25T09:00:00+09:00",
+  "availability": "Dated November19 notice title and indexed official six-row body observed before November25 cutoff; official read-only JSON endpoint discovered in its own noticeDetail.js and downloaded afterward. Retrieval is not publication time.",
+  "source": {
+    "airline": "7C",
+    "url": "https://www.jejuair.net/ko/customerServiceCenter/noticeDetail.do?billboardNo=0000000890",
+    "dataUrl": "https://www.jejuair.net/ko/customerServiceCenter/noticeDetail.json",
+    "publishedDate": "2026-11-19",
+    "publishedAt": null,
+    "publicationTimePrecision": "date",
+    "request": {
+      "url": "https://www.jejuair.net/ko/customerServiceCenter/noticeDetail.json",
+      "status": 200,
+      "requestedAt": "2026-11-25T00:05:38.498Z",
+      "receivedAt": "2026-11-25T00:05:38.660Z",
+      "sha256": "160315665570830493c1a75f89aa48ecc2b41d9f60a8bd932478da1cddb35d77"
+    },
+    "originalResponse": {
+      "code": "0000",
+      "message": "SUCCESS",
+      "data": {
+        "mtxCt": 21,
+        "mtxTt": [
+          {
+            "inputSeno": 1,
+            "billboardTypeCd": "BTTP000006",
+            "inputTypeDivCd": "TDTP000013",
+            "billboardNo": "0000000890",
+            "inputTypeCd": "ITTP000030",
+            "langCd": "ko",
+            "inputCont": "편도운임 적용 기준이며 유가에 따라 유류할증료는 변동될 수 있습니다.\n유류할증료는 1개월 간격으로 사전 고지되며 탑승일과 관계없이 발권일 기준으로 적용됩니다.\n구매 후 탑승시점에 유류할증료가 인상되어도 차액을 징수하지 않으며 인하되어도 환급되지 않습니다.\n유류할증료는 출발 국가에 따라 적용 기준이 상이하며, 해외 출발 항공권의 경우 국내 출발 항공권과 다른 금액이 적용될 수 있습니다.\n\n부과대상 : 모든 유/무상 항공권\n면제대상 : 좌석을 점유하지 않는 만 2세 미만의 유아 (Infant)",
+            "inputGrno": "1-1"
+          },
+          {
+            "inputSeno": 2,
+            "billboardTypeCd": "BTTP000006",
+            "inputTypeDivCd": "TDTP000013",
+            "billboardNo": "0000000890",
+            "inputTypeCd": "ITTP000031",
+            "langCd": "ko",
+            "inputCont": "현 행 (2026년 11월)",
+            "inputGrno": "1-1"
+          },
+          {
+            "inputSeno": 3,
+            "billboardTypeCd": "BTTP000006",
+            "inputTypeDivCd": "TDTP000013",
+            "billboardNo": "0000000890",
+            "inputTypeCd": "ITTP000032",
+            "langCd": "ko",
+            "inputCont": "변 경 (2026년 12월)",
+            "inputGrno": "1-1"
+          },
+          {
+            "inputSeno": 4,
+            "billboardTypeCd": "BTTP000006",
+            "inputTypeDivCd": "TDTP000013",
+            "billboardNo": "0000000890",
+            "inputTypeCd": "ITTP000033",
+            "langCd": "ko",
+            "inputCont": "한국 - 후쿠오카, 오사카(부산발), 마쓰야마, 오이타, 히로시마, 가고시마, 나가사키, 웨이하이, 옌타이, 옌지, 칭다오, 난퉁, 상하이(푸동) (운항거리 1~500mile 미만)",
+            "inputGrno": "1-1"
+          },
+          {
+            "inputSeno": 5,
+            "billboardTypeCd": "BTTP000006",
+            "inputTypeDivCd": "TDTP000013",
+            "billboardNo": "0000000890",
+            "inputTypeCd": "ITTP000034",
+            "langCd": "ko",
+            "inputCont": "USD 43",
+            "inputGrno": "1-1"
+          },
+          {
+            "inputSeno": 6,
+            "billboardTypeCd": "BTTP000006",
+            "inputTypeDivCd": "TDTP000013",
+            "billboardNo": "0000000890",
+            "inputTypeCd": "ITTP000035",
+            "langCd": "ko",
+            "inputCont": "USD 40",
+            "inputGrno": "1-1"
+          },
+          {
+            "inputSeno": 7,
+            "billboardTypeCd": "BTTP000006",
+            "inputTypeDivCd": "TDTP000013",
+            "billboardNo": "0000000890",
+            "inputTypeCd": "ITTP000033",
+            "langCd": "ko",
+            "inputCont": "한국 -오사카(인천/김포발), 도쿄, 삿포로, 오키나와, 나고야, 시즈오카, 하코다테, 고베, 자무스, 하얼빈, 스자좡, 타이베이, 베이징  (운항거리 500~1000mile 미만)",
+            "inputGrno": "1-2"
+          },
+          {
+            "inputSeno": 8,
+            "billboardTypeCd": "BTTP000006",
+            "inputTypeDivCd": "TDTP000013",
+            "billboardNo": "0000000890",
+            "inputTypeCd": "ITTP000034",
+            "langCd": "ko",
+            "inputCont": "USD 54",
+            "inputGrno": "1-2"
+          },
+          {
+            "inputSeno": 9,
+            "billboardTypeCd": "BTTP000006",
+            "inputTypeDivCd": "TDTP000013",
+            "billboardNo": "0000000890",
+            "inputTypeCd": "ITTP000035",
+            "langCd": "ko",
+            "inputCont": "USD 51",
+            "inputGrno": "1-2"
+          },
+          {
+            "inputSeno": 10,
+            "billboardTypeCd": "BTTP000006",
+            "inputTypeDivCd": "TDTP000013",
+            "billboardNo": "0000000890",
+            "inputTypeCd": "ITTP000033",
+            "langCd": "ko",
+            "inputCont": "한국 - 홍콩, 마카오, 가오슝, 울란바타르, 장자제, 구이린, 클락(부산발) (운항거리 1000~1500mile 미만)",
+            "inputGrno": "1-3"
+          },
+          {
+            "inputSeno": 11,
+            "billboardTypeCd": "BTTP000006",
+            "inputTypeDivCd": "TDTP000013",
+            "billboardNo": "0000000890",
+            "inputTypeCd": "ITTP000034",
+            "langCd": "ko",
+            "inputCont": "USD 66",
+            "inputGrno": "1-3"
+          },
+          {
+            "inputSeno": 12,
+            "billboardTypeCd": "BTTP000006",
+            "inputTypeDivCd": "TDTP000013",
+            "billboardNo": "0000000890",
+            "inputTypeCd": "ITTP000035",
+            "langCd": "ko",
+            "inputCont": "USD 61",
+            "inputGrno": "1-3"
+          },
+          {
+            "inputSeno": 13,
+            "billboardTypeCd": "BTTP000006",
+            "inputTypeDivCd": "TDTP000013",
+            "billboardNo": "0000000890",
+            "inputTypeCd": "ITTP000033",
+            "langCd": "ko",
+            "inputCont": "한국 - 마닐라, 세부, 클락, 보홀, 하노이, 다낭, 비엔티안(인천발), 괌(부산발), 사이판 (운항거리 1500~2000mile 미만)",
+            "inputGrno": "1-4"
+          },
+          {
+            "inputSeno": 14,
+            "billboardTypeCd": "BTTP000006",
+            "inputTypeDivCd": "TDTP000013",
+            "billboardNo": "0000000890",
+            "inputTypeCd": "ITTP000034",
+            "langCd": "ko",
+            "inputCont": "USD 79",
+            "inputGrno": "1-4"
+          },
+          {
+            "inputSeno": 15,
+            "billboardTypeCd": "BTTP000006",
+            "inputTypeDivCd": "TDTP000013",
+            "billboardNo": "0000000890",
+            "inputTypeCd": "ITTP000035",
+            "langCd": "ko",
+            "inputCont": "USD 73",
+            "inputGrno": "1-4"
+          },
+          {
+            "inputSeno": 16,
+            "billboardTypeCd": "BTTP000006",
+            "inputTypeDivCd": "TDTP000013",
+            "billboardNo": "0000000890",
+            "inputTypeCd": "ITTP000033",
+            "langCd": "ko",
+            "inputCont": "한국 - 방콕, 비엔티안(부산발), 치앙마이, 달랏, 냐짱(나트랑), 호찌민, 푸꾸옥, 코타키나발루, 괌(인천발) (운항거리 2000~2500mile 미만)",
+            "inputGrno": "1-5"
+          },
+          {
+            "inputSeno": 17,
+            "billboardTypeCd": "BTTP000006",
+            "inputTypeDivCd": "TDTP000013",
+            "billboardNo": "0000000890",
+            "inputTypeCd": "ITTP000034",
+            "langCd": "ko",
+            "inputCont": "USD 89",
+            "inputGrno": "1-5"
+          },
+          {
+            "inputSeno": 18,
+            "billboardTypeCd": "BTTP000006",
+            "inputTypeDivCd": "TDTP000013",
+            "billboardNo": "0000000890",
+            "inputTypeCd": "ITTP000035",
+            "langCd": "ko",
+            "inputCont": "USD 82",
+            "inputGrno": "1-5"
+          },
+          {
+            "inputSeno": 19,
+            "billboardTypeCd": "BTTP000006",
+            "inputTypeDivCd": "TDTP000013",
+            "billboardNo": "0000000890",
+            "inputTypeCd": "ITTP000033",
+            "langCd": "ko",
+            "inputCont": "한국 - 싱가포르, 덴파사르, 바탐 (운항거리 2500mile~ 이상)",
+            "inputGrno": "1-6"
+          },
+          {
+            "inputSeno": 20,
+            "billboardTypeCd": "BTTP000006",
+            "inputTypeDivCd": "TDTP000013",
+            "billboardNo": "0000000890",
+            "inputTypeCd": "ITTP000034",
+            "langCd": "ko",
+            "inputCont": "USD 103",
+            "inputGrno": "1-6"
+          },
+          {
+            "inputSeno": 21,
+            "billboardTypeCd": "BTTP000006",
+            "inputTypeDivCd": "TDTP000013",
+            "billboardNo": "0000000890",
+            "inputTypeCd": "ITTP000035",
+            "langCd": "ko",
+            "inputCont": "USD 95",
+            "inputGrno": "1-6"
+          }
+        ]
+      }
+    },
+    "reviewedAmounts": [
+      40,
+      51,
+      61,
+      73,
+      82,
+      95
+    ],
+    "reviewedNovemberAmounts": [
+      43,
+      54,
+      66,
+      79,
+      89,
+      103
+    ],
+    "conditions": "편도운임 적용 기준이며 유가에 따라 유류할증료는 변동될 수 있습니다.\n유류할증료는 1개월 간격으로 사전 고지되며 탑승일과 관계없이 발권일 기준으로 적용됩니다.\n구매 후 탑승시점에 유류할증료가 인상되어도 차액을 징수하지 않으며 인하되어도 환급되지 않습니다.\n유류할증료는 출발 국가에 따라 적용 기준이 상이하며, 해외 출발 항공권의 경우 국내 출발 항공권과 다른 금액이 적용될 수 있습니다.\n\n부과대상 : 모든 유/무상 항공권\n면제대상 : 좌석을 점유하지 않는 만 2세 미만의 유아 (Infant)",
+    "majorRoutesKo": [
+      "한국 - 후쿠오카, 오사카(부산발), 마쓰야마, 오이타, 히로시마, 가고시마, 나가사키, 웨이하이, 옌타이, 옌지, 칭다오, 난퉁, 상하이(푸동) (운항거리 1~500mile 미만)",
+      "한국 -오사카(인천/김포발), 도쿄, 삿포로, 오키나와, 나고야, 시즈오카, 하코다테, 고베, 자무스, 하얼빈, 스자좡, 타이베이, 베이징  (운항거리 500~1000mile 미만)",
+      "한국 - 홍콩, 마카오, 가오슝, 울란바타르, 장자제, 구이린, 클락(부산발) (운항거리 1000~1500mile 미만)",
+      "한국 - 마닐라, 세부, 클락, 보홀, 하노이, 다낭, 비엔티안(인천발), 괌(부산발), 사이판 (운항거리 1500~2000mile 미만)",
+      "한국 - 방콕, 비엔티안(부산발), 치앙마이, 달랏, 냐짱(나트랑), 호찌민, 푸꾸옥, 코타키나발루, 괌(인천발) (운항거리 2000~2500mile 미만)",
+      "한국 - 싱가포르, 덴파사르, 바탐 (운항거리 2500mile~ 이상)"
+    ],
+    "routeMappingScope": "Published destination groups and named origin exceptions, restricted to existing 7C route-code bindings. No new flight routes or schedules asserted. Unmapped existing aliases stay unconfirmed.",
+    "reviewedRouteBindings": [
+      [
+        "ICN-FUK",
+        "ICN-MYJ",
+        "ICN-OIT",
+        "ICN-HIJ",
+        "ICN-KOJ",
+        "ICN-NGS",
+        "ICN-WEH",
+        "ICN-YNT",
+        "ICN-YNJ",
+        "ICN-TAO",
+        "ICN-NTG",
+        "ICN-PVG",
+        "PUS-FUK",
+        "PUS-OIT",
+        "CJU-PVG",
+        "PUS-KIX"
+      ],
+      [
+        "ICN-NRT",
+        "ICN-CTS",
+        "ICN-OKA",
+        "ICN-NGO",
+        "ICN-FSZ",
+        "ICN-HKD",
+        "ICN-HRB",
+        "ICN-TPE",
+        "ICN-PEK",
+        "GMP-NRT",
+        "GMP-TPE",
+        "ICN-KIX",
+        "GMP-KIX"
+      ],
+      [
+        "ICN-HKG",
+        "ICN-MFM",
+        "ICN-KHH",
+        "ICN-DYG",
+        "ICN-KWL",
+        "CJU-HKG",
+        "PUS-CRK"
+      ],
+      [
+        "ICN-MNL",
+        "ICN-CEB",
+        "ICN-TAG",
+        "ICN-HAN",
+        "ICN-DAD",
+        "ICN-SPN",
+        "ICN-VTE",
+        "PUS-GUM",
+        "ICN-CRK"
+      ],
+      [
+        "ICN-BKK",
+        "ICN-CNX",
+        "ICN-DLI",
+        "ICN-SGN",
+        "ICN-PQC",
+        "ICN-BKI",
+        "ICN-GUM"
+      ],
+      [
+        "ICN-SIN",
+        "ICN-DPS",
+        "ICN-BTH"
+      ]
+    ],
+    "unresolvedExistingAliases": [
+      "ICN-ULN",
+      "CJU-XIY",
+      "ICN-NHA"
+    ],
+    "routeBindingEvidence": "Existing SAVING_INDEX_ROUTE_MAP[7C], observed in the local calculator; official notice names determine December groups and departure exceptions."
+  }
+}
