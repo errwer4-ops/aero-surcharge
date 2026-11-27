@@ -10,6 +10,7 @@
     de:['Monatsverlauf','Monatliche Kerosinzuschläge','Vergleichen Sie die November- und Dezember-Mitteilungen von Korean Air, Asiana, Air Busan, Jin Air, Eastar Jet Trinity Airways (TW) und Jeju Air (7C). Asiana gilt für Ausstellung bis 16. Dezember.','Darstellungsgrundlage und Datenhinweise']
   };
   Object.keys(copy).forEach(function(lang){
+    var yp=window.AeroAirPremiaDecember;if(yp)copy[lang][2]=yp.copy[lang].intro;
     window.I18N[lang]=window.I18N[lang]||{};
     keys.forEach(function(key,index){window.I18N[lang][key]=copy[lang][index];});
   });

@@ -121,12 +121,13 @@
   links.YP='https://www.airpremia.com/a/ko/customer/notice/791';
   AIRLINES.forEach(function(a){var n=(window.NOVEMBER_2026_OFFICIAL_NOTICES||[]).find(function(n){return n.code===a.code;});a.nov=n?(n.displayBandIndices?n.displayBandIndices.map(function(i){return i===null?null:n.november[i];}):n.november.slice()):a.bands.map(function(){return null;});a.novemberNoticeUrl=n?n.url:null;});
   AIRLINES.forEach(function(a){a.oct=october[a.code]?october[a.code].slice():a.bands.map(function(){return null;});if(links[a.code])a.url=links[a.code];});
+  var yp=window.AeroAirPremiaDecember;
   // Only the independently reviewed December notices can populate this month.
   // Keep every historical array and unpublished December band unchanged/null.
   AIRLINES.forEach(function(a){
-    var source=window.AeroDecemberNotices,n=source&&source.getNotice(a.code);
+    var source=window.AeroDecemberNotices,n=a.code==='YP'&&yp?yp.notice:source&&source.getNotice(a.code);
     var indices=n&&(n.displayBandIndices||n.amounts.map(function(_,i){return i;}));
-    var valid=n&&window.AeroSourceTrust&&window.AeroSourceTrust.summarize([n],source.month).verifiedCount===1&&n.currency===a.currency&&Array.isArray(n.amounts)&&indices.length===a.bands.length;
+    var valid=n&&((yp&&n===yp.notice)||(source&&window.AeroSourceTrust&&window.AeroSourceTrust.summarize([n],source.month).verifiedCount===1))&&n.currency===a.currency&&Array.isArray(n.amounts)&&indices.length===a.bands.length;
     a.dec=valid?indices.map(function(i){var value=i===null?null:n.amounts[i];return typeof value==='number'&&Number.isFinite(value)?value:null;}):a.bands.map(function(){return null;});
     a.decemberNoticeUrl=valid?n.url:null;
     a.decemberTicketingStart=valid?n.ticketingStart:null;
@@ -260,6 +261,11 @@
     "jejuPeriod": "Ausstellung 1.–31. Dezember · eine Person, einfach ab Korea · USD"
   }
 };
+  if(yp)Object.keys(decemberCopy).forEach(function(lang){
+    var a=yp.copy[lang],d=decemberCopy[lang];
+    d.summary=a.graph;d.period+=' '+a.yp+' · USD. '+a.basis;
+    d.answerBody=d.answerBody.replace(a.seven,a.eight);
+  });
   var graphLabels={
     ko:['공시 구간 없음','환산 기준 없음','금액 없음','유류할증료 전망','사이트 비교용 참고환율','실시간 시장환율·항공사 산정평균·실제 결제환율이 아닙니다.'],
     en:['No published band','Conversion rate unavailable','No amount','Fuel surcharge outlook','Site comparison reference rate','Not live market FX, an airline calculation average or a payment rate.'],
@@ -277,6 +283,7 @@
     'graph.filter.dec':decemberCopy[lang].dec,'graph.th.dec':decemberCopy[lang].thDec,'graph.pending.dec':decemberCopy[lang].pending,
     'graph.notice.dec':decemberCopy[lang].decNotice,'graph.change.template':decemberCopy[lang].compare,
     'graph.period.dec.KE':decemberCopy[lang].kePeriod,'graph.period.dec.OZ':decemberCopy[lang].ozPeriod,'graph.period.dec.BX':decemberCopy[lang].bxPeriod,'graph.period.dec.LJ':decemberCopy[lang].ljPeriod,'graph.period.dec.ZE':decemberCopy[lang].zePeriod,'graph.period.dec.TW':decemberCopy[lang].twPeriod,'graph.period.dec.7C':decemberCopy[lang].jejuPeriod,
+    'graph.period.dec.YP':yp?yp.copy[lang].yp+' · USD. '+yp.copy[lang].basis:'',
     'graph.noBand':graphLabels[lang][0],'graph.rateUnavailable':graphLabels[lang][1],'graph.noData':graphLabels[lang][2],
     'graph.related.june':graphLabels[lang][3]
   };if(lang==='zh')values['airline.YP']='Air Premia (YP)';
