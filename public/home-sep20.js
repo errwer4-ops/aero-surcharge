@@ -167,18 +167,20 @@
     var state=api&&typeof api.state==='function'?api.state(now):null;
     var market=window.AERO_MARKET_NUMBERS_LATEST||{};
     var hasNextNotice=state&&state.nextMonth===state.noticeMonth&&state.verifiedCount>0&&state.pendingCount===0;
-    var hasNextForecast=state&&market.forecastTargetMonth===state.nextMonth;
+    var hasNextForecast=state&&/^\d{4}-\d{2}$/.test(market.forecastTargetMonth||'')&&market.forecastTargetMonth>=state.nextMonth;
     Object.keys(text).forEach(function(lang){
       var c=text[lang],period=api&&typeof api.copy==='function'?api.copy(lang,now):null;
       var nextLabel=period&&period.nextLabel||c.nextMonthLabel;
       c.line1=period&&period.summary||c.statusFallback;
       c.s3=hasNextNotice?c.reflected:nextLabel+' · '+c.waitLabel;
       // A calendar rollover must not relabel the existing forecast as a new one.
-      c.quick2=(hasNextForecast?nextLabel+' ':'')+c.forecastLabel.replace(/^—\s*/, '');
+      var targetLabel=hasNextForecast?new Intl.DateTimeFormat(lang,{year:'numeric',month:'long',timeZone:'UTC'}).format(new Date(market.forecastTargetMonth+'-01T00:00:00Z')):'';
+      c.quick2=(hasNextForecast?targetLabel+' ':'')+c.forecastLabel.replace(/^—\s*/, '');
       c.quick2d=hasNextForecast?c.quickForecastDesc:c.statusFallback;
       var announced=window.AeroDecemberNotices;
       var confirmedCount=announced&&window.AeroSourceTrust?window.AeroSourceTrust.summarize(announced.notices,announced.month).verifiedCount:0;
-      if(state&&announced&&announced.month===state.nextMonth&&confirmedCount>0)c.quick2d=({"ko":"{count}개사 12월 공시 확인 · 발권 판단 보기","en":"December notices verified for {count} airlines · booking guide","ja":"{count}社の12月公示を確認・購入判断ガイド","zh":"已核实{count}家航司12月公告·出票参考","fr":"Avis de décembre vérifiés pour {count} compagnies · guide de réservation","de":"Dezembermitteilungen von {count} Airlines geprüft · Buchungsratgeber"})[lang].replace('{count}',confirmedCount);
+      if(state&&announced&&announced.month===market.forecastTargetMonth&&announced.month===state.nextMonth&&confirmedCount>0)c.quick2d=({"ko":"{count}개사 12월 공시 확인 · 발권 판단 보기","en":"December notices verified for {count} airlines · booking guide","ja":"{count}社の12月公示を確認・購入判断ガイド","zh":"已核实{count}家航司12月公告·出票参考","fr":"Avis de décembre vérifiés pour {count} compagnies · guide de réservation","de":"Dezembermitteilungen von {count} Airlines geprüft · Buchungsratgeber"})[lang].replace('{count}',confirmedCount);
+      if(hasNextForecast&&market.forecastTargetMonth==='2027-01')c.quick2d=({ko:'1월 단계·금액 미확정 · 발권 판단 보기',en:'January stages and amounts unconfirmed · booking guide',ja:'1月の段階・金額は未確定 · 購入判断',zh:'1月档位与金额未确定 · 出票参考',fr:'Barèmes et montants de janvier non confirmés',de:'Januar-Stufen und Beträge unbestätigt'})[lang];
       // Keep the relation available to renderers without rewriting stored data.
       c.noticeRelation=state&&state.relation||'archive';
     });

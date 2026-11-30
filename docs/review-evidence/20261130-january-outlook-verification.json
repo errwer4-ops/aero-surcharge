@@ -1,0 +1,283 @@
+{
+  "completedAt": "2026-11-30T01:10:36.844Z",
+  "scope": "January 2027 outlook editorial transition; local verification",
+  "informationCutoff": "2026-11-30T09:00:00+09:00",
+  "passed": true,
+  "sourceDigest": "31efe46b98de3469f28a0f9a2bce67c44e75220fa96c44c287096af7a24e663d",
+  "gitHead": "2a8d0f839c791d8b4a0c99c32dc6dd4ff78c21d8",
+  "releaseSummary": "artifacts/review-verification/2026-11-30T01-02-43-869Z/summary.json",
+  "releaseChecks": [
+    {
+      "name": "native",
+      "command": [
+        "node",
+        "--test",
+        "tests/ads-loader.test.cjs",
+        "tests/calculator.test.cjs",
+        "tests/data-validation.test.cjs",
+        "tests/december-notices.test.cjs",
+        "tests/log-redaction.test.cjs",
+        "tests/market-source-provenance.test.cjs",
+        "tests/myrealtrip-security.test.cjs",
+        "tests/parser-input-gate.test.cjs",
+        "tests/pipeline-safety.test.cjs",
+        "tests/release-readiness.test.cjs",
+        "tests/renderer-source-copy.test.cjs",
+        "tests/source-provenance.test.cjs",
+        "tests/travel-planner.test.cjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 4473,
+      "log": "native.log"
+    },
+    {
+      "name": "static",
+      "command": [
+        "node",
+        "scripts/verify_static_sources.cjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 253,
+      "log": "static.log"
+    },
+    {
+      "name": "data",
+      "command": [
+        "node",
+        "scripts/validate_data.js"
+      ],
+      "exitCode": 0,
+      "durationMs": 83,
+      "log": "data.log"
+    },
+    {
+      "name": "service-data",
+      "command": [
+        "node",
+        "scripts/validate_service_data.cjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 118,
+      "log": "service-data.log"
+    },
+    {
+      "name": "urls",
+      "command": [
+        "node",
+        "scripts/audit_seo_urls.cjs",
+        "--browser",
+        "--pages=news,forecast,fuel-surcharge-calculator",
+        "--report=C:\\Users\\jiwoo\\OneDrive\\Desktop\\사이드\\aero-v37-fixed\\aero-v36\\artifacts\\review-verification\\2026-11-30T01-02-43-869Z\\url-runtime.json"
+      ],
+      "exitCode": 0,
+      "durationMs": 20996,
+      "log": "urls.log"
+    },
+    {
+      "name": "myrealtrip",
+      "command": [
+        "node",
+        "scripts/verify_myrealtrip_integration.js"
+      ],
+      "exitCode": 0,
+      "durationMs": 157,
+      "log": "myrealtrip.log"
+    },
+    {
+      "name": "platform",
+      "command": [
+        "node",
+        "scripts/verify_platform.cjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 44232,
+      "log": "platform.log"
+    },
+    {
+      "name": "home-period",
+      "command": [
+        "node",
+        "scripts/verify_home_period.cjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 60512,
+      "log": "home-period.log"
+    },
+    {
+      "name": "home-interactions",
+      "command": [
+        "node",
+        "scripts/verify_home_interactions.cjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 11660,
+      "log": "home-interactions.log"
+    },
+    {
+      "name": "news-loading",
+      "command": [
+        "node",
+        "scripts/verify_news_loading.cjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 72443,
+      "log": "news-loading.log"
+    },
+    {
+      "name": "graph-notices",
+      "command": [
+        "node",
+        "scripts/verify_graph_notices.cjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 43902,
+      "log": "graph-notices.log"
+    },
+    {
+      "name": "locale-period",
+      "command": [
+        "node",
+        "scripts/verify_locale_period.cjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 78709,
+      "log": "locale-period.log"
+    },
+    {
+      "name": "planner",
+      "command": [
+        "node",
+        "scripts/verify_planner.cjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 3960,
+      "log": "planner.log"
+    },
+    {
+      "name": "calculator",
+      "command": [
+        "node",
+        "scripts/verify_calculator_platform.cjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 17951,
+      "log": "calculator.log"
+    },
+    {
+      "name": "seo-snapshot",
+      "command": [
+        "node",
+        "scripts/sync_static_snapshots.cjs",
+        "--check"
+      ],
+      "exitCode": 0,
+      "durationMs": 70332,
+      "log": "seo-snapshot.log"
+    }
+  ],
+  "nativeTests": 132,
+  "january": {
+    "passed": true,
+    "checkedAt": "2026-11-30T01:03:54.909Z",
+    "sourceDigest": "31efe46b98de3469f28a0f9a2bce67c44e75220fa96c44c287096af7a24e663d",
+    "results": [
+      {
+        "lang": "ko",
+        "width": 1440
+      },
+      {
+        "lang": "ko",
+        "width": 390
+      },
+      {
+        "lang": "ko",
+        "width": 320
+      },
+      {
+        "lang": "en",
+        "width": 1440
+      },
+      {
+        "lang": "en",
+        "width": 390
+      },
+      {
+        "lang": "en",
+        "width": 320
+      },
+      {
+        "lang": "ja",
+        "width": 1440
+      },
+      {
+        "lang": "ja",
+        "width": 390
+      },
+      {
+        "lang": "ja",
+        "width": 320
+      },
+      {
+        "lang": "zh",
+        "width": 1440
+      },
+      {
+        "lang": "zh",
+        "width": 390
+      },
+      {
+        "lang": "zh",
+        "width": 320
+      },
+      {
+        "lang": "fr",
+        "width": 1440
+      },
+      {
+        "lang": "fr",
+        "width": 390
+      },
+      {
+        "lang": "fr",
+        "width": 320
+      },
+      {
+        "lang": "de",
+        "width": 1440
+      },
+      {
+        "lang": "de",
+        "width": 390
+      },
+      {
+        "lang": "de",
+        "width": 320
+      }
+    ],
+    "errors": [],
+    "delaySeconds": 55,
+    "oldArticlesPreserved": 218,
+    "oldSnapshotsPreserved": 61,
+    "noticesPreserved": true,
+    "feedArchivePreserved": true,
+    "noJavaScript": true
+  },
+  "visualReview": [
+    "ko-1440.png",
+    "ko-390.png",
+    "fr-320.png"
+  ],
+  "preserved": {
+    "marketObservationDates": true,
+    "decemberNotices": true,
+    "decemberForecastArchive": true,
+    "oldArticles": 218,
+    "oldSnapshots": 61
+  },
+  "limitations": [
+    "January official MOPS average, period FX average, stages and amounts remain unverified.",
+    "Reference assessment window is not an airline-specific January notice.",
+    "External affiliate conversion and production analytics receipt were not tested.",
+    "No commit, push or production deployment."
+  ]
+}

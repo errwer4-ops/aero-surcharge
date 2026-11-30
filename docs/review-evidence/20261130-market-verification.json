@@ -1,0 +1,108 @@
+{
+  "completedAt": "2026-11-30T00:17:25.031Z",
+  "informationCutoff": "2026-11-30T09:00:00+09:00",
+  "passed": true,
+  "sourceDigest": "ed2b6b88037b8bb39be2892247432ce8a00cee1fecbeea7f89a03b3195317579",
+  "gitHead": "2a8d0f839c791d8b4a0c99c32dc6dd4ff78c21d8",
+  "releaseSummary": "artifacts/review-verification/2026-11-30T00-10-07-722Z/summary.json",
+  "releaseChecks": [
+    {
+      "name": "native",
+      "exitCode": 0,
+      "durationMs": 3811
+    },
+    {
+      "name": "static",
+      "exitCode": 0,
+      "durationMs": 240
+    },
+    {
+      "name": "data",
+      "exitCode": 0,
+      "durationMs": 81
+    },
+    {
+      "name": "service-data",
+      "exitCode": 0,
+      "durationMs": 115
+    },
+    {
+      "name": "urls",
+      "exitCode": 0,
+      "durationMs": 20215
+    },
+    {
+      "name": "myrealtrip",
+      "exitCode": 0,
+      "durationMs": 128
+    },
+    {
+      "name": "platform",
+      "exitCode": 0,
+      "durationMs": 43689
+    },
+    {
+      "name": "home-period",
+      "exitCode": 0,
+      "durationMs": 60470
+    },
+    {
+      "name": "home-interactions",
+      "exitCode": 0,
+      "durationMs": 10979
+    },
+    {
+      "name": "news-loading",
+      "exitCode": 0,
+      "durationMs": 71052
+    },
+    {
+      "name": "graph-notices",
+      "exitCode": 0,
+      "durationMs": 42877
+    },
+    {
+      "name": "locale-period",
+      "exitCode": 0,
+      "durationMs": 76959
+    },
+    {
+      "name": "planner",
+      "exitCode": 0,
+      "durationMs": 3815
+    },
+    {
+      "name": "calculator",
+      "exitCode": 0,
+      "durationMs": 17400
+    },
+    {
+      "name": "seo-snapshot",
+      "exitCode": 0,
+      "durationMs": 69668
+    }
+  ],
+  "nativeTests": 132,
+  "viewportLanguageChecks": 72,
+  "archivedArticlesPreserved": 213,
+  "historicalSnapshotsPreserved": 60,
+  "newArticles": 5,
+  "consoleAndLocalAssets": "no_unexpected_errors_in_daily_checks",
+  "delaySeconds": 12.5,
+  "visualReview": [
+    "forecast-ko-1440.png",
+    "forecast-ko-390.png",
+    "news-en-390.png",
+    "market-table-ko-1440.png",
+    "market-table-ko-390.png",
+    "opec-ko-390.png"
+  ],
+  "graph": "8 December notices, YP and missing bands, 6 languages/9 currencies, 320px, chart and tooltip, 12-second stability",
+  "monthBoundaries": "3 KST boundaries and open-tab midnight timer passed; source verification date does not roll with calendar",
+  "externalRequestsBlockedInUI": true,
+  "externalAffiliateConversionVerified": false,
+  "committed": false,
+  "pushed": false,
+  "deployed": false,
+  "preExistingScriptDocsPreserved": true
+}

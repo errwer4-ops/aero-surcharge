@@ -1,0 +1,117 @@
+{
+  "completedAt": "2026-11-26T00:20:46.530Z",
+  "informationCutoff": "2026-11-26T09:00:00+09:00",
+  "scope": "local only; no commit push production deployment or third-party messages",
+  "passed": true,
+  "sourceDigest": "d467f721d4852fab3c5fc155d888128cb9c7d5c7807cd32e6a0b84486187f227",
+  "operationalDigest": "58fe3f43f77319c5970c8cded41e3d9ef55705e08d59d2e06c3b007507f8de5b",
+  "head": "451ab171805e3bccca3d9727bedae55a9e5c3757",
+  "indexChanged": false,
+  "release": {
+    "evidence": "artifacts/review-verification/2026-11-26T00-13-00-819Z/summary.json",
+    "sha256": "6c094d17f7a490421d9314a580f6e47386e286fcacef9b87ee45876f021b0d97",
+    "startedAt": "2026-11-26T00:13:00.821Z",
+    "finishedAt": "2026-11-26T00:20:07.780Z",
+    "checks": [
+      {
+        "name": "native",
+        "exitCode": 0
+      },
+      {
+        "name": "static",
+        "exitCode": 0
+      },
+      {
+        "name": "data",
+        "exitCode": 0
+      },
+      {
+        "name": "service-data",
+        "exitCode": 0
+      },
+      {
+        "name": "urls",
+        "exitCode": 0
+      },
+      {
+        "name": "myrealtrip",
+        "exitCode": 0
+      },
+      {
+        "name": "platform",
+        "exitCode": 0
+      },
+      {
+        "name": "home-period",
+        "exitCode": 0
+      },
+      {
+        "name": "home-interactions",
+        "exitCode": 0
+      },
+      {
+        "name": "news-loading",
+        "exitCode": 0
+      },
+      {
+        "name": "graph-notices",
+        "exitCode": 0
+      },
+      {
+        "name": "locale-period",
+        "exitCode": 0
+      },
+      {
+        "name": "planner",
+        "exitCode": 0
+      },
+      {
+        "name": "calculator",
+        "exitCode": 0
+      },
+      {
+        "name": "seo-snapshot",
+        "exitCode": 0
+      }
+    ],
+    "sourceUnchangedDuringRun": true
+  },
+  "tests": {
+    "native": 132,
+    "failed": 0
+  },
+  "screen": {
+    "evidence": "artifacts/review-verification/market-nov26/verification/verification.json",
+    "sha256": "502cd4a312f94274788796ae449ae4830a7dc70f768ec062f2c67e0280f23ca9",
+    "checks": 72,
+    "pages": 6,
+    "languages": 6,
+    "widths": [
+      1440,
+      390
+    ],
+    "stabilityWaitSeconds": 12.5,
+    "externalRequestsBlocked": true,
+    "localConsoleErrors": 0,
+    "localAssetFailures": 0
+  },
+  "preservation": {
+    "articles": 206,
+    "newArticles": 4,
+    "historicalSnapshots": 58,
+    "newSnapshots": 1,
+    "airlineNoticeFileUnchanged": true,
+    "comparisonFxUnchanged": true
+  },
+  "visualReview": [
+    "forecast-ko-390.png",
+    "news-ko-1440.png",
+    "forecast-indicators-ko.png",
+    "news-updated-ko.png"
+  ],
+  "limitations": [
+    "Public external services, affiliate conversions, analytics receipt and production deployment were not tested.",
+    "Singapore Jet November24 candidate withheld for unknown pre-cutoff publication timing.",
+    "RS/YP December amounts, OZ December17+ and official MOPS average/stage/period FX remain unverified."
+  ]
+}

@@ -101,8 +101,8 @@ async function main(){
         assert.match(view.summary,/자료 확인 대기/);assert.match(view.summary,/11월 공시는 과거 기록/);
         assert.doesNotMatch(view.body,/11월 발권분 현재 적용|11월 현재 공시/,'old November notices cannot become current future data');
         assert.equal(await page.evaluate(()=>AeroHomePlatform.landingState('YP').current.status),'missing','unsupported month has no current amount');
-        assert.equal(view.forecastLabel,'유류할증료 전망','old forecast keeps a generic label when next month has no matching forecast');
-        assert.doesNotMatch(view.forecastLabel,/2027|1월|2월/,'calendar cannot relabel existing December forecast as January or February');
+        if(state.nextMonth==='2027-01')assert.match(view.forecastLabel,/2027년 1월.*전망/,'reviewed January outlook stays separate from archived November rates');
+        else {assert.equal(view.forecastLabel,'유류할증료 전망','no invented February outlook');assert.doesNotMatch(view.forecastLabel,/2월/);}
       }
       assert.deepEqual(errors,[],after+' console exceptions');results.push({case:'KST boundary',before,after,state,summary:view.summary,beforeSignal:beforeView.nextSignal,forecastLabel:view.forecastLabel});await ctx.close();
     }
@@ -121,7 +121,7 @@ async function main(){
     assert.equal(state.currentMonth,'2026-12');assert.equal(state.relation,'archive');
     assert.equal(summary,await timerPage.evaluate(()=>AeroNoticePeriod.copy('ko').summary),'open-tab timer updates visible summary without focus');
     assert.match(summary,/12월 자료 확인 대기/);assert.match(summary,/11월 공시는 과거 기록/);
-    assert.equal(await timerPage.locator('[data-i18n="index.quick.jul.name"]').innerText(),'유류할증료 전망','midnight timer cannot create a January forecast label');
+    assert.equal(await timerPage.locator('[data-i18n="index.quick.jul.name"]').innerText(),'2027년 1월 유류할증료 전망','midnight timer preserves the explicitly reviewed January outlook');
     assert.equal(await timerPage.evaluate(()=>JSON.stringify(NOVEMBER_2026_OFFICIAL_NOTICES)),original,'midnight timer cannot renew notice data');
     assert.equal(state.sourceVerifiedAt,'2026-10-29T07:54:00+09:00');assert.deepEqual(timerErrors,[]);
     results.push({case:'open-tab midnight timer',before,advancedMilliseconds:1100,state,summary,errors:timerErrors});await timerContext.close();

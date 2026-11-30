@@ -171,9 +171,21 @@ test('December confirms 44 independently reviewed KE/OZ/BX/LJ/ZE/TW/7C amounts a
   assert.deepEqual(feed.announcedNotices.notices, JSON.parse(JSON.stringify(api.notices)));
   assert.deepEqual(feed.announcedNotices.unverifiedAirlines, api.unverifiedAirlines);
   for (const forecast of feed.forecasts) {
-    assert.deepEqual(forecast.confirmedAirlines, api.notices.map(n=>n.code), 'forecast feed keeps confirmed airlines in sync');
-    assert.deepEqual(forecast.unverifiedAirlines, api.unverifiedAirlines, 'forecast feed cannot keep an announced airline pending');
-    assert.equal(forecast.noticeCheckedAt, api.checkedAt);
+    if(forecast.targetPeriod==='2026.12'){
+      assert.deepEqual(forecast.confirmedAirlines, api.notices.map(n=>n.code), 'December outlook uses December confirmations');
+      assert.deepEqual(forecast.unverifiedAirlines, api.unverifiedAirlines);
+      assert.equal(forecast.noticeCheckedAt, api.checkedAt);
+    } else {
+      assert.equal(forecast.targetPeriod,'2027.01');
+      assert.deepEqual(forecast.confirmedAirlines,[], 'December confirmations cannot certify January');
+      assert.deepEqual([...forecast.unverifiedAirlines].sort(),['7C','BX','KE','LJ','OZ','RS','TW','YP','ZE']);
+      assert.equal(forecast.noticeCheckedAt,null);
+      for(const key of ['officialAmounts','officialStage','predictedMin','predictedMax'])assert.equal(forecast[key],null);
+      const archive=feed.archive.find(x=>x.latest.forecastTargetMonth==='2026-12');
+      assert(archive,'December outlook remains archived');
+      assert.deepEqual(archive.forecasts[0].confirmedAirlines,api.notices.map(n=>n.code));
+      assert.equal(archive.forecasts[0].noticeCheckedAt,api.checkedAt);
+    }
     assert.equal(forecast.summary, feed.latest.summary, 'forecast rows cannot retain an older market summary');
   }
   const before = JSON.stringify(november);

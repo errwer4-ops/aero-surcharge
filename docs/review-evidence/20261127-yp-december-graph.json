@@ -1,0 +1,21 @@
+{
+  "airline": "YP",
+  "month": "2026-12",
+  "sourceUrl": "https://www.airpremia.com/a/ko/customer/notice/821",
+  "publishedAt": "2026-11-24T15:00:34+09:00",
+  "reviewDate": "2026-11-27",
+  "method": "Official domain indexed full original notice table and conditions reread; direct HTTP403. Independent transcription, not generated from runtime arrays.",
+  "currency": "USD",
+  "direction": "one_way",
+  "departureCountry": "KR",
+  "applicationBasis": "payment_date",
+  "paymentStart": "2026-12-01",
+  "paymentEnd": "2026-12-31",
+  "conversionBasis": "ticket_issuance_date_exchange_rate",
+  "bands": ["~999", "1000~1499", "2000~2499", "4000~4999", "5000~6499", "6500~"],
+  "amounts": [45, 59, 99, 173, 218, 273],
+  "routes": [["ICN-NRT", "ICN-CTS", "ICN-NGB"], ["ICN-HKG"], ["ICN-SGN", "ICN-BKK"], ["ICN-HNL"], ["ICN-LAX", "ICN-SFO"], ["ICN-IAD", "ICN-New York"]],
+  "displayAmounts": [45, 59, null, 99, 173, 218, 273],
+  "displayGap": "No published amount in the existing 1500~1999 display band; not zero.",
+  "scope": "Independent graph fixture only; does not authorize YP ticket-issuance-date calculator pricing."
+}

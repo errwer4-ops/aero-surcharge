@@ -1,0 +1,153 @@
+{
+  "completedAt": "2026-11-27T00:30:07.566Z",
+  "informationCutoff": "2026-11-27T09:00:00+09:00",
+  "passed": true,
+  "releaseSummary": "artifacts/review-verification/2026-11-27T00-22-20-629Z/summary.json",
+  "checks": [
+    {
+      "name": "native",
+      "exitCode": 0
+    },
+    {
+      "name": "static",
+      "exitCode": 0
+    },
+    {
+      "name": "data",
+      "exitCode": 0
+    },
+    {
+      "name": "service-data",
+      "exitCode": 0
+    },
+    {
+      "name": "urls",
+      "exitCode": 0
+    },
+    {
+      "name": "myrealtrip",
+      "exitCode": 0
+    },
+    {
+      "name": "platform",
+      "exitCode": 0
+    },
+    {
+      "name": "home-period",
+      "exitCode": 0
+    },
+    {
+      "name": "home-interactions",
+      "exitCode": 0
+    },
+    {
+      "name": "news-loading",
+      "exitCode": 0
+    },
+    {
+      "name": "graph-notices",
+      "exitCode": 0
+    },
+    {
+      "name": "locale-period",
+      "exitCode": 0
+    },
+    {
+      "name": "planner",
+      "exitCode": 0
+    },
+    {
+      "name": "calculator",
+      "exitCode": 0
+    },
+    {
+      "name": "seo-snapshot",
+      "exitCode": 0
+    }
+  ],
+  "nativeTests": {
+    "passed": 132,
+    "failed": 0
+  },
+  "ui": {
+    "file": "artifacts/review-verification/market-nov27/verification/verification.json",
+    "checks": 72,
+    "languages": 6,
+    "viewports": [
+      1440,
+      390
+    ],
+    "delayedSeconds": 12.5,
+    "pageErrors": 0,
+    "localConsoleErrors": 0
+  },
+  "graph": {
+    "file": "artifacts/review-verification/market-nov27/verification/graph-verification.json",
+    "noticeCount": 8,
+    "sourceAmounts": 50,
+    "currencies": 9,
+    "languages": 6,
+    "missingBandsPreserved": true,
+    "paymentBasisYP": true
+  },
+  "ypAdditionalFocusedTest": {
+    "port": 4431,
+    "languages": [
+      "ko",
+      "en"
+    ],
+    "passed": true,
+    "initialRun": "local server start timeout; rerun on4431 passed"
+  },
+  "sourceDigest": "8fee0634756b6a41470c8a650cf9be5fb830a4e229ee62ff76be66441db0e739",
+  "finishedSourceDigest": "8fee0634756b6a41470c8a650cf9be5fb830a4e229ee62ff76be66441db0e739",
+  "operationalDigest": "58fe3f43f77319c5970c8cded41e3d9ef55705e08d59d2e06c3b007507f8de5b",
+  "preservedExistingWork": [
+    {
+      "file": "public/air-premia-december.js",
+      "unchanged": true
+    },
+    {
+      "file": "public/graph-oct20.js",
+      "unchanged": true
+    },
+    {
+      "file": "public/graph-interface.js",
+      "unchanged": true
+    },
+    {
+      "file": "public/december-notices.js",
+      "unchanged": true
+    },
+    {
+      "file": "public/source-provenance.js",
+      "unchanged": true
+    },
+    {
+      "file": "public/market-nov26.js",
+      "unchanged": true
+    },
+    {
+      "file": "UPDATE_20261126_MARKET.md",
+      "unchanged": true
+    }
+  ],
+  "oldArticlesPreserved": 210,
+  "newArticles": 3,
+  "oldSnapshotsPreserved": 59,
+  "newSnapshots": 1,
+  "exceptions": [
+    "corrected YP basis copied into other airlines in forecast",
+    "updated old graph assertion using independent source fixture"
+  ],
+  "runtime": {
+    "node": "v24.14.0",
+    "platform": "win32",
+    "playwright": "1.59.1"
+  },
+  "externalRequestsBlocked": true,
+  "productionVerified": false,
+  "commitPushDeploy": false,
+  "head": "451ab171805e3bccca3d9727bedae55a9e5c3757",
+  "indexUnchanged": true
+}

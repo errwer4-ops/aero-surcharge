@@ -1,0 +1,699 @@
+{
+  "informationCutoff": "2026-11-30T09:00:00+09:00",
+  "reviewCompletedAt": "2026-11-30T00:12:29.621Z",
+  "retrievalPolicy": "The initial awaited web batch (FX/oil/OPEC list/CommodityScope/IMO/Windward) completed before the subsequent collector first request at2026-11-29T23:59:59.497Z. This is a completion upper bound, not exact individual request or first publication time. Later reads use original dates and LastModified. Direct IMO receipt000000598Z alone is after cutoff.",
+  "rawReceipts": [
+    {
+      "id": "iata",
+      "url": "https://www.iata.org/contentassets/9036deaf9c984009a3515fd6aa1c5e24/fuel_price_analysis.jpg",
+      "requestedAt": "2026-11-29T23:59:59.497Z",
+      "status": 200,
+      "finalUrl": "https://www.iata.org/contentassets/9036deaf9c984009a3515fd6aa1c5e24/fuel_price_analysis.jpg",
+      "receivedAt": "2026-11-29T23:59:59.650Z",
+      "contentType": "image/jpeg",
+      "lastModified": "Mon, 23 Nov 2026 07:06:32 GMT",
+      "bytes": 134292,
+      "sha256": "a325cb19360b79514379afbb1ea1c3e21a677ef8955199262a7a3479e8232592",
+      "file": "artifacts/review-verification/market-nov30/sources/iata.png"
+    },
+    {
+      "id": "imo",
+      "url": "https://www.imo.org/en/mediacentre/hottopics/pages/middle-east-highlighted-incidents.aspx",
+      "requestedAt": "2026-11-29T23:59:59.574Z",
+      "status": 200,
+      "finalUrl": "https://www.imo.org/en/mediacentre/hottopics/pages/middle-east-highlighted-incidents.aspx",
+      "receivedAt": "2026-11-30T00:00:00.598Z",
+      "contentType": "text/html; charset=utf-8",
+      "lastModified": null,
+      "bytes": 104947,
+      "sha256": "9b8721ff00b729f49c1441e9ef0874c139d942623b9fd73f10f86e78c45e60e0",
+      "file": "artifacts/review-verification/market-nov30/sources/imo.html"
+    },
+    {
+      "id": "windward",
+      "url": "https://insights.windward.ai/",
+      "requestedAt": "2026-11-29T23:59:59.575Z",
+      "status": 200,
+      "finalUrl": "https://insights.windward.ai/",
+      "receivedAt": "2026-11-30T00:00:00.098Z",
+      "contentType": "text/html",
+      "lastModified": "Fri, 27 Nov 2026 22:09:43 GMT",
+      "bytes": 6111750,
+      "sha256": "5d1d233b4cd49de90b3488df866681081fa882135414654cd56502eff892646b",
+      "file": "artifacts/review-verification/market-nov30/sources/windward.html"
+    },
+    {
+      "id": "opec",
+      "url": "https://www.opec.org/pr-detail/620-1-november-2026.html",
+      "requestedAt": "2026-11-29T23:59:59.576Z",
+      "status": 200,
+      "finalUrl": "https://www.opec.org/pr-detail/620-1-november-2026.html",
+      "receivedAt": "2026-11-30T00:00:00.829Z",
+      "contentType": "text/html; charset=UTF-8",
+      "lastModified": "Sun, 29 Nov 2026 15:39:50 GMT",
+      "bytes": 232778,
+      "sha256": "ced4070f26785da2772d915691b06aee1275b57fa94730b89f2caa58c6b0d3ca",
+      "file": "artifacts/review-verification/market-nov30/sources/opec.html"
+    },
+    {
+      "id": "KE",
+      "url": "https://www.koreanair.com/contents/footer/customer-support/notice/2026/2612-infuel",
+      "requestedAt": "2026-11-29T23:59:59.577Z",
+      "status": 200,
+      "finalUrl": "https://www.koreanair.com/contents/footer/customer-support/notice/2026/2612-infuel",
+      "receivedAt": "2026-11-29T23:59:59.729Z",
+      "contentType": "text/html",
+      "lastModified": "Wed, 25 Nov 2026 06:06:37 GMT",
+      "bytes": 2807,
+      "sha256": "4f5cd0bdeff26bb67c04f9e5611eeff5c5cbecc32e1ef5cd150a247c341028df",
+      "file": "artifacts/review-verification/market-nov30/sources/KE.html"
+    },
+    {
+      "id": "OZ",
+      "url": "https://flyasiana.com/C/KR/KO/customer/notice/detail?id=CM202611160002531020",
+      "requestedAt": "2026-11-29T23:59:59.578Z",
+      "status": 200,
+      "finalUrl": "https://flyasiana.com/C/KR/KO/customer/notice/detail?id=CM202611160002531020",
+      "receivedAt": "2026-11-30T00:00:00.515Z",
+      "contentType": "text/html;charset=UTF-8",
+      "lastModified": null,
+      "bytes": 138601,
+      "sha256": "aa69c257294e78a719d152ddcec9a5e9d2e8c255e9e451604c64ba6a82bfdeb4",
+      "file": "artifacts/review-verification/market-nov30/sources/OZ.html"
+    },
+    {
+      "id": "BX",
+      "url": "https://www.airbusan.com/content/common/customercenter/noticeDetail?id=4431",
+      "requestedAt": "2026-11-29T23:59:59.578Z",
+      "status": 403,
+      "finalUrl": "https://www.airbusan.com/content/common/customercenter/noticeDetail?id=4431",
+      "receivedAt": "2026-11-29T23:59:59.989Z",
+      "contentType": "text/html; charset=UTF-8",
+      "lastModified": null,
+      "bytes": 5667,
+      "sha256": "50d5dbd8469653a61656c118ec8014b7dc6c116c7130f87290465815ad95f5ef",
+      "file": "artifacts/review-verification/market-nov30/sources/BX.html"
+    },
+    {
+      "id": "LJ",
+      "url": "https://www.hanjinsabre.com/Airlinegroup/BoardView/?CDA=LJ&TAB=3&BID=90147",
+      "requestedAt": "2026-11-29T23:59:59.579Z",
+      "status": 200,
+      "finalUrl": "https://www.hanjinsabre.com/Airlinegroup/BoardView/?CDA=LJ&TAB=3&BID=90147",
+      "receivedAt": "2026-11-30T00:00:00.579Z",
+      "contentType": "text/html; charset=utf-8",
+      "lastModified": null,
+      "bytes": 94626,
+      "sha256": "447434c85c461b5fc4ed57e2bcda1d4a0112fc396a2797677145b189b827a532",
+      "file": "artifacts/review-verification/market-nov30/sources/LJ.html"
+    },
+    {
+      "id": "ZE",
+      "url": "https://www.hanjinsabre.com/Airlinemain/BoardView/?CDA=ZE&TAB=3&BID=90153",
+      "requestedAt": "2026-11-29T23:59:59.580Z",
+      "status": 200,
+      "finalUrl": "https://www.hanjinsabre.com/Airlinemain/BoardView/?CDA=ZE&TAB=3&BID=90153",
+      "receivedAt": "2026-11-30T00:00:00.176Z",
+      "contentType": "text/html; charset=utf-8",
+      "lastModified": null,
+      "bytes": 46817,
+      "sha256": "79fb4f52918f95b2d95fc29ec37f044f9d4569a23cddedceddb8f4fc749f0a49",
+      "file": "artifacts/review-verification/market-nov30/sources/ZE.html"
+    },
+    {
+      "id": "TW",
+      "url": "https://www.trinityairways.com/app/customerCenter/notice/retrieve/12752",
+      "requestedAt": "2026-11-29T23:59:59.581Z",
+      "status": 200,
+      "finalUrl": "https://www.trinityairways.com/app/customerCenter/notice/retrieve/12752",
+      "receivedAt": "2026-11-29T23:59:59.921Z",
+      "contentType": "text/html;charset=UTF-8",
+      "lastModified": null,
+      "bytes": 92339,
+      "sha256": "ada84014f5a0f8620561aa2ecc4cea075eefe3232e4f44f8fcacd370d51d3bdb",
+      "file": "artifacts/review-verification/market-nov30/sources/TW.html"
+    },
+    {
+      "id": "RS",
+      "url": "https://www.hanjinsabre.com/Airlinemain/Main/RS",
+      "requestedAt": "2026-11-29T23:59:59.582Z",
+      "status": 200,
+      "finalUrl": "https://www.hanjinsabre.com/Airlinemain/Main/RS",
+      "receivedAt": "2026-11-30T00:00:00.677Z",
+      "contentType": "text/html; charset=utf-8",
+      "lastModified": null,
+      "bytes": 53040,
+      "sha256": "5ce46f1eb5b5c6f13dcce54772ad2bc607b1072ce0f87724786d39647b94ade5",
+      "file": "artifacts/review-verification/market-nov30/sources/RS.html"
+    },
+    {
+      "id": "YP",
+      "url": "https://www.airpremia.com/a/ko/customer/notice",
+      "requestedAt": "2026-11-29T23:59:59.583Z",
+      "status": 403,
+      "finalUrl": "https://www.airpremia.com/a/ko/customer/notice",
+      "receivedAt": "2026-11-29T23:59:59.720Z",
+      "contentType": "text/html; charset=UTF-8",
+      "lastModified": null,
+      "bytes": 5521,
+      "sha256": "18d22eb49a28db259f0e850301bbc57e77d0805a11cc8085d3db81a0a90cc3b4",
+      "file": "artifacts/review-verification/market-nov30/sources/YP.html"
+    },
+    {
+      "id": "eia",
+      "url": "https://www.eia.gov/petroleum/supply/weekly/archive/2026/2026_11_25/download/table6.csv",
+      "requestedAt": "2026-11-29T23:59:59.583Z",
+      "status": 200,
+      "finalUrl": "https://www.eia.gov/petroleum/supply/weekly/archive/2026/2026_11_25/download/table6.csv",
+      "receivedAt": "2026-11-30T00:00:00.242Z",
+      "contentType": "application/octet-stream",
+      "lastModified": "Wed, 25 Nov 2026 16:27:16 GMT",
+      "bytes": 5936,
+      "sha256": "7889a9e28aa008e8270a911de740abb81caf117fa21ad2082d25d889da588b8a",
+      "file": "artifacts/review-verification/market-nov30/sources/eia.html"
+    },
+    {
+      "id": "eiaSeries",
+      "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=W&n=PET&s=WKJSTUS1",
+      "requestedAt": "2026-11-29T23:59:59.584Z",
+      "status": 200,
+      "finalUrl": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=W&n=PET&s=WKJSTUS1",
+      "receivedAt": "2026-11-30T00:00:03.708Z",
+      "contentType": "text/html; charset=utf-8",
+      "lastModified": null,
+      "bytes": 241969,
+      "sha256": "677c258575dd4dbd2b3d9f7bc5ff55739dd30b603abf29c80de1ae49e7aee67b",
+      "file": "artifacts/review-verification/market-nov30/sources/eiaSeries.html"
+    },
+    {
+      "id": "iea",
+      "url": "https://www.iea.org/reports/oil-market-report-november-2026",
+      "requestedAt": "2026-11-29T23:59:59.584Z",
+      "status": 403,
+      "finalUrl": "https://www.iea.org/reports/oil-market-report-november-2026",
+      "receivedAt": "2026-11-30T00:00:00.118Z",
+      "contentType": "text/html; charset=UTF-8",
+      "lastModified": null,
+      "bytes": 5551,
+      "sha256": "53512c612cb5a54b20d66829e8eeb08c2f118db40faa2c4b2c447f8c64014a75",
+      "file": "artifacts/review-verification/market-nov30/sources/iea.html"
+    },
+    {
+      "id": "ukmto",
+      "url": "https://www.ukmto.org/recent-incidents",
+      "requestedAt": "2026-11-29T23:59:59.585Z",
+      "status": 403,
+      "finalUrl": "https://www.ukmto.org/recent-incidents",
+      "receivedAt": "2026-11-29T23:59:59.916Z",
+      "contentType": "text/html; charset=UTF-8",
+      "lastModified": null,
+      "bytes": 4543,
+      "sha256": "2529a0d11df494465f9398aaa38eb6ca96a39f643fd94a214e5ace792b797b24",
+      "file": "artifacts/review-verification/market-nov30/sources/ukmto.html"
+    },
+    {
+      "id": "YP-list",
+      "url": "https://www.airpremia.com/a/ko/customer/notice?page=3",
+      "requestedAt": "2026-11-29T23:59:59.586Z",
+      "status": 403,
+      "finalUrl": "https://www.airpremia.com/a/ko/customer/notice?page=3",
+      "receivedAt": "2026-11-29T23:59:59.763Z",
+      "contentType": "text/html; charset=UTF-8",
+      "lastModified": null,
+      "bytes": 5557,
+      "sha256": "5800289785c75c5860f7bad90bae0d4d1466ee02fcf3249d81bf74733757a2d9",
+      "file": "artifacts/review-verification/market-nov30/sources/YP-list.html"
+    },
+    {
+      "id": "7C",
+      "url": "https://www.jejuair.net/ko/customerServiceCenter/noticeDetail.json",
+      "requestedAt": "2026-11-29T23:59:59.586Z",
+      "status": 200,
+      "finalUrl": "https://www.jejuair.net/ko/customerServiceCenter/noticeDetail.json",
+      "receivedAt": "2026-11-29T23:59:59.855Z",
+      "contentType": "application/json;charset=UTF-8",
+      "lastModified": null,
+      "bytes": 65,
+      "sha256": "21bee9a27805a2da0e4daed7b6e0f06ff1e3e25bf5964b78476f02f061469fe1",
+      "file": "artifacts/review-verification/market-nov30/sources/7C.html"
+    },
+    {
+      "id": "ZE-table",
+      "url": "https://cdn.topasweb.com/topas-attach/board/editor/202611/202611171247168542590.png",
+      "requestedAt": "2026-11-29T23:59:59.586Z",
+      "status": 200,
+      "finalUrl": "https://cdn.topasweb.com/topas-attach/board/editor/202611/202611171247168542590.png",
+      "receivedAt": "2026-11-29T23:59:59.811Z",
+      "contentType": "image/png",
+      "lastModified": "Tue, 17 Nov 2026 03:47:17 GMT",
+      "bytes": 26977,
+      "sha256": "cc8692602dd609c256aa48f63ed75184be23b437b41aed3ccb3f7e1cd6a8bd56",
+      "file": "artifacts/review-verification/market-nov30/sources/ZE-table.png"
+    },
+    {
+      "id": "TW-nov",
+      "url": "https://www.trinityairways.com/app/customerCenter/notice/retrieve/12722",
+      "requestedAt": "2026-11-29T23:59:59.587Z",
+      "status": 200,
+      "finalUrl": "https://www.trinityairways.com/app/customerCenter/notice/retrieve/12722",
+      "receivedAt": "2026-11-29T23:59:59.920Z",
+      "contentType": "text/html;charset=UTF-8",
+      "lastModified": null,
+      "bytes": 91851,
+      "sha256": "7f328d337b2a4d25927e8c07ec0bbbc2ed0bdb0a0194c785e0453064527d27bb",
+      "file": "artifacts/review-verification/market-nov30/sources/TW-nov.html"
+    },
+    {
+      "id": "ypDecember",
+      "url": "https://www.airpremia.com/a/ko/customer/notice/821",
+      "requestedAt": "2026-11-29T23:59:59.587Z",
+      "status": 403,
+      "finalUrl": "https://www.airpremia.com/a/ko/customer/notice/821",
+      "receivedAt": "2026-11-29T23:59:59.773Z",
+      "contentType": "text/html; charset=UTF-8",
+      "lastModified": null,
+      "bytes": 5533,
+      "sha256": "19ea529eda40cb39022d3e5719b1956168db42eebd611ff3ecc2c865d653f70c",
+      "file": "artifacts/review-verification/market-nov30/sources/ypDecember.html"
+    },
+    {
+      "id": "RS-nov",
+      "url": "https://www.hanjinsabre.com/Airlinemain/BoardView/?CDA=RS&TAB=3&BID=89808",
+      "requestedAt": "2026-11-29T23:59:59.588Z",
+      "status": 200,
+      "finalUrl": "https://www.hanjinsabre.com/Airlinemain/BoardView/?CDA=RS&TAB=3&BID=89808",
+      "receivedAt": "2026-11-30T00:00:00.335Z",
+      "contentType": "text/html; charset=utf-8",
+      "lastModified": null,
+      "bytes": 39276,
+      "sha256": "87643439b11db72aa21b363daa5622b4447261524d1885561914139a6fde90ac",
+      "file": "artifacts/review-verification/market-nov30/sources/RS-nov.html"
+    },
+    {
+      "id": "RS-nov-table",
+      "url": "https://www.hanjinsabre.com/dext5editordata/2026/10/20261019_082112861_82591.png",
+      "requestedAt": "2026-11-29T23:59:59.589Z",
+      "status": 200,
+      "finalUrl": "https://www.hanjinsabre.com/dext5editordata/2026/10/20261019_082112861_82591.png",
+      "receivedAt": "2026-11-29T23:59:59.932Z",
+      "contentType": "image/png",
+      "lastModified": "Sun, 18 Oct 2026 23:21:12 GMT",
+      "bytes": 9830,
+      "sha256": "9f5802ee6f1a36efd06db609034d9f67c841d2447d23aa51bbb6b0446b251937",
+      "file": "artifacts/review-verification/market-nov30/sources/RS-nov-table.png"
+    },
+    {
+      "id": "fx",
+      "url": "https://www.yna.co.kr/view/AKR20261127127600002",
+      "requestedAt": "2026-11-29T23:59:59.589Z",
+      "status": 200,
+      "finalUrl": "https://www.yna.co.kr/view/AKR20261127127600002",
+      "receivedAt": "2026-11-29T23:59:59.787Z",
+      "contentType": "text/html;charset=UTF-8",
+      "lastModified": null,
+      "bytes": 161173,
+      "sha256": "7f7b9d41b286f6a78fd91b5a412bdb65d91d88ef2fe3dbe1ebfda96d8f0cbcd7",
+      "file": "artifacts/review-verification/market-nov30/sources/fx.html"
+    },
+    {
+      "id": "fx2",
+      "url": "https://live.euronext.com/en/financial-news/oil-notches-first-weekly-gain-november-supply-fears",
+      "requestedAt": "2026-11-29T23:59:59.590Z",
+      "status": 200,
+      "finalUrl": "https://live.euronext.com/en/financial-news/oil-notches-first-weekly-gain-november-supply-fears",
+      "receivedAt": "2026-11-30T00:00:01.122Z",
+      "contentType": "text/html; charset=UTF-8",
+      "lastModified": "Sun, 29 Nov 2026 02:06:11 GMT",
+      "bytes": 239234,
+      "sha256": "1c3a416ea91159c3cec5379b431070fdc44ca213b1d7564ad3744bfe40b0ed7e",
+      "file": "artifacts/review-verification/market-nov30/sources/fx2.html"
+    },
+    {
+      "id": "oil",
+      "url": "https://uk.marketscreener.com/news/oil-rises-on-supply-concerns-as-iran-claims-mine-strikes-on-ships-ce7851d8dc8af021",
+      "requestedAt": "2026-11-29T23:59:59.590Z",
+      "status": 200,
+      "finalUrl": "https://uk.marketscreener.com/news/oil-rises-on-supply-concerns-as-iran-claims-mine-strikes-on-ships-ce7851d8dc8af021",
+      "receivedAt": "2026-11-30T00:00:00.567Z",
+      "contentType": "text/html",
+      "lastModified": null,
+      "bytes": 2552,
+      "sha256": "30fb2d0938c257eeb1acf13ec36f202141ff83c81e346b891582cf02740e5fc3",
+      "file": "artifacts/review-verification/market-nov30/sources/oil.html"
+    },
+    {
+      "id": "ypDecember",
+      "url": "https://www.airpremia.com/a/ko/customer/notice/821",
+      "requestedAt": "2026-11-29T23:59:59.591Z",
+      "status": 403,
+      "finalUrl": "https://www.airpremia.com/a/ko/customer/notice/821",
+      "receivedAt": "2026-11-29T23:59:59.831Z",
+      "contentType": "text/html; charset=UTF-8",
+      "lastModified": null,
+      "bytes": 5533,
+      "sha256": "16b39bcd5b69ca51d8e4807b2461b3141e54de0823d7b5df2bf646d3ad7441ef",
+      "file": "artifacts/review-verification/market-nov30/sources/ypDecember.html"
+    },
+    {
+      "id": "opec29",
+      "url": "https://www.opec.org/pr-detail/623-29-november-2026.html",
+      "method": "GET",
+      "requestedAt": "2026-11-30T00:03:53.413Z",
+      "receivedAt": "2026-11-30T00:03:54.573Z",
+      "status": 200,
+      "lastModified": "Sun, 29 Nov 2026 15:39:45 GMT",
+      "sha256": "4c2e0935889e82ca448eb29a684a27d31faa85c83842d343e50e1d37442e8ecf",
+      "file": "artifacts/review-verification/market-nov30/sources/opec29.html"
+    },
+    {
+      "id": "opec42",
+      "url": "https://www.opec.org/pr-detail/628-29-november-2026.html",
+      "method": "GET",
+      "requestedAt": "2026-11-30T00:03:54.576Z",
+      "receivedAt": "2026-11-30T00:03:54.882Z",
+      "status": 200,
+      "lastModified": "Sun, 29 Nov 2026 15:39:44 GMT",
+      "sha256": "4aa44267203e85c84b4858286a78fbbbb152469c9ccb6173a4d8a3a75a3f5613",
+      "file": "artifacts/review-verification/market-nov30/sources/opec42.html"
+    },
+    {
+      "id": "7C-post",
+      "url": "https://www.jejuair.net/ko/customerServiceCenter/noticeDetail.json",
+      "method": "POST",
+      "requestedAt": "2026-11-30T00:03:54.884Z",
+      "receivedAt": "2026-11-30T00:03:55.138Z",
+      "status": 200,
+      "lastModified": null,
+      "sha256": "160315665570830493c1a75f89aa48ecc2b41d9f60a8bd932478da1cddb35d77",
+      "file": "artifacts/review-verification/market-nov30/sources/7C-post.json"
+    }
+  ],
+  "verified": {
+    "fx": {
+      "value": 1337.9,
+      "unit": "KRW per USD",
+      "change": -4.8,
+      "observationAt": "2026-11-27T15:30:00+09:00",
+      "publishedAt": "2026-11-27T16:19:00+09:00",
+      "url": "https://www.yna.co.kr/view/AKR20261127127600002",
+      "kind": "Seoul1530_daytime_close_not_bank_base_NDF_intraday_or_period_mean"
+    },
+    "crude": {
+      "brent": 95.44,
+      "wti": 83.08,
+      "unit": "USD/bbl",
+      "contract": "2027-01",
+      "observationDate": "2026-11-27",
+      "kind": "reported_futures_settlements",
+      "brentChangeUsd": -1.13,
+      "wtiChangeUsd": -0.6,
+      "brentPublishedPct": -1.2,
+      "wtiPublishedPct": -0.7,
+      "wtiComparisonDate": "2026-11-25",
+      "publishedAt": "2026-11-27T20:12:00Z",
+      "publicationClockSource": "https://finance.yahoo.com/energy/articles/oil-track-snap-3-week-082519990.html",
+      "url": "https://live.euronext.com/en/financial-news/oil-notches-first-weekly-gain-november-supply-fears",
+      "settlementCorroboration": "https://pflpetroleum.com/reports/petroleum-daily-report-11-27-2026/",
+      "contractCorroboration": "https://energynow.ca/2026/11/oil-prices-fall-friday-as-markets-await-opec-decision-brent-posts-first-weekly-gain-in-november-wti-extends-losing-streak/",
+      "limitation": "Exchange raw settlement file not retrieved. Do not compare other contract Brent90.84 to January95.44."
+    },
+    "jet": {
+      "value": 137.11,
+      "assessmentDate": "2026-11-27",
+      "unit": "USD/bbl",
+      "changeUsd": 2.71,
+      "changePct": 2,
+      "previousDate": "2026-11-26",
+      "previousValue": 134.4,
+      "range": [
+        136.48,
+        137.74
+      ],
+      "confidence": "low",
+      "kind": "private_indicative_FOB_not_MOPS_or_traded_close",
+      "publishedAt": null,
+      "initialWebReadReturnedByUpperBound": "2026-11-29T23:59:59.497Z",
+      "sourceUrl": "https://commodityscope.com/markets/jet-singapore-fob"
+    },
+    "iata": {
+      "weekEnded": "2026-11-20",
+      "global": 154.76,
+      "asiaOceania": 145.1,
+      "unit": "USD/bbl_weekly_average",
+      "imageVisuallyReviewed": true,
+      "newerWeekVerified": false,
+      "url": "https://www.iata.org/contentassets/9036deaf9c984009a3515fd6aa1c5e24/fuel_price_analysis.jpg",
+      "sha256": "a325cb19360b79514379afbb1ea1c3e21a677ef8955199262a7a3479e8232592"
+    },
+    "imo": {
+      "asAt": "2026-11-27",
+      "incidents": 146,
+      "seafarerFatalities": 25,
+      "scope": "cumulative_Middle_East_not_Hormuz_only_or_daily",
+      "publishedAt": null,
+      "initialWebReadReturnedByUpperBound": "2026-11-29T23:59:59.497Z",
+      "directReceivedAt": "2026-11-30T00:00:00.598Z",
+      "url": "https://www.imo.org/en/mediacentre/hottopics/pages/middle-east-highlighted-incidents.aspx"
+    },
+    "windward": {
+      "reportDate": "2026-11-27",
+      "observationDate": "2026-11-26",
+      "total": 11,
+      "inbound": 6,
+      "outbound": 5,
+      "ais": 6,
+      "dark": 5,
+      "partialNextDay": {
+        "date": "2026-11-27",
+        "until": "13:25 UTC",
+        "total": 9,
+        "inbound": 5,
+        "outbound": 4,
+        "ais": 8,
+        "dark": 1,
+        "notCombinedWithFullDay": true
+      },
+      "unit": "provider_observed_crossings",
+      "url": "https://insights.windward.ai/",
+      "lastModified": "Fri, 27 Nov 2026 22:09:43 GMT",
+      "notSafePassageOrOilBpd": true
+    },
+    "eia": {
+      "reportDate": "2026-11-25",
+      "weekEnded": "2026-11-20",
+      "stocks": 43.204,
+      "previous": 44.143,
+      "change": -0.939,
+      "unit": "million_barrels_US_kerosene_type_jet_fuel",
+      "url": "https://www.eia.gov/petroleum/supply/weekly/archive/2026/2026_11_25/download/table6.csv"
+    },
+    "opec": {
+      "eventDate": "2026-11-29",
+      "meeting": "42nd_ONOMM",
+      "numericNewProductionTargetAnnounced": false,
+      "capacityAssessmentUse": "reference_for2027_baselines_some_deliberations_untilMarch2027",
+      "nextMeeting": "2027-06-06_or_earlier",
+      "url": "https://www.opec.org/pr-detail/628-29-november-2026.html",
+      "lastModified": "Sun, 29 Nov 2026 15:39:44 GMT",
+      "sevenCountryMaritimeStatement": "https://www.opec.org/pr-detail/623-29-november-2026.html",
+      "partyClaimsNotIndependentFlowOrSafety": true
+    },
+    "iea": {
+      "reportDate": "2026-11-13",
+      "observationMonth": "2026-10",
+      "publicHighlightsReread": true,
+      "directHTTPStatus": 403,
+      "url": "https://www.iea.org/reports/oil-market-report-november-2026",
+      "fullReportAccessed": false
+    }
+  },
+  "withheld": [
+    {
+      "item": "official_MOPS_period_mean_stage_average_FX",
+      "reason": "official_calculation_inputs_not_obtained; private_daily_assessment_and_crude_not_substitutes"
+    },
+    {
+      "item": "RS_December",
+      "reason": "Nov19_secondary_news_found_but_official_original_not_obtained; GDS_current_list_onlyNovember",
+      "secondaryUrl": "https://www.topstarnews.net/news/articleView.html?idxno=16280731",
+      "notEvidenceOfNonPublication": true
+    },
+    {
+      "item": "OZ_Dec17_onward",
+      "reason": "verified_notice_onlyDec1to16; merged_carrier_amount_unverified"
+    },
+    {
+      "item": "BX_fresh_amount_recertification",
+      "reason": "direct403_and_web_failed; indexed_title_only; preserve_prior_verification_date_and_amounts"
+    },
+    {
+      "item": "UKMTO_incident_claims",
+      "reason": "HTTP403; not_zero_incidents"
+    }
+  ],
+  "airlines": [
+    {
+      "code": "KE",
+      "url": "https://www.koreanair.com/contents/footer/customer-support/notice/2026/2612-infuel",
+      "method": "official_web_reader_full_NovDec_table; direct_shell_excluded",
+      "period": "2026-12-01/2026-12-31",
+      "basis": "ticketing",
+      "currency": "KRW",
+      "direction": "one_way",
+      "amounts": [
+        50800,
+        69500,
+        97500,
+        120200,
+        169600,
+        172200,
+        231000,
+        336400,
+        377800
+      ]
+    },
+    {
+      "code": "OZ",
+      "url": "https://flyasiana.com/C/KR/KO/customer/notice/detail?id=CM202611160002531020",
+      "method": "official_HTTP200_table",
+      "period": "2026-12-01/2026-12-16",
+      "basis": "ticketing",
+      "currency": "KRW",
+      "direction": "one_way",
+      "amounts": [
+        57500,
+        84300,
+        111000,
+        137800,
+        164600,
+        190000,
+        216700,
+        270300,
+        322400
+      ]
+    },
+    {
+      "code": "BX",
+      "url": "https://www.airbusan.com/content/common/customercenter/noticeDetail?id=4431",
+      "method": "HTTP403_web_failed_title_only",
+      "newAmountVerification": false
+    },
+    {
+      "code": "LJ",
+      "url": "https://www.hanjinsabre.com/Airlinegroup/BoardView/?CDA=LJ&TAB=3&BID=90147",
+      "method": "airline_GDS_HTTP200_comparison_table",
+      "period": "2026-12-01/2026-12-31",
+      "basis": "ticketing",
+      "currency": "USD",
+      "direction": "one_way",
+      "amounts": [
+        34,
+        50,
+        81,
+        88
+      ],
+      "fifthGroupNotPublished": true
+    },
+    {
+      "code": "ZE",
+      "url": "https://www.hanjinsabre.com/Airlinemain/BoardView/?CDA=ZE&TAB=3&BID=90153",
+      "tableUrl": "https://cdn.topasweb.com/topas-attach/board/editor/202611/202611171247168542590.png",
+      "method": "fresh_PNG_visually_reviewed",
+      "period": "2026-12-01/2026-12-31",
+      "basis": "ticketing",
+      "currency": "USD",
+      "direction": "one_way",
+      "amounts": [
+        40,
+        51,
+        61,
+        73,
+        82,
+        95
+      ]
+    },
+    {
+      "code": "TW",
+      "url": "https://www.trinityairways.com/app/customerCenter/notice/retrieve/12752",
+      "novemberUrl": "https://www.trinityairways.com/app/customerCenter/notice/retrieve/12722",
+      "method": "two_official_HTTP200_tables",
+      "period": "2026-12-01/2026-12-31",
+      "basis": "ticketing",
+      "currency": "KRW",
+      "direction": "one_way",
+      "amounts": [
+        40100,
+        69600,
+        86900,
+        112400,
+        121700,
+        null,
+        272900
+      ]
+    },
+    {
+      "code": "7C",
+      "url": "https://www.jejuair.net/ko/customerServiceCenter/noticeDetail.json",
+      "method": "read_only_POST_billboardNo0000000890_code0000_not_GET_error",
+      "period": "2026-12-01/2026-12-31",
+      "basis": "ticketing",
+      "currency": "USD",
+      "direction": "one_way",
+      "amounts": [
+        40,
+        51,
+        61,
+        73,
+        82,
+        95
+      ],
+      "routeConditionsChecked": true
+    },
+    {
+      "code": "RS",
+      "url": "https://www.hanjinsabre.com/Airlinemain/Main/RS",
+      "method": "airline_GDS_list_November_only_and_fresh_November_image",
+      "decemberAmounts": null,
+      "novemberAmounts": [
+        69100,
+        80000,
+        100300,
+        115200,
+        122000
+      ]
+    },
+    {
+      "code": "YP",
+      "url": "https://www.airpremia.com/a/en/customer/notice/821",
+      "method": "official_index_full_table_and_conditions_direct403",
+      "publishedAt": "2026-11-24T15:00:34+09:00",
+      "period": "2026-12-01/2026-12-31",
+      "basis": "payment_date",
+      "fxBasis": "ticketing_date",
+      "currency": "USD",
+      "direction": "one_way",
+      "amounts": [
+        45,
+        59,
+        99,
+        173,
+        218,
+        273
+      ],
+      "siteIntegrationScope": "existing_forecast_and_graph_only",
+      "novemberUrl": "https://www.airpremia.com/a/en/customer/notice/803"
+    }
+  ],
+  "preservation": {
+    "head": "2a8d0f839c791d8b4a0c99c32dc6dd4ff78c21d8",
+    "startDigest": "8fee0634756b6a41470c8a650cf9be5fb830a4e229ee62ff76be66441db0e739",
+    "startManifest": "artifacts/review-verification/market-nov30/start.json",
+    "preExistingDirtyStatus": " M scripts/verify_graph_notices.cjs\n?? UPDATE_20261126_MARKET.md\n?? UPDATE_20261127_MARKET.md\n?? docs/review-evidence/20261126-market-sources.json\n?? docs/review-evidence/20261126-market-verification.json\n?? docs/review-evidence/20261127-market-sources.json\n?? docs/review-evidence/20261127-market-verification.json\n?? docs/review-evidence/20261127-yp-december-graph.json\n?? scripts/verify_nov26.cjs\n?? scripts/verify_nov27.cjs\n?? scripts/verify_yp_forecast_graph.cjs\n",
+    "oldSnapshots": 60,
+    "oldArticles": 213,
+    "newArticles": 5,
+    "airlineAmountsChanged": false,
+    "comparisonCurrencyRatesChanged": false,
+    "commitPushDeploy": false
+  }
+}
