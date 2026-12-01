@@ -266,6 +266,18 @@
     d.summary=a.graph;d.period+=' '+a.yp+' · USD. '+a.basis;
     d.answerBody=d.answerBody.replace(a.seven,a.eight);
   });
+  var rs=window.AeroAirSeoulDecember;
+  // Join the source's November/December destination rows only after matching
+  // every November comparator. Never infer distance thresholds or change history.
+  var rsAirline=AIRLINES.find(function(a){return a.code==='RS';});
+  if(rs&&rsAirline&&rs.notice.currency===rsAirline.currency&&rs.notice.amounts.length===rsAirline.bands.length&&rsAirline.nov.every(function(value,i){return value===rs.notice.november[i];})&&rs.notice.amounts.every(function(value){return typeof value==='number'&&Number.isFinite(value)&&value>0;})){
+    rsAirline.dec=rs.notice.amounts.slice();
+    rsAirline.decemberRouteGroups=rs.notice.bands.slice();
+    rsAirline.decemberNoticeUrl=rs.notice.url;
+    rsAirline.decemberTicketingStart=rs.notice.ticketingStart;
+    rsAirline.decemberTicketingEnd=rs.notice.ticketingEnd;
+  }
+  if(rs)Object.keys(decemberCopy).forEach(function(l){var d=decemberCopy[l],a=rs.copy[l];d.summary=a.all;d.answerBody=a.all+' '+a.note;d.rsPeriod=a.title+' · '+a.scope;d.period+=' '+d.rsPeriod;});
   var graphLabels={
     ko:['공시 구간 없음','환산 기준 없음','금액 없음','유류할증료 전망','사이트 비교용 참고환율','실시간 시장환율·항공사 산정평균·실제 결제환율이 아닙니다.'],
     en:['No published band','Conversion rate unavailable','No amount','Fuel surcharge outlook','Site comparison reference rate','Not live market FX, an airline calculation average or a payment rate.'],
@@ -282,7 +294,7 @@
     'graph.filter.nov':p.nov,'graph.th.nov':p.thNov,'graph.pending.nov':p.pending,'graph.notice.oct':p.octNotice,'graph.notice.nov':p.novNotice,
     'graph.filter.dec':decemberCopy[lang].dec,'graph.th.dec':decemberCopy[lang].thDec,'graph.pending.dec':decemberCopy[lang].pending,
     'graph.notice.dec':decemberCopy[lang].decNotice,'graph.change.template':decemberCopy[lang].compare,
-    'graph.period.dec.KE':decemberCopy[lang].kePeriod,'graph.period.dec.OZ':decemberCopy[lang].ozPeriod,'graph.period.dec.BX':decemberCopy[lang].bxPeriod,'graph.period.dec.LJ':decemberCopy[lang].ljPeriod,'graph.period.dec.ZE':decemberCopy[lang].zePeriod,'graph.period.dec.TW':decemberCopy[lang].twPeriod,'graph.period.dec.7C':decemberCopy[lang].jejuPeriod,
+    'graph.period.dec.RS':decemberCopy[lang].rsPeriod,'graph.period.dec.KE':decemberCopy[lang].kePeriod,'graph.period.dec.OZ':decemberCopy[lang].ozPeriod,'graph.period.dec.BX':decemberCopy[lang].bxPeriod,'graph.period.dec.LJ':decemberCopy[lang].ljPeriod,'graph.period.dec.ZE':decemberCopy[lang].zePeriod,'graph.period.dec.TW':decemberCopy[lang].twPeriod,'graph.period.dec.7C':decemberCopy[lang].jejuPeriod,
     'graph.period.dec.YP':yp?yp.copy[lang].yp+' · USD. '+yp.copy[lang].basis:'',
     'graph.noBand':graphLabels[lang][0],'graph.rateUnavailable':graphLabels[lang][1],'graph.noData':graphLabels[lang][2],
     'graph.related.june':graphLabels[lang][3]
@@ -314,6 +326,7 @@
   renderPage=function(){
     syncPeriodCopy();
     renderBase();
+    if(rs&&rs.renderGraph)rs.renderGraph();
     var l=(window.SHARED_STATE&&SHARED_STATE.lang)||'ko',p=packs[l]||packs.en;
     document.title=p.title;
     document.querySelectorAll('meta[name="description"],meta[property="og:description"],meta[name="twitter:description"]').forEach(function(el){el.content=p.desc;});

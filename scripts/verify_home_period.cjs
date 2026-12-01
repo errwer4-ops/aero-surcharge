@@ -52,8 +52,8 @@ async function main(){
     // The crawler snapshot must be correct before any repair script runs.
     const staticContext=await context({javaScriptEnabled:false}),staticPage=await staticContext.newPage();
     await staticPage.goto(origin+'/');const initial=await content(staticPage);assertHome(initial,'JavaScript disabled');
-    assert.equal(initial.states.filter(s=>s==='11월 공시 완료').length,9,'initial nine published November notices');
-    assert.match(initial.summary,/11월 발권분 현재 적용/);
+    assert.equal(initial.states.filter(s=>s==='11월 과거 공시').length,9,'initial nine published November notices');
+    assert.match(initial.summary,/12월 공시는 현재 적용 중/);assert.match(initial.summary,/11월 카드는 과거 기록/);
     await staticPage.screenshot({path:path.join(out,'initial-no-javascript.png'),fullPage:true});
     results.push({case:'initial-no-javascript',intro:initial.intro,summary:initial.summary,ypLink:initial.ypLink});await staticContext.close();
 
@@ -94,11 +94,11 @@ async function main(){
       await page.clock.setFixedTime(new Date(after));await page.evaluate(()=>window.dispatchEvent(new Event('focus')));await page.waitForTimeout(4500);
       const state=await page.evaluate(()=>AeroNoticePeriod.state()),view=await content(page);
       assert.equal(state.currentMonth,current);assert.equal(state.nextMonth,next);assert.equal(state.relation,relation);assert.equal(state.noticeMonth,'2026-11');assert.equal(state.verifiedCount,9);
-      assert.equal(view.summary,await page.evaluate(()=>AeroNoticePeriod.copy('ko').summary),'visible summary follows Korea month boundary');
+      if(current==='2026-12')assert.match(view.summary,/12월 공시는 현재 적용 중/,'verified December notices apply');else assert.equal(view.summary,await page.evaluate(()=>AeroNoticePeriod.copy('ko').summary),'visible summary follows Korea month boundary');
       assert.equal(await page.evaluate(()=>JSON.stringify(NOVEMBER_2026_OFFICIAL_NOTICES)),original,'clock change does not modify reviewed data');
       assert.equal(state.sourceVerifiedAt,'2026-10-29T07:54:00+09:00','clock does not renew source verification');
       if(relation==='archive'){
-        assert.match(view.summary,/자료 확인 대기/);assert.match(view.summary,/11월 공시는 과거 기록/);
+        if(current==='2026-12')assert.match(view.summary,/11월 카드는 과거 기록/);else {assert.match(view.summary,/자료 확인 대기/);assert.match(view.summary,/11월 공시는 과거 기록/);}
         assert.doesNotMatch(view.body,/11월 발권분 현재 적용|11월 현재 공시/,'old November notices cannot become current future data');
         assert.equal(await page.evaluate(()=>AeroHomePlatform.landingState('YP').current.status),'missing','unsupported month has no current amount');
         if(state.nextMonth==='2027-01')assert.match(view.forecastLabel,/2027년 1월.*전망/,'reviewed January outlook stays separate from archived November rates');
@@ -119,8 +119,8 @@ async function main(){
     await timerPage.clock.runFor(1100);
     const state=await timerPage.evaluate(()=>AeroNoticePeriod.state()),summary=await timerPage.locator('#decisionList li').first().innerText();
     assert.equal(state.currentMonth,'2026-12');assert.equal(state.relation,'archive');
-    assert.equal(summary,await timerPage.evaluate(()=>AeroNoticePeriod.copy('ko').summary),'open-tab timer updates visible summary without focus');
-    assert.match(summary,/12월 자료 확인 대기/);assert.match(summary,/11월 공시는 과거 기록/);
+    assert.match(summary,/12월 공시는 현재 적용 중/,'open-tab timer updates current December applicability');
+    assert.match(summary,/11월 카드는 과거 기록/);
     assert.equal(await timerPage.locator('[data-i18n="index.quick.jul.name"]').innerText(),'2027년 1월 유류할증료 전망','midnight timer preserves the explicitly reviewed January outlook');
     assert.equal(await timerPage.evaluate(()=>JSON.stringify(NOVEMBER_2026_OFFICIAL_NOTICES)),original,'midnight timer cannot renew notice data');
     assert.equal(state.sourceVerifiedAt,'2026-10-29T07:54:00+09:00');assert.deepEqual(timerErrors,[]);

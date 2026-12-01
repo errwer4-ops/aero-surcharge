@@ -106,7 +106,7 @@
   }
   function syncSurface(){
     var p=pathIs('forecast')?forecastView(pack(lang())):pack(lang());
-    if(release && release.numbers.currentMonth==='2026-11'){
+    if(release && String(release.numbers.currentMonth||'')>='2026-11'){
       var title=pathIs('news')?p.newsMeta:p.meta;
       if(document.title!==title) document.title=title;
       ['meta[name="description"]','meta[property="og:description"]','meta[name="twitter:description"]'].forEach(function(s){var e=document.querySelector(s);if(e&&e.content!==p.desc)e.content=p.desc;});
@@ -253,7 +253,7 @@
       de:['Treibstoffzuschlag-Ausblick','Treibstoffzuschläge: Hinweise und Marktnachrichten']
     };
     var titles = intentTitles[l] || intentTitles.en;
-    if(!release || release.numbers.currentMonth!=='2026-11'){
+    if(!release || String(release.numbers.currentMonth||'')<'2026-11'){
       out.title = titles[0]; out.meta = titles[0] + ' | Aero Surcharge';
       out.newsTitle = titles[1]; out.newsMeta = titles[1] + ' | Aero Surcharge';
     }

@@ -1,0 +1,65 @@
+{
+  "cutoff": "2026-12-01T09:00:00+09:00",
+  "notice": {
+    "code": "RS",
+    "month": "2026-12",
+    "currency": "KRW",
+    "direction": "unverified",
+    "departureCountry": "KR",
+    "url": "https://www.hanjinsabre.com/Airlinemain/BoardView/?CDA=RS&TAB=3&BID=90302",
+    "imageUrl": "https://www.hanjinsabre.com/dext5editordata/2026/11/20261130_14001746_47468.png",
+    "noticeDate": "2026-11-30",
+    "publishedAtDisplay": "2026-11-30 오후 2:00:43",
+    "updatedAtDisplay": "2026-11-30 오후 2:00:57",
+    "publicationTimezoneExplicit": false,
+    "verifiedAt": "2026-12-01T00:10:57.414Z",
+    "ticketingStart": "2026-12-01",
+    "ticketingEnd": "2026-12-31",
+    "applicationBasis": "ticketing_date",
+    "bands": [
+      "TAK/YGJ/FUK/KIX",
+      "NRT",
+      "DYG",
+      "DAD",
+      "CXR/GUM"
+    ],
+    "november": [
+      69100,
+      80000,
+      100300,
+      115200,
+      122000
+    ],
+    "amounts": [
+      64200,
+      73600,
+      91000,
+      104400,
+      112400
+    ],
+    "status": "airline_gds_original_image_reviewed",
+    "scope": "Published destination groups; no new flight schedules or distance bounds asserted"
+  },
+  "files": {
+    "RS-december.html": {
+      "sha256": "98500c166170fb6eb68b175d0d0946bfc1f4a9cf1384b387e3369a74825aa0e6",
+      "bytes": 39566
+    },
+    "RS-december.png": {
+      "sha256": "f3084a99f3327c34c2f9bdb3bc9a7d66c85cb53212a32c5a8493fc5762de3ae3",
+      "bytes": 9272
+    }
+  },
+  "sourceImageVisuallyInspected": true,
+  "publicationClockTimezoneExplicit": false,
+  "directionUnverified": true,
+  "calculatorDistanceBandsNotInferred": true,
+  "archiveFolder": "C:/Users/jiwoo/OneDrive/Desktop/사이드/유류할증료/2026.12",
+  "comparisonScope": "Published November/December KRW per destination group; no per-person, one-way, round-trip or distance basis inferred where not explicit in this notice.",
+  "browserScreenshot": {
+    "at": "2026-12-01T00:22:28.005Z",
+    "url": "https://www.hanjinsabre.com/Airlinemain/BoardView/?CDA=RS&TAB=3&BID=90302",
+    "file": "RS_202612_notice_GDS_original.png",
+    "remoteOriginal": true
+  }
+}

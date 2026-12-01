@@ -166,7 +166,7 @@ test('Air Busan independent receipt separates pre-cutoff availability from later
 
 test('December confirms 44 independently reviewed KE/OZ/BX/LJ/ZE/TW/7C amounts and preserves November', () => {
   const feed = JSON.parse(fs.readFileSync('public/data/forecast_feed.json', 'utf8'));
-  assert.match(feed.meta.informationCutoff, /^2026-11-\d{2}T09:00:00\+09:00$/);
+  assert.match(feed.meta.informationCutoff, /^2026-(?:11|12)-\d{2}T09:00:00\+09:00$/);
   assert.equal(feed.announcedNotices.checkedAt, api.checkedAt);
   assert.deepEqual(feed.announcedNotices.notices, JSON.parse(JSON.stringify(api.notices)));
   assert.deepEqual(feed.announcedNotices.unverifiedAirlines, api.unverifiedAirlines);

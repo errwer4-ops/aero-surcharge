@@ -1,0 +1,303 @@
+{
+  "at": "2026-12-01T01:24:17.864Z",
+  "sourceDigest": "97337a8d4275d9f1077fcb32d1be9b06d6bfac71d3d3380781b63ab64538a16e",
+  "source": {
+    "url": "https://www.hanjinsabre.com/Airlinemain/BoardView/?CDA=RS&TAB=3&BID=90302",
+    "retrievedAt": "2026-12-01T01:21:37.119Z",
+    "status": 200,
+    "imageUrl": "https://www.hanjinsabre.com/dext5editordata/2026/11/20261130_14001746_47468.png",
+    "imageRetrievedAt": "2026-12-01T01:21:37.140Z",
+    "imageSha256": "f3084a99f3327c34c2f9bdb3bc9a7d66c85cb53212a32c5a8493fc5762de3ae3",
+    "imageVisuallyInspected": true
+  },
+  "mappingBasis": "Five November comparator amounts in the December source match existing November graph rows exactly and in the same order; attach December destination groups without inferring distance thresholds. Existing historical arrays unchanged.",
+  "direction": "unverified",
+  "visual": {
+    "390": {
+      "points": [
+        {
+          "value": 64200,
+          "x": 89.848,
+          "y": 167.08668022369093,
+          "w": 22.88128,
+          "h": 148.91331977630907
+        },
+        {
+          "value": 73600,
+          "x": 133.448,
+          "y": 145.2831723436706,
+          "w": 22.88128,
+          "h": 170.7168276563294
+        },
+        {
+          "value": 91000,
+          "x": 177.048,
+          "y": 104.923487544484,
+          "w": 22.88128,
+          "h": 211.076512455516
+        },
+        {
+          "value": 104400,
+          "x": 220.64800000000002,
+          "y": 73.84189120488057,
+          "w": 22.88128,
+          "h": 242.15810879511943
+        },
+        {
+          "value": 112400,
+          "x": 264.248,
+          "y": 55.28571428571428,
+          "w": 22.88128,
+          "h": 260.7142857142857
+        }
+      ],
+      "period": "에어서울 (RS): 에어서울(RS): 12월 1~31일 발권 · 한국 출발 · KRW · 원문에 편도/왕복 조건 미명시",
+      "link": true,
+      "overflow": false,
+      "tooltip": "에어서울 (RS)\n2026년 12월 · 구간 1 · TAK/YGJ/FUK/KIX (2026.11–12)\n₩64,200\n에어서울(RS): 12월 1~31일 발권 · 한국 출발 · KRW · 원문에 편도/왕복 조건 미명시"
+    },
+    "1440": {
+      "points": [
+        {
+          "value": 64200,
+          "x": 163.2,
+          "y": 167.08668022369093,
+          "w": 22.959999999999997,
+          "h": 148.91331977630907
+        },
+        {
+          "value": 73600,
+          "x": 353.59999999999997,
+          "y": 145.2831723436706,
+          "w": 22.959999999999997,
+          "h": 170.7168276563294
+        },
+        {
+          "value": 91000,
+          "x": 544,
+          "y": 104.923487544484,
+          "w": 22.959999999999997,
+          "h": 211.076512455516
+        },
+        {
+          "value": 104400,
+          "x": 734.4000000000001,
+          "y": 73.84189120488057,
+          "w": 22.959999999999997,
+          "h": 242.15810879511943
+        },
+        {
+          "value": 112400,
+          "x": 924.8000000000001,
+          "y": 55.28571428571428,
+          "w": 22.959999999999997,
+          "h": 260.7142857142857
+        }
+      ],
+      "period": "에어서울 (RS): 에어서울(RS): 12월 1~31일 발권 · 한국 출발 · KRW · 원문에 편도/왕복 조건 미명시",
+      "link": true,
+      "overflow": false,
+      "tooltip": "에어서울 (RS)\n2026년 12월 · 구간 1 · TAK/YGJ/FUK/KIX (2026.11–12)\n₩64,200\n에어서울(RS): 12월 1~31일 발권 · 한국 출발 · KRW · 원문에 편도/왕복 조건 미명시"
+    },
+    "at": "2026-12-01T01:23:23.337Z",
+    "sourceDigest": "97337a8d4275d9f1077fcb32d1be9b06d6bfac71d3d3380781b63ab64538a16e",
+    "allCodes": [
+      "KE",
+      "OZ",
+      "YP",
+      "7C",
+      "LJ",
+      "ZE",
+      "TW",
+      "RS",
+      "BX"
+    ],
+    "changes": [
+      -7.091172214182344,
+      -8,
+      -9.272183449651047,
+      -9.375,
+      -7.868852459016394
+    ],
+    "passed": true
+  },
+  "graphRegression": {
+    "reviewedMonth": "2026-11",
+    "airlines": [
+      "KE",
+      "OZ",
+      "7C",
+      "LJ",
+      "RS",
+      "BX",
+      "TW",
+      "ZE",
+      "YP"
+    ],
+    "sourceAmounts": 56,
+    "runs": [
+      {
+        "lang": "ko",
+        "currencies": [
+          "KRW",
+          "USD",
+          "JPY",
+          "EUR",
+          "GBP",
+          "CNY",
+          "AUD",
+          "SGD",
+          "HKD"
+        ],
+        "airlines": 9
+      },
+      {
+        "lang": "en",
+        "currencies": [
+          "KRW",
+          "USD",
+          "JPY",
+          "EUR",
+          "GBP",
+          "CNY",
+          "AUD",
+          "SGD",
+          "HKD"
+        ],
+        "airlines": 9
+      },
+      {
+        "lang": "ja",
+        "currencies": [
+          "KRW",
+          "USD",
+          "JPY",
+          "EUR",
+          "GBP",
+          "CNY",
+          "AUD",
+          "SGD",
+          "HKD"
+        ],
+        "airlines": 9
+      },
+      {
+        "lang": "zh",
+        "currencies": [
+          "KRW",
+          "USD",
+          "JPY",
+          "EUR",
+          "GBP",
+          "CNY",
+          "AUD",
+          "SGD",
+          "HKD"
+        ],
+        "airlines": 9
+      },
+      {
+        "lang": "fr",
+        "currencies": [
+          "KRW",
+          "USD",
+          "JPY",
+          "EUR",
+          "GBP",
+          "CNY",
+          "AUD",
+          "SGD",
+          "HKD"
+        ],
+        "airlines": 9
+      },
+      {
+        "lang": "de",
+        "currencies": [
+          "KRW",
+          "USD",
+          "JPY",
+          "EUR",
+          "GBP",
+          "CNY",
+          "AUD",
+          "SGD",
+          "HKD"
+        ],
+        "airlines": 9
+      }
+    ],
+    "currencySelectorOptions": [
+      "KRW",
+      "USD",
+      "JPY",
+      "EUR",
+      "GBP",
+      "CNY",
+      "AUD",
+      "SGD",
+      "HKD"
+    ],
+    "narrowChart": {
+      "width": 320,
+      "months": 9,
+      "airlines": 9,
+      "bars": 81,
+      "canvas": {
+        "internalWidth": 254,
+        "internalHeight": 380,
+        "displayWidth": 254,
+        "displayHeight": 380
+      }
+    },
+    "december": {
+      "reviewed": [
+        "7C",
+        "BX",
+        "KE",
+        "LJ",
+        "OZ",
+        "RS",
+        "TW",
+        "YP",
+        "ZE"
+      ],
+      "sourceAmounts": 55,
+      "unverifiedAirlines": 0,
+      "ypPaymentPeriod": [
+        "2026-12-01",
+        "2026-12-31"
+      ],
+      "ypDisplayGap": true,
+      "absentJinAirFifthBand": true,
+      "absentTrinitySixthBand": true,
+      "asianaTicketingEnd": "2026-12-16",
+      "languages": [
+        "ko",
+        "en",
+        "ja",
+        "zh",
+        "fr",
+        "de"
+      ],
+      "currencies": [
+        "KRW",
+        "USD",
+        "JPY",
+        "EUR",
+        "GBP",
+        "CNY",
+        "AUD",
+        "SGD",
+        "HKD"
+      ],
+      "delayedSeconds": 12
+    },
+    "pageErrors": [],
+    "delayedSeconds": 12
+  },
+  "staticSnapshotCheck": "passed",
+  "nativeDecemberNoticesTests": "10/10 passed",
+  "fullReleaseScope": "Full release passed in earlier morning run; this follow-up reran affected graph, December notices and graph static snapshot checks, not the entire release suite.",
+  "deployed": false
+}

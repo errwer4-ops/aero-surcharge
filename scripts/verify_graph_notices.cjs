@@ -23,6 +23,11 @@ const ypDecember = require('../docs/review-evidence/20261127-yp-december-graph.j
 assert.deepEqual(ypDecember.amounts,[45,59,99,173,218,273]);
 assert.equal(ypDecember.applicationBasis,'payment_date');
 decemberExpected.YP={currency:ypDecember.currency,sourceUrl:ypDecember.sourceUrl,amounts:ypDecember.displayAmounts};
+const rsDecember=require('../docs/review-evidence/20261201-rs-december.json').notice;
+assert.deepEqual(rsDecember.amounts,[64200,73600,91000,104400,112400]);
+assert.deepEqual(rsDecember.november,[69100,80000,100300,115200,122000]);
+assert.equal(rsDecember.direction,'unverified');
+decemberExpected.RS={currency:rsDecember.currency,sourceUrl:rsDecember.url,amounts:rsDecember.amounts,effectiveFrom:rsDecember.ticketingStart,effectiveTo:rsDecember.ticketingEnd};
 assert.equal(decemberExpected.KE.effectiveFrom,'2026-12-01');
 assert.equal(decemberExpected.KE.effectiveTo,'2026-12-31');
 assert.equal(decemberExpected.OZ.effectiveFrom,'2026-12-01');
@@ -64,7 +69,7 @@ async function capture(page) {
       table,monthKeys,filters:{...filterState},currency:SHARED_STATE.curr,rates:{...window.RATES},decimals:{...window.CURR_DEC},
       canvas:{internalWidth:canvas.width/dpr,internalHeight:canvas.height/dpr,displayWidth:rect.width,displayHeight:rect.height},
       novemberLabel:tg('graph.filter.nov'),noBand:tg('graph.noBand'),noData:tg('graph.noData'),links:[...document.querySelectorAll('#officialLinks a')].map(a=>a.href),
-      decemberLabel:tg('graph.filter.dec'),pendingDecember:tg('graph.pending.dec'),periods:{KE:tg('graph.period.dec.KE'),OZ:tg('graph.period.dec.OZ'),BX:tg('graph.period.dec.BX'),LJ:tg('graph.period.dec.LJ'),ZE:tg('graph.period.dec.ZE'),TW:tg('graph.period.dec.TW'),'7C':tg('graph.period.dec.7C'),YP:tg('graph.period.dec.YP')},periodText:document.querySelector('#graphTablePeriod').textContent,
+      decemberLabel:tg('graph.filter.dec'),pendingDecember:tg('graph.pending.dec'),periods:{KE:tg('graph.period.dec.KE'),OZ:tg('graph.period.dec.OZ'),BX:tg('graph.period.dec.BX'),LJ:tg('graph.period.dec.LJ'),ZE:tg('graph.period.dec.ZE'),TW:tg('graph.period.dec.TW'),'7C':tg('graph.period.dec.7C'),YP:tg('graph.period.dec.YP'),RS:tg('graph.period.dec.RS')},periodText:document.querySelector('#graphTablePeriod').textContent,
       overflow:document.documentElement.scrollWidth>innerWidth,canonical:document.querySelector('link[rel="canonical"]')?.href};
   });
 }
@@ -156,8 +161,9 @@ function verifyDecember(x,label){
       assert.equal(cell.title,x.periods[group.code],label+' amount cell keeps ticketing period');
     });
   }
-  const points=x.points.filter(p=>p.month==='dec'),codes=x.filters.airline==='all'?['7C','BX','KE','LJ','OZ','TW','YP','ZE']:[x.filters.airline].filter(code=>decemberExpected[code]);
+  const points=x.points.filter(p=>p.month==='dec'),codes=x.filters.airline==='all'?['7C','BX','KE','LJ','OZ','RS','TW','YP','ZE']:[x.filters.airline].filter(code=>decemberExpected[code]);
   assert.deepEqual([...new Set(points.map(p=>p.code))].sort(),codes.slice().sort(),label+' only confirmed December airlines drawn');
+  if(x.filters.airline==='RS'){assert.deepEqual(points.map(p=>p.band),[0,1,2,3,4]);assert(x.periodText.includes(x.periods.RS));assert.deepEqual(x.table.find(a=>a.code==='RS').rows.map(row=>row.band),rsDecember.bands.map((b,i)=>(i+1)+' · '+b+' (2026.11–12)'));}
   if(x.filters.airline==='TW')assert.deepEqual(points.map(p=>p.band),[0,1,2,3,4,6],label+' TW six published bands exclude the source dash');
   points.forEach(p=>{
     const n=decemberExpected[p.code],raw=p.band===null?average(n.amounts):n.amounts[p.band];
@@ -322,13 +328,13 @@ async function verifyDecemberTooltip(page,x,label){
     const decemberBefore=await capture(page);verifyDecember(decemberBefore,'December before delay');
     await page.waitForTimeout(12000);const decemberAfter=await capture(page);verifyDecember(decemberAfter,'December after 12 seconds');assert.deepEqual(decemberAfter.airlines,decemberBefore.airlines,'December arrays remain stable');assert.deepEqual(decemberAfter.table,decemberBefore.table,'December table remains stable');
     await page.selectOption('#filterView','change');
-    const decemberChanges=await capture(page);assert.deepEqual(decemberChanges.points.map(p=>p.code).sort(),['7C','BX','KE','OZ','TW','YP','ZE'],'only comparable December aggregate changes drawn; LJ has different band coverage');
+    const decemberChanges=await capture(page);assert.deepEqual(decemberChanges.points.map(p=>p.code).sort(),['7C','BX','KE','OZ','RS','TW','YP','ZE'],'only comparable December aggregate changes drawn; LJ has different band coverage');
     decemberChanges.points.forEach(p=>near(p.value,(average(decemberExpected[p.code].amounts)-average(expected[p.code].values))/average(expected[p.code].values)*100,'December versus November source comparison'));
     await page.selectOption('#filterView','amount');await page.mouse.move(0,0);await page.locator('#graphCanvas').screenshot({path:path.join(out,'december-desktop.png')});
     await page.setViewportSize({width:390,height:844});await page.selectOption('#filterAirline','OZ');verifyDecember(await capture(page),'Asiana December mobile final');await page.locator('#graphCanvas').screenshot({path:path.join(out,'asiana-december-mobile.png')});
-    report.december={reviewed:['7C','BX','KE','LJ','OZ','TW','YP','ZE'],sourceAmounts:50,unverifiedAirlines:1,ypPaymentPeriod:[ypDecember.paymentStart,ypDecember.paymentEnd],ypDisplayGap:true,absentJinAirFifthBand:true,absentTrinitySixthBand:true,asianaTicketingEnd:'2026-12-16',languages:langs,currencies,delayedSeconds:12};
+    report.december={reviewed:['7C','BX','KE','LJ','OZ','RS','TW','YP','ZE'],sourceAmounts:55,unverifiedAirlines:0,ypPaymentPeriod:[ypDecember.paymentStart,ypDecember.paymentEnd],ypDisplayGap:true,absentJinAirFifthBand:true,absentTrinitySixthBand:true,asianaTicketingEnd:'2026-12-16',languages:langs,currencies,delayedSeconds:12};
     assert.deepEqual(errors,[],'page JavaScript errors');report.pageErrors=errors;report.delayedSeconds=12;
     fs.writeFileSync(path.join(out,'verification.json'),JSON.stringify(report,null,2));
-    console.log('PASS graph November archive and December: nine November notices preserved; eight December notices, one unverified airline, missing LJ fifth, TW sixth and YP third display bands, Asiana December 16/17 distinction; six languages/nine currencies, table/chart/tooltip, mobile, 320px and 12-second stability. '+out);
+    console.log('PASS graph November archive and December: nine November notices preserved; nine December notices, RS destination groups, missing LJ fifth, TW sixth and YP third display bands, Asiana December 16/17 distinction; six languages/nine currencies, table/chart/tooltip, mobile, 320px and 12-second stability. '+out);
   }finally{if(browser)await browser.close();if(server)server.kill();}
 })().catch(error=>{console.error(error);process.exitCode=1;});

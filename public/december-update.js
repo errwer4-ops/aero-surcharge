@@ -3,6 +3,8 @@
   'use strict';
   var api=window.AeroDecemberNotices, editedAt='2026-11-17T11:44:43Z', twEditedAt='2026-11-19T06:53:34.408Z';
   if(!api)return;
+  var rs=window.AeroAirSeoulDecember;
+  if(rs){var priorApi=api;api=Object.assign({},api,{notices:api.notices.concat(rs.notice),checkedAt:rs.notice.verifiedAt,getNotice:function(code){return code==='RS'?rs.notice:priorApi.getNotice(code);}});}
   var legacyCopy={
   "ko": {
     "scope": "한국 출발 · 1인 편도 · KRW",
@@ -330,34 +332,35 @@
     var c=copy[lang],a=yp.copy[lang];
     Object.assign(c,{summary:a.summary,count:a.count,pending:a.pending,yp:a.yp,guide:a.guide,ypBasis:a.basis});
   });
+  if(rs)Object.keys(copy).forEach(function(l){var c=copy[l],a=rs.copy[l];c.rs=a.title;c.summary=yp?a.all:c.summary+' '+a.summary;c.count=yp?a.all:c.count+' · RS';c.pending=a.note+(yp?'':' '+({ko:'YP 공시는 전망·그래프에서 별도 확인할 수 있습니다.',en:'YP is separately available on outlook and graph pages.',ja:'YPは見通し・グラフで別途確認できます。',zh:'YP可在展望和图表页另行查看。',fr:'YP est disponible sur les pages prévisions et graphique.',de:'YP ist separat unter Ausblick und Grafik verfügbar.'})[l]);});
   function language(){var l=window.getCurrentLang?window.getCurrentLang():localStorage.getItem('aero_lang')||'ko';return copy[l]?l:'en';}
   function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
-  function verified(n){if(yp&&n===yp.notice)return true;return window.AeroSourceTrust&&window.AeroSourceTrust.summarize([n],api.month).verifiedCount===1;}
+  function verified(n){if(rs&&n===rs.notice)return true;if(yp&&n===yp.notice)return true;return window.AeroSourceTrust&&window.AeroSourceTrust.summarize([n],api.month).verifiedCount===1;}
   function finiteAmount(value){return typeof value==='number'&&Number.isFinite(value);}
   function numbers(value){return finiteAmount(value)?value.toLocaleString('en-US'):'—';}
   function difference(previous,current){if(!finiteAmount(previous)||!finiteAmount(current))return '—';var change=current-previous;return (change<0?'−':change>0?'+':'')+numbers(Math.abs(change));}
   function stamp(value){return new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(value||api.checkedAt))+' KST';}
-  function scope(c,n){return c.scope.replace('{currency}',n.currency);}
+  function scope(c,n){if(n.code==='RS')return rs.copy[language()].scope;return c.scope.replace('{currency}',n.currency);}
   function title(c,n){return c[n.code.toLowerCase()];}
   function airlinePeriods(c){return api.notices.map(function(n){return title(c,n);}).join(' · ');}
-  function sourceLabel(c,n){return n.code==='LJ'||n.code==='ZE'?c.sourceGds:c.source;}
+  function sourceLabel(c,n){return n.code==='LJ'||n.code==='ZE'||n.code==='RS'?c.sourceGds:c.source;}
   function panel(){
     var box=document.getElementById('decemberNoticePanel');if(!box)return;
     var c=copy[language()],only=box.getAttribute('data-airline');
     var html='<h2>'+esc(c.title)+'</h2>'+(!document.getElementById('forecastDecisionTitle')?'<p>'+esc(c.summary)+'</p>':'')+'<div class="december-notice-cards">'+api.notices.filter(function(n){return verified(n)&&(!only||n.code===only);}).map(function(n){
-      return '<article data-airline="'+esc(n.code)+'"><h3>'+esc(title(c,n))+'</h3><p class="december-notice-range">'+esc(n.currency)+' '+numbers(Math.min.apply(null,n.amounts.filter(finiteAmount)))+'–'+numbers(Math.max.apply(null,n.amounts.filter(finiteAmount)))+'</p><p>'+esc(scope(c,n))+'</p>'+(n.code==='OZ'?'<p>'+esc(c.later)+'</p>':'')+'<a href="'+esc(n.url)+'" target="_blank" rel="noopener noreferrer">'+esc(sourceLabel(c,n))+' ↗</a><details><summary>'+esc(c.details)+'</summary><div class="december-notice-table"><table><thead><tr><th>'+esc(c.band)+'</th><th>'+esc(c.nov)+'</th><th>'+esc(c.dec)+'</th><th>'+esc(c.change)+'</th></tr></thead><tbody>'+n.bands.map(function(b,i){return '<tr><th scope="row">'+esc(b+(yp&&n===yp.notice?' mi · '+n.routes[i]:''))+'</th><td>'+numbers(n.november[i])+'</td><td>'+numbers(n.amounts[i])+'</td><td>'+difference(n.november[i],n.amounts[i])+'</td></tr>';}).join('')+'</tbody></table></div>'+(n.code==='LJ'?'<p>'+esc(c.ljLimit)+'</p>':n.code==='TW'?'<p>'+esc(c.twLimit)+'</p>':yp&&n===yp.notice?'<p>'+esc(c.ypBasis)+'</p>':'')+'</details><small>'+esc(c.checked)+': '+stamp(n.verifiedAt)+'</small></article>';
+      return '<article data-airline="'+esc(n.code)+'"><h3>'+esc(title(c,n))+'</h3><p class="december-notice-range">'+esc(n.currency)+' '+numbers(Math.min.apply(null,n.amounts.filter(finiteAmount)))+'–'+numbers(Math.max.apply(null,n.amounts.filter(finiteAmount)))+'</p><p>'+esc(scope(c,n))+'</p>'+(n.code==='OZ'?'<p>'+esc(c.later)+'</p>':'')+'<a href="'+esc(n.url)+'" target="_blank" rel="noopener noreferrer">'+esc(sourceLabel(c,n))+' ↗</a><details><summary>'+esc(c.details)+'</summary><div class="december-notice-table"><table><thead><tr><th>'+esc(c.band)+'</th><th>'+esc(c.nov)+'</th><th>'+esc(c.dec)+'</th><th>'+esc(c.change)+'</th></tr></thead><tbody>'+n.bands.map(function(b,i){return '<tr><th scope="row">'+esc(b+(yp&&n===yp.notice?' mi · '+n.routes[i]:''))+'</th><td>'+numbers(n.november[i])+'</td><td>'+numbers(n.amounts[i])+'</td><td>'+difference(n.november[i],n.amounts[i])+'</td></tr>';}).join('')+'</tbody></table></div>'+(n.code==='RS'?'<p>'+esc(rs.copy[language()].note)+'</p>':n.code==='LJ'?'<p>'+esc(c.ljLimit)+'</p>':n.code==='TW'?'<p>'+esc(c.twLimit)+'</p>':yp&&n===yp.notice?'<p>'+esc(c.ypBasis)+'</p>':'')+'</details><small>'+esc(c.checked)+': '+stamp(n.verifiedAt)+'</small></article>';
     }).join('')+'</div><p>'+esc(c.basis)+(yp?' '+esc(c.ypBasis):'')+'</p>'+(!only?'<p>'+esc(c.pending)+'</p>':'')+'<small>'+esc(c.checked)+': '+stamp()+' · '+esc(c.sourceNote)+'</small>';
     if(box.hasAttribute('data-compact'))html='<details class="december-notice-fold"><summary>'+esc(c.summary)+' · '+esc(c.title)+'</summary>'+html+'</details>';
     if(box.innerHTML!==html){var open=Array.from(box.querySelectorAll('details')).map(function(d){return d.open;});box.innerHTML=html;box.querySelectorAll('details').forEach(function(d,i){d.open=!!open[i];});}
   }
   function routeSummary(code,index,origin,destination){
-    var n=api.getNotice(code),c=copy[language()];if(!n||!verified(n))return '';
+    var n=api.getNotice(code),c=copy[language()];if(!n||!verified(n)||code==='RS')return '';
     if(n.routesByGroup&&window.AeroCalculatorCore)index=window.AeroCalculatorCore.officialRouteGroupIndex(n,origin,destination);
     if(!n.bands[index])return '';
     var record=api.record(code,index,origin,destination);if(!record||record.status!=='confirmed')return '';
     return '<section class="december-route-summary"><strong>'+esc(title(c,n))+'</strong><p>'+esc(origin+' → '+destination)+' · '+esc(n.bands[index])+' · '+esc(scope(c,n))+'</p><p>'+esc(c.nov)+' '+esc(n.currency)+' '+numbers(n.november[index])+' → '+esc(c.dec)+' <strong>'+esc(n.currency)+' '+numbers(n.amounts[index])+'</strong> ('+difference(n.november[index],n.amounts[index])+')</p>'+(code==='OZ'?'<p>'+esc(c.later)+'</p>':'')+'<a href="'+esc(n.url)+'" target="_blank" rel="noopener noreferrer">'+esc(sourceLabel(c,n))+' ↗</a></section>';
   }
-  window.AeroDecemberView={isVerified:function(){var expected=['KE','OZ','BX','LJ','ZE','TW','7C'].concat(yp?['YP']:[]);return api.notices.length===expected.length&&expected.every(function(code){var notice=api.getNotice(code);return !!notice&&verified(notice);});},copy:copy,render:panel,routeSummary:routeSummary,stamp:stamp};
+  window.AeroDecemberView={isVerified:function(){var expected=['KE','OZ','BX','LJ','ZE','TW','7C'].concat(yp?['YP']:[]).concat(rs?['RS']:[]);return api.notices.length===expected.length&&expected.every(function(code){var notice=api.getNotice(code);return !!notice&&verified(notice);});},copy:copy,render:panel,routeSummary:routeSummary,stamp:stamp};
   var r=window.AERO_MARKET_RELEASE;
   if(r&&window.AeroDecemberView.isVerified()){
     r.numbers=Object.assign({},r.numbers,window.AERO_DECEMBER_NOTICE_UPDATE_20261119_TW||window.AERO_DECEMBER_NOTICE_UPDATE_20261117||{decemberConfirmedAirlines:api.notices.map(function(n){return n.code;}),decemberPendingAirlines:api.unverifiedAirlines.slice(),decemberNoticesCheckedAt:api.checkedAt});
@@ -379,7 +382,7 @@
       p.forecastOverview.rowTones[0]='down';
       p.surface=Object.assign({},p.surface,{'fore.pageSub':sub,'fore.summary.updated':sub,'fore.intro':c.summary,'fore.aiNotice':answer,'news.pageSub':sub,'news.note':answer,'news.surchargeNote':answer,'news.dataRef':sub,'news.decisionShort':c.summary,'news.decisionLine1':c.summary,'news.forecastCta.desc':c.guide,'news.summary.updated':sub});
     });
-    var cards=api.notices.filter(function(n){return n.code!=='7C'&&n.code!=='YP';}).map(function(n){
+    var cards=api.notices.filter(function(n){return n.code!=='7C'&&n.code!=='YP'&&n.code!=='RS';}).map(function(n){
       var added=n.code==='LJ'||n.code==='ZE',bx=n.code==='BX',tw=n.code==='TW',id='notice-202612-'+n.code.toLowerCase()+'-'+(tw?'20261119':added||bx?'20261117':'20261116');
       var existing=r.newsCards.find(function(card){return card.id===id;});if(existing)return existing;
       var date=tw?'2026-11-19':added||bx?'2026-11-17':'2026-11-16',edit=tw?twEditedAt:added?editedAt:bx?'2026-11-17T00:04:09.746Z':'2026-11-16T22:10:24+09:00',checked=added||bx||tw?n.verifiedAt:'2026-11-16T13:02:58.634Z';
