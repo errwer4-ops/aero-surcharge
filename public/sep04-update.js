@@ -104,6 +104,27 @@
       }catch(e){}
     });
   }
+  function syncNewsContext(p){
+    // Legacy timers can restore inline card styles after the compact news UI
+    // loads. Keep these release-owned blocks deterministic on slow devices too.
+    var keys=document.getElementById('newsKeyVariables');
+    if(keys){
+      var keyHtml='<div>'+esc(p.keyTitle)+'</div><div>'+[3,2,1,0].map(function(i){return '<div>'+esc(p.rows[i][0])+'</div>';}).join('')+'</div>';
+      setStableContextHtml(keys,keyHtml);
+    }
+    var related=document.getElementById('newsRelatedLinksBox');
+    if(related){
+      var hrefs=['forecast.html','fuel-surcharge-graph.html','fuel-surcharge-graph.html','fuel-surcharge-calculator.html','fuel-surcharge-korea.html','airlines.html'];
+      var labels=[p.title,p.ui[6],p.ui[2],window.t('nav.calc'),p.ui[4],p.ui[3]];
+      var relatedHtml='<div>'+esc(p.ui[1])+'</div><div>'+hrefs.map(function(href,i){return '<a href="'+href+'">'+esc(labels[i])+'</a>';}).join('')+'</div>';
+      setStableContextHtml(related,relatedHtml);
+    }
+  }
+  function setStableContextHtml(element,html){
+    var template=document.createElement('template');template.innerHTML=html;
+    // Compare browser serialization so quotes/entities cannot loop the observer.
+    if(element.innerHTML!==template.innerHTML)element.innerHTML=template.innerHTML;
+  }
   function syncSurface(){
     var p=pathIs('forecast')?forecastView(pack(lang())):pack(lang());
     if(release && String(release.numbers.currentMonth||'')>='2026-11'){
@@ -120,6 +141,7 @@
         if(el.textContent!==p.surface[key]) el.textContent=p.surface[key];
       });
     });
+    if(release && pathIs('news'))syncNewsContext(p);
     if(pathIs('forecast')){
       syncForecastSchema(p);
       if(window.AERO_FORECAST_GUIDE)window.AERO_FORECAST_GUIDE.render(p,latest);

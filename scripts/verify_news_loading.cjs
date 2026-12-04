@@ -168,6 +168,15 @@ async function verifySummaryRecovery(page,release) {
   for(const id of guideIds)assert.equal(await page.locator('#'+id).getAttribute('open'),null,id+' initially collapsed after slow loading');
   const guide=page.locator('#newsContextGuide'),summary=guide.locator(':scope > summary');
   await summary.focus();await summary.press('Enter');
+  // Reproduce the legacy markup race seen in the slower Vercel build.
+  const stableContext=await page.locator('#newsKeyVariables').innerHTML();
+  const stableLinks=await page.locator('#newsRelatedLinksBox').innerHTML();
+  await page.evaluate(()=>{
+    document.getElementById('newsKeyVariables').innerHTML='<div style="font-weight:700">Old</div><div><span>Old chip</span><span>Extra</span></div>';
+    document.getElementById('newsRelatedLinksBox').innerHTML='<div>Old links</div><div style="display:grid"><a href="forecast.html" style="padding:10px">Old forecast</a></div>';
+  });
+  await page.waitForFunction(({keys,links})=>document.getElementById('newsKeyVariables').innerHTML===keys&&document.getElementById('newsRelatedLinksBox').innerHTML===links,{keys:stableContext,links:stableLinks},{timeout:5000});
+  assert.equal(await summary.evaluate(el=>document.activeElement===el),true,'legacy layout recovery preserves guide focus');
   await page.evaluate(()=>{document.getElementById('newsMarketSummary').remove();window.renderNews();});
   await page.waitForFunction(()=>document.querySelector('#newsMarketSummary .summary-card-title')?.textContent===AERO_MARKET_RELEASE.packs.ko.newsTitle,null,{timeout:5000});
   await waitForCurrentNews(page,'ko');

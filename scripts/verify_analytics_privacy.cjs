@@ -11,11 +11,11 @@ async function verifyAnalyticsPrivacy(browser){
   const blocked=[];
   function anchor(file,href){
     const text=fs.readFileSync(path.join(root,'public',file),'utf8');
-    const found=[...text.matchAll(/<a\b[^>]*>[\s\S]*?<\/a>/g)].map(x=>x[0]).find(x=>x.includes('href="'+href+'"'));
+    const found=[...text.matchAll(/<a\b[^>]*>[\s\S]*?<\/a>/g)].map(x=>x[0]).find(x=>x.replace(/&amp;/g,'&').includes('href="'+href+'"'));
     assert(found,file+' affiliate fixture exists');return found;
   }
   const hotelFiles=['fuel-surcharge-asiana.html','fuel-surcharge-jejuair.html','fuel-surcharge-korean-air.html','fuel-surcharge-jinair.html','fuel-surcharge-tway.html'];
-  const links=[anchor('forecast.html','https://linkmoa.kr/click.php?m=myrealtrip&a=A100704170&l=0000'),
+  const links=[anchor('forecast.html','https://linkmoa.kr/click.php?m=myrealtrip&a=A100704170&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Fwww.myrealtrip.com%2Fmain%2Fflights%3FrouteType%3Doversea'),
     ...hotelFiles.map(file=>anchor(file,'http://app.ac/xjCXQLa23')),
     anchor('index.html','http://app.ac/ejCPW0a93'),
     '<a href="https://app.ac/unclassified-test">Unclassified partner fixture</a>'];

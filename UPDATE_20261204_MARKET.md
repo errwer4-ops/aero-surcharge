@@ -72,3 +72,30 @@
 - 검증 시작/종료·일일 검증·최종 sourceDigest 일치: `d47f7ea6d986edf7d4a39b4a62e286cd94a54a5839df778d2fe26edae0b316b8`. 검증 중 소스 변경 없음.
 - 증거 폴더: `artifacts/review-verification/2026-12-04T00-12-03-151Z`, `artifacts/review-verification/market-dec04/verification`.
 - `git diff --check` 통과. HEAD 유지, 커밋·푸시·운영 배포 없음. 외부 실거래·제휴 전환·광고 승인은 이 로컬 검증 범위가 아니다.
+
+## 추가 실행 — 한 달 수익화 위임 및 제휴 검색 동선
+
+아침 작업 이후 사용자가 2026-12-04~2027-01-03 한 달간 개선·커밋·푸시·배포를 위임했다. 기존 평일 09시 자동 작업을 갱신하고 만료 후 로컬 작업 범위로 복귀하도록 설정했다. 운영 기준은 `docs/ops/revenue-pilot-20261204.md`에 기록했다. 유료 집행·지출·외부 메시지는 포함하지 않는다.
+
+- 사용자가 로그인한 링크프라이스에서 Aero Surcharge 사이트의 기준 기간 리포트와 마이리얼트립 광고주 승인·커미션 조건을 확인했다. 실적은 실제 보고서로 측정하고 정산 지연을 별도로 고려한다. 비공개 집계는 Git 제외된 `artifacts/review-verification/revenue-pilot-20261204/baseline.json`에 보관했다.
+- 공식 광고주 페이지: https://ac.linkprice.net/merchants/cps/myrealtrip/info 및 https://ac.linkprice.net/merchants/cps/myrealtrip/program . 광고주별 현재 조건은 다음 운영에서도 다시 확인해야 한다.
+- 링크프라이스의 딥링크 변환기로 생성한 주소를 홈·전망의 항공권 비교 CTA에 반영했다. 기존 제휴 식별자와 각 도메인은 보존했다. 목적지는 공식 마이리얼트립 내비게이션에서 확인한 `https://www.myrealtrip.com/main/flights?routeType=oversea`다. 직접 목적지 방문으로 항공 검색 화면을 확인했으며 추적 링크 자체의 클릭·예약 실적을 만들지 않았다. 공항·날짜 자동 전달은 미지원 상태로 유지한다.
+- GA4 클릭과 링크프라이스 실제 실적은 구분한다. Windsor.ai는 계정 미연결 응답이므로 실 방문·검색 유입·버튼별 전환율을 확보했다고 간주하지 않는다. 광고는 계속 비활성 상태다.
+
+### 배포 검증 오류 수정
+
+사용자가 먼저 푸시한 f2be751의 Vercel aero-surcharge 빌드에서 `seo-snapshot`의 news 1개 내용 차이로 실패한 것을 확인했다. 검사 조건을 완화하지 않았다. UTC 및 CPU 6배 감속 환경에서 과거 뉴스 타이머가 `newsKeyVariables`, `newsRelatedLinksBox`의 최신 레이아웃을 덮어쓰는 현상을 재현했다. 15초 대기로도 두 영역 차이가 남았다.
+
+`sep04-update.js`의 기존 최신 화면 동기화 단계가 이 두 영역의 현재 구조·문구·링크를 일관되게 유지하도록 수정했다. DOM 직렬화를 비교해 동일 내용의 반복 변경을 막고, 다국어 인용부호·엔티티로 인한 observer 반복도 방지했다. 정적 뉴스 스냅샷과 캐시 버전을 맞췄다. 최신 데이터 수치·과거 기사·단위·발권 조건은 이 추가 실행에서 바꾸지 않았다.
+
+기존 `verify_news_loading.cjs`에 과거 마크업 강제 덮어쓰기 후 복구와 키보드 초점 유지 회귀 검사를 추가했다. `verify_analytics_privacy.cjs`의 제휴 fixture는 공식 생성 링크와 HTML 엔티티를 반영했다. 최초 전체 검증은 이전 대표 링크를 찾는 fixture에서 실패했고, 수정 후 전체 검증을 새로 시작했다. 최초 실행 결과를 성공 증거로 사용하지 않는다.
+
+최종 검증·배포 결과는 아래에 별도로 기록한다.
+
+### 추가 실행 최종 로컬 검증
+
+- 2026-12-04 10:03 KST 완료: `npm run verify:release` **15/15 통과**, native 132/132. 증거: `artifacts/review-verification/2026-12-04T00-56-08-257Z/summary.json`.
+- 시작·종료 sourceDigest 동일: `6cd6a310c5ccad2a74f81df43ed0c307c0c0bea40acef02b991fe1fe02cc2897`. 운영 설정 검토와 `git diff --check` 통과. 광고는 비활성 유지.
+- 홈·전망 항공권 CTA 6언어 × 2화면 × 2페이지 = **24개 조합 통과**. 공식 목적지·제휴 식별자·sponsored·가시성·가로 넘침·페이지 오류를 검증하고 모바일/데스크톱 화면을 확인했다. 외부 추적 요청과 제휴 링크 클릭은 실행하지 않았다.
+- 다음 확인 항목: 뉴스의 기존 보조 제휴 설명에 11월/12월 미확정 문구가 남아 있다. 현재 공시 카드와 별도인 문구로, 후속 개선에서 정적·동적 번역의 월 의존성을 함께 수정해야 한다. 이번 두 CTA 목적지 변경의 수익 효과는 아직 측정되지 않았다.
+- 승인된 한 달 범위로 관련 8개 파일을 커밋·푸시한다. 원격 성공 및 실제 운영 도메인 검증 결과는 완료 후 추가한다.
