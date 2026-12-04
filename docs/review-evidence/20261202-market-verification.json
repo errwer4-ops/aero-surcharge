@@ -1,0 +1,652 @@
+{
+  "cutoff": "2026-12-02T09:00:00+09:00",
+  "daily": {
+    "passed": true,
+    "at": "2026-12-02T00:16:56.935Z",
+    "sourceDigest": "55835031b02de53f9a47c149f3f8fac90e63ccd875499bce14af9a93db2974a8",
+    "results": [
+      {
+        "name": "forecast",
+        "lang": "ko",
+        "width": 1440
+      },
+      {
+        "name": "forecast",
+        "lang": "ko",
+        "width": 390
+      },
+      {
+        "name": "forecast",
+        "lang": "en",
+        "width": 1440
+      },
+      {
+        "name": "forecast",
+        "lang": "en",
+        "width": 390
+      },
+      {
+        "name": "forecast",
+        "lang": "ja",
+        "width": 1440
+      },
+      {
+        "name": "forecast",
+        "lang": "ja",
+        "width": 390
+      },
+      {
+        "name": "forecast",
+        "lang": "zh",
+        "width": 1440
+      },
+      {
+        "name": "forecast",
+        "lang": "zh",
+        "width": 390
+      },
+      {
+        "name": "forecast",
+        "lang": "fr",
+        "width": 1440
+      },
+      {
+        "name": "forecast",
+        "lang": "fr",
+        "width": 390
+      },
+      {
+        "name": "forecast",
+        "lang": "de",
+        "width": 1440
+      },
+      {
+        "name": "forecast",
+        "lang": "de",
+        "width": 390
+      },
+      {
+        "name": "news",
+        "lang": "ko",
+        "width": 1440
+      },
+      {
+        "name": "news",
+        "lang": "ko",
+        "width": 390
+      },
+      {
+        "name": "news",
+        "lang": "en",
+        "width": 1440
+      },
+      {
+        "name": "news",
+        "lang": "en",
+        "width": 390
+      },
+      {
+        "name": "news",
+        "lang": "ja",
+        "width": 1440
+      },
+      {
+        "name": "news",
+        "lang": "ja",
+        "width": 390
+      },
+      {
+        "name": "news",
+        "lang": "zh",
+        "width": 1440
+      },
+      {
+        "name": "news",
+        "lang": "zh",
+        "width": 390
+      },
+      {
+        "name": "news",
+        "lang": "fr",
+        "width": 1440
+      },
+      {
+        "name": "news",
+        "lang": "fr",
+        "width": 390
+      },
+      {
+        "name": "news",
+        "lang": "de",
+        "width": 1440
+      },
+      {
+        "name": "news",
+        "lang": "de",
+        "width": 390
+      },
+      {
+        "name": "index",
+        "lang": "ko",
+        "width": 1440
+      },
+      {
+        "name": "index",
+        "lang": "ko",
+        "width": 390
+      },
+      {
+        "name": "index",
+        "lang": "en",
+        "width": 1440
+      },
+      {
+        "name": "index",
+        "lang": "en",
+        "width": 390
+      },
+      {
+        "name": "index",
+        "lang": "ja",
+        "width": 1440
+      },
+      {
+        "name": "index",
+        "lang": "ja",
+        "width": 390
+      },
+      {
+        "name": "index",
+        "lang": "zh",
+        "width": 1440
+      },
+      {
+        "name": "index",
+        "lang": "zh",
+        "width": 390
+      },
+      {
+        "name": "index",
+        "lang": "fr",
+        "width": 1440
+      },
+      {
+        "name": "index",
+        "lang": "fr",
+        "width": 390
+      },
+      {
+        "name": "index",
+        "lang": "de",
+        "width": 1440
+      },
+      {
+        "name": "index",
+        "lang": "de",
+        "width": 390
+      },
+      {
+        "name": "fuel-surcharge-graph",
+        "lang": "ko",
+        "width": 1440
+      },
+      {
+        "name": "fuel-surcharge-graph",
+        "lang": "ko",
+        "width": 390
+      },
+      {
+        "name": "fuel-surcharge-graph",
+        "lang": "en",
+        "width": 1440
+      },
+      {
+        "name": "fuel-surcharge-graph",
+        "lang": "en",
+        "width": 390
+      },
+      {
+        "name": "fuel-surcharge-graph",
+        "lang": "ja",
+        "width": 1440
+      },
+      {
+        "name": "fuel-surcharge-graph",
+        "lang": "ja",
+        "width": 390
+      },
+      {
+        "name": "fuel-surcharge-graph",
+        "lang": "zh",
+        "width": 1440
+      },
+      {
+        "name": "fuel-surcharge-graph",
+        "lang": "zh",
+        "width": 390
+      },
+      {
+        "name": "fuel-surcharge-graph",
+        "lang": "fr",
+        "width": 1440
+      },
+      {
+        "name": "fuel-surcharge-graph",
+        "lang": "fr",
+        "width": 390
+      },
+      {
+        "name": "fuel-surcharge-graph",
+        "lang": "de",
+        "width": 1440
+      },
+      {
+        "name": "fuel-surcharge-graph",
+        "lang": "de",
+        "width": 390
+      },
+      {
+        "name": "fuel-surcharge-calculator",
+        "lang": "ko",
+        "width": 1440
+      },
+      {
+        "name": "fuel-surcharge-calculator",
+        "lang": "ko",
+        "width": 390
+      },
+      {
+        "name": "fuel-surcharge-calculator",
+        "lang": "en",
+        "width": 1440
+      },
+      {
+        "name": "fuel-surcharge-calculator",
+        "lang": "en",
+        "width": 390
+      },
+      {
+        "name": "fuel-surcharge-calculator",
+        "lang": "ja",
+        "width": 1440
+      },
+      {
+        "name": "fuel-surcharge-calculator",
+        "lang": "ja",
+        "width": 390
+      },
+      {
+        "name": "fuel-surcharge-calculator",
+        "lang": "zh",
+        "width": 1440
+      },
+      {
+        "name": "fuel-surcharge-calculator",
+        "lang": "zh",
+        "width": 390
+      },
+      {
+        "name": "fuel-surcharge-calculator",
+        "lang": "fr",
+        "width": 1440
+      },
+      {
+        "name": "fuel-surcharge-calculator",
+        "lang": "fr",
+        "width": 390
+      },
+      {
+        "name": "fuel-surcharge-calculator",
+        "lang": "de",
+        "width": 1440
+      },
+      {
+        "name": "fuel-surcharge-calculator",
+        "lang": "de",
+        "width": 390
+      },
+      {
+        "name": "fuel-surcharge-jejuair",
+        "lang": "ko",
+        "width": 1440
+      },
+      {
+        "name": "fuel-surcharge-jejuair",
+        "lang": "ko",
+        "width": 390
+      },
+      {
+        "name": "fuel-surcharge-jejuair",
+        "lang": "en",
+        "width": 1440
+      },
+      {
+        "name": "fuel-surcharge-jejuair",
+        "lang": "en",
+        "width": 390
+      },
+      {
+        "name": "fuel-surcharge-jejuair",
+        "lang": "ja",
+        "width": 1440
+      },
+      {
+        "name": "fuel-surcharge-jejuair",
+        "lang": "ja",
+        "width": 390
+      },
+      {
+        "name": "fuel-surcharge-jejuair",
+        "lang": "zh",
+        "width": 1440
+      },
+      {
+        "name": "fuel-surcharge-jejuair",
+        "lang": "zh",
+        "width": 390
+      },
+      {
+        "name": "fuel-surcharge-jejuair",
+        "lang": "fr",
+        "width": 1440
+      },
+      {
+        "name": "fuel-surcharge-jejuair",
+        "lang": "fr",
+        "width": 390
+      },
+      {
+        "name": "fuel-surcharge-jejuair",
+        "lang": "de",
+        "width": 1440
+      },
+      {
+        "name": "fuel-surcharge-jejuair",
+        "lang": "de",
+        "width": 390
+      }
+    ],
+    "errors": [
+      {
+        "name": "forecast",
+        "errors": []
+      },
+      {
+        "name": "news",
+        "errors": []
+      },
+      {
+        "name": "index",
+        "errors": []
+      },
+      {
+        "name": "fuel-surcharge-graph",
+        "errors": []
+      },
+      {
+        "name": "fuel-surcharge-calculator",
+        "errors": []
+      },
+      {
+        "name": "fuel-surcharge-jejuair",
+        "errors": []
+      }
+    ],
+    "priorArticles": 224,
+    "newArticles": 4,
+    "priorSnapshots": 63,
+    "externalRequestsBlocked": true,
+    "delaySeconds": 12.5
+  },
+  "visuallyReviewed": [
+    {
+      "path": "artifacts/review-verification/market-dec02/verification/forecast-ko-390.png",
+      "sha256": "07d76aa60809be4ebb186be3c31165c7e0128e0d4e85277ce8455a3bcb8d3aff"
+    },
+    {
+      "path": "artifacts/review-verification/market-dec02/verification/news-ko-1440.png",
+      "sha256": "a17700a6f153bf1395fcf7237d0e37eba15d9a7a57b754e9139cc02408c33a82"
+    },
+    {
+      "path": "artifacts/review-verification/market-dec02/verification/market-expanded-390.png",
+      "sha256": "f49d1c1b9a03c508fc396ceb82a4a56820159895e7e60ee5ac978b0cc5cedfd1"
+    },
+    {
+      "path": "artifacts/review-verification/market-dec02/verification/market-expanded-1440.png",
+      "sha256": "4cead39da59db650d160bac7e06d0b0414acd7f11095bf83de2b11fba4f5d042"
+    }
+  ],
+  "release": {
+    "path": "artifacts/review-verification/2026-12-02T00-14-32-318Z",
+    "startedAt": "2026-12-02T00:14:32.320Z",
+    "scope": "local automated verification; external services are not asserted",
+    "runtime": {
+      "node": "v24.14.0",
+      "platform": "win32",
+      "playwright": "1.59.1"
+    },
+    "sourceDigest": "55835031b02de53f9a47c149f3f8fac90e63ccd875499bce14af9a93db2974a8",
+    "passed": true,
+    "checks": [
+      {
+        "name": "native",
+        "command": [
+          "node",
+          "--test",
+          "tests/ads-loader.test.cjs",
+          "tests/calculator.test.cjs",
+          "tests/data-validation.test.cjs",
+          "tests/december-notices.test.cjs",
+          "tests/log-redaction.test.cjs",
+          "tests/market-source-provenance.test.cjs",
+          "tests/myrealtrip-security.test.cjs",
+          "tests/parser-input-gate.test.cjs",
+          "tests/pipeline-safety.test.cjs",
+          "tests/release-readiness.test.cjs",
+          "tests/renderer-source-copy.test.cjs",
+          "tests/source-provenance.test.cjs",
+          "tests/travel-planner.test.cjs"
+        ],
+        "exitCode": 0,
+        "durationMs": 3969,
+        "log": "native.log"
+      },
+      {
+        "name": "static",
+        "command": [
+          "node",
+          "scripts/verify_static_sources.cjs"
+        ],
+        "exitCode": 0,
+        "durationMs": 247,
+        "log": "static.log"
+      },
+      {
+        "name": "data",
+        "command": [
+          "node",
+          "scripts/validate_data.js"
+        ],
+        "exitCode": 0,
+        "durationMs": 84,
+        "log": "data.log"
+      },
+      {
+        "name": "service-data",
+        "command": [
+          "node",
+          "scripts/validate_service_data.cjs"
+        ],
+        "exitCode": 0,
+        "durationMs": 119,
+        "log": "service-data.log"
+      },
+      {
+        "name": "urls",
+        "command": [
+          "node",
+          "scripts/audit_seo_urls.cjs",
+          "--browser",
+          "--pages=news,forecast,fuel-surcharge-calculator",
+          "--report=C:\\Users\\jiwoo\\OneDrive\\Desktop\\사이드\\aero-v37-fixed\\aero-v36\\artifacts\\review-verification\\2026-12-02T00-14-32-318Z\\url-runtime.json"
+        ],
+        "exitCode": 0,
+        "durationMs": 19436,
+        "log": "urls.log"
+      },
+      {
+        "name": "myrealtrip",
+        "command": [
+          "node",
+          "scripts/verify_myrealtrip_integration.js"
+        ],
+        "exitCode": 0,
+        "durationMs": 174,
+        "log": "myrealtrip.log"
+      },
+      {
+        "name": "platform",
+        "command": [
+          "node",
+          "scripts/verify_platform.cjs"
+        ],
+        "exitCode": 0,
+        "durationMs": 44709,
+        "log": "platform.log"
+      },
+      {
+        "name": "home-period",
+        "command": [
+          "node",
+          "scripts/verify_home_period.cjs"
+        ],
+        "exitCode": 0,
+        "durationMs": 60570,
+        "log": "home-period.log"
+      },
+      {
+        "name": "home-interactions",
+        "command": [
+          "node",
+          "scripts/verify_home_interactions.cjs"
+        ],
+        "exitCode": 0,
+        "durationMs": 11004,
+        "log": "home-interactions.log"
+      },
+      {
+        "name": "news-loading",
+        "command": [
+          "node",
+          "scripts/verify_news_loading.cjs"
+        ],
+        "exitCode": 0,
+        "durationMs": 72058,
+        "log": "news-loading.log"
+      },
+      {
+        "name": "graph-notices",
+        "command": [
+          "node",
+          "scripts/verify_graph_notices.cjs"
+        ],
+        "exitCode": 0,
+        "durationMs": 43401,
+        "log": "graph-notices.log"
+      },
+      {
+        "name": "locale-period",
+        "command": [
+          "node",
+          "scripts/verify_locale_period.cjs"
+        ],
+        "exitCode": 0,
+        "durationMs": 78023,
+        "log": "locale-period.log"
+      },
+      {
+        "name": "planner",
+        "command": [
+          "node",
+          "scripts/verify_planner.cjs"
+        ],
+        "exitCode": 0,
+        "durationMs": 3899,
+        "log": "planner.log"
+      },
+      {
+        "name": "calculator",
+        "command": [
+          "node",
+          "scripts/verify_calculator_platform.cjs"
+        ],
+        "exitCode": 0,
+        "durationMs": 17625,
+        "log": "calculator.log"
+      },
+      {
+        "name": "seo-snapshot",
+        "command": [
+          "node",
+          "scripts/sync_static_snapshots.cjs",
+          "--check"
+        ],
+        "exitCode": 0,
+        "durationMs": 69974,
+        "log": "seo-snapshot.log"
+      }
+    ],
+    "gitHead": "042d61223d2b043f007e4fcc8d4cc29799d685b4",
+    "workingTree": [
+      "M public/_shared.js",
+      " M public/airlines.html",
+      " M public/data/forecast_feed.json",
+      " M public/forecast.html",
+      " M public/fuel-surcharge-2026-05.html",
+      " M public/fuel-surcharge-asiana.html",
+      " M public/fuel-surcharge-calculator.html",
+      " M public/fuel-surcharge-graph.html",
+      " M public/fuel-surcharge-jejuair.html",
+      " M public/fuel-surcharge-jinair.html",
+      " M public/fuel-surcharge-korea.html",
+      " M public/fuel-surcharge-korean-air.html",
+      " M public/fuel-surcharge-tway.html",
+      " M public/index.html",
+      " M public/news.html",
+      "?? docs/review-evidence/20261202-market-sources.json",
+      "?? public/market-dec02.js",
+      "?? scripts/verify_dec02.cjs"
+    ],
+    "deploymentReview": {
+      "passed": true,
+      "errors": [],
+      "warnings": [
+        "광고는 비활성 상태입니다. 광고 운영 검토는 pending으로 유지하며 활성화 승인으로 취급하지 않습니다."
+      ],
+      "sourceDigest": "55835031b02de53f9a47c149f3f8fac90e63ccd875499bce14af9a93db2974a8",
+      "operationalDigest": "58fe3f43f77319c5970c8cded41e3d9ef55705e08d59d2e06c3b007507f8de5b",
+      "baselineMatches": false,
+      "operationsReviewed": true,
+      "adsEnabled": false,
+      "clarityConfigured": false,
+      "baselineChecks": {
+        "digestMatches": false,
+        "recordedAtValid": true,
+        "recordedAtNotFuture": true,
+        "reasonValid": true
+      },
+      "expectedOperationalDigest": "ba0606be8078bab44071f3afe73960ff8ea7d983f36967feadd9295676598c88",
+      "actualOperationalDigest": "58fe3f43f77319c5970c8cded41e3d9ef55705e08d59d2e06c3b007507f8de5b"
+    },
+    "finishedSourceDigest": "55835031b02de53f9a47c149f3f8fac90e63ccd875499bce14af9a93db2974a8",
+    "browserEvidence": "browser-verification.json",
+    "finishedAt": "2026-12-02T00:21:38.294Z"
+  },
+  "limitations": [
+    "External requests blocked in daily UI tests; live affiliate conversion not tested.",
+    "Element screenshot stitching may include sticky navigation; viewport screenshots inspected separately.",
+    "No commit, push or deployment."
+  ],
+  "finishedAt": "2026-12-02T00:22:36.788Z",
+  "finalHead": "042d61223d2b043f007e4fcc8d4cc29799d685b4"
+}
