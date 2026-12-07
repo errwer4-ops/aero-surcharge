@@ -90,7 +90,7 @@
           if(!entity || typeof entity!=='object')return;
           if(Array.isArray(entity)){entity.forEach(update);return;}
           if(entity['@graph'])entity['@graph'].forEach(update);
-          if(!/^(FAQPage|WebPage|CollectionPage|Article)$/.test(entity['@type']))return;
+          if(!/^(FAQPage|WebPage|CollectionPage|Article|BreadcrumbList)$/.test(entity['@type']))return;
           if(entity.dateModified!==modified){entity.dateModified=modified;changed=true;}
           if(entity.headline!==p.title){entity.headline=p.title;changed=true;}
           if(entity.description!==p.desc){entity.description=p.desc;changed=true;}

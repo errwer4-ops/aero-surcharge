@@ -99,3 +99,12 @@
 - 홈·전망 항공권 CTA 6언어 × 2화면 × 2페이지 = **24개 조합 통과**. 공식 목적지·제휴 식별자·sponsored·가시성·가로 넘침·페이지 오류를 검증하고 모바일/데스크톱 화면을 확인했다. 외부 추적 요청과 제휴 링크 클릭은 실행하지 않았다.
 - 다음 확인 항목: 뉴스의 기존 보조 제휴 설명에 11월/12월 미확정 문구가 남아 있다. 현재 공시 카드와 별도인 문구로, 후속 개선에서 정적·동적 번역의 월 의존성을 함께 수정해야 한다. 이번 두 CTA 목적지 변경의 수익 효과는 아직 측정되지 않았다.
 - 승인된 한 달 범위로 관련 8개 파일을 커밋·푸시한다. 원격 성공 및 실제 운영 도메인 검증 결과는 완료 후 추가한다.
+
+### 추가 실행 운영 배포 완료 기록 (로컬 후속 기록)
+
+- 커밋 `0bbb2decf7f6bf763bc52f6ee246ca4ccfa29617`: `add 20261204 flight search links and stable news snapshots`. main 일반 push 완료.
+- Vercel 실제 운영 프로젝트 **aero-surcharge**, 배포 `A2fpGjqZWwxQYeNRR9ezF3BidCys`: 2026-12-04 **10:11:44 KST Ready / Production Current**. https://vercel.com/errwer4-8344s-projects/aero-surcharge/A2fpGjqZWwxQYeNRR9ezF3BidCys . 도메인 https://aero-surcharge.com 확인. 별도 aero-v36 빌드는 확인 시점 pending이며 운영 완료 판정 근거가 아니다.
+- 운영 7개 파일(index/forecast/news/sep04-update/market-dec04/_shared/forecast_feed) HTTP200 및 줄바꿈 정규화 SHA256 일치. 최초 HTML 비교 차이는 Response.text()의 UTF-8 BOM 제거 때문이었으며 원본 응답 바이트 비교로 모두 일치했다. 증거: `artifacts/review-verification/revenue-pilot-20261204/production-files.json`.
+- 실제 운영 홈·전망 CTA **24/24 조합 통과**. 6언어·모바일390px·데스크톱1280px, 지연 후 링크·제휴 식별자·sponsored·가시성·페이지 오류·가로 넘침 확인. 외부 요청 차단과 추적 링크 미클릭을 유지했다. 화면도 확인했다. 증거: 같은 폴더 `live-cta-verification.json`, `live-*.png`.
+- 오늘 자료와 첫 수익 개선 배포는 완료했다. 실제 구매 전환·확정 수수료 증가를 입증한 것은 아니다. 위 후속 문구 점검과 분석 데이터 접근 한계는 남는다.
+- 이 완료 문단은 배포 이후의 로컬 기록이며 위 커밋에 포함되지 않는다. 다음 승인 범위의 작업에 함께 보존한다.
