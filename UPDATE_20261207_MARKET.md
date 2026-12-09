@@ -63,3 +63,17 @@ OPEC [11/29 장관회의](https://www.opec.org/pr-detail/628-29-november-2026.ht
 - 모바일 390px·데스크톱 1440px의 뉴스/전망 화면과 제휴 안내를 확인했다. 6개 언어 전환과 가로 넘침 없음, 페이지 오류 없음. 외부 요청을 차단하고 제휴 클릭을 발생시키지 않았다.
 - 최종 소스 SHA256: `1ae4aacc796e8f489a832806af8b4bdb7c4cbd39ff62c25029561502cbe612de`. 공개 검증 요약: `docs/review-evidence/20261207-market-verification.json`.
 - 사용자가 로그인 완료를 알린 뒤 연결된 Chrome의 링크프라이스를 새로고침했지만 로그인 화면이 유지됐다. 보고서·확정 수수료 조회 성공으로 처리하지 않았다.
+
+### 커밋·푸시와 배포 진행
+
+- 커밋 `eb70dfff188cc5c77cb4d914ae157cb84403345d`: `add 20261207 news and forecast`. main 일반 push 완료. 비공개 계정 실적이나 원본 다운로드는 포함하지 않았다.
+- Vercel에서 같은 커밋의 aero-v36 중복 빌드가 먼저 실행되어 운영 aero-surcharge가 대기 중이었다. 이번 aero-v36 빌드 `GjaiVD9tudQgiPkHW6RA8MUmStm4`만 취소했고, 실제 운영 프로젝트 `GVTXRfTeJyGmCKoGmqambWHBWZ9M`의 Building 진입을 확인했다. 프로젝트 설정·요금제·도메인·기존 배포는 변경하지 않았다.
+- 운영 확인 대상: https://vercel.com/errwer4-8344s-projects/aero-surcharge/GVTXRfTeJyGmCKoGmqambWHBWZ9M 및 https://aero-surcharge.com . 최종 결과는 아래에 기록한다.
+
+### 운영 검증 완료
+
+- 2026-12-07T00:41:40.926Z에 실제 운영 프로젝트의 GitHub Vercel 상태 success를 확인했다. aero-v36 failure 표시는 이번 중복 빌드 취소 결과이며 운영 실패가 아니다.
+- 실제 aero-surcharge.com의 변경된 공개 파일 17개가 HTTP200이며 로컬과 정규화 SHA256이 모두 일치했다. BOM을 보존한 비교다.
+- 운영 뉴스/전망 6개 언어 12회 확인, 390px/1440px 화면 검증 통과. 최신 시장 기준일, 제휴 문구, 화면 제목과 구조화 데이터 일치, 페이지 오류 없음. 외부 제휴 요청을 차단해 자체 클릭을 만들지 않았다.
+- 배포 증빙: artifacts/review-verification/market-dec07/deployment-receipt.json, production-files.json, verification/live-visual-verification.json. 이 배포 후 영수증은 로컬 보고서에 추가했으며 별도 재배포를 유발하는 커밋은 하지 않았다.
+- 링크프라이스 실적 주소 직접 이동도 로그인 화면으로 리디렉션됐다. 현재 연결된 Chrome에서 사용자 재로그인이 필요하며 수익 성과는 미확인이다.
