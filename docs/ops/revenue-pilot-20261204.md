@@ -52,6 +52,12 @@
 
 매 실행의 근거와 검증은 UPDATE_YYYYMMDD_MARKET.md에 구분해 추가하고, 실제 수익 집계 원본은 비공개 경로에 둔다.
 
+### 2026-12-10 측정 접근 확인
+
+- 로그인된 Chrome에서 LinkPrice 사이트별 리포트, GA4의 aero-surcharge.com 데이터 스트림, Search Console의 https://aero-surcharge.com/ 속성 보고서에 접근했다. GA4 측정 ID는 사이트 설정과 일치하며 최근 데이터 수신을 표시했다. 연결되지 않았다는 시작 상태와 구분한다.
+- LinkPrice 12/4~9, GA4 홈 12/3~9, Search Console 완료7일 12/1~7은 서로 기간과 집계 정의가 다르다. 이 숫자들을 나누어 구매 전환율로 보고하지 않는다. 실제 집계는 Git 제외 `artifacts/review-verification/revenue-pilot-20261204/checkpoint-20261210.json`에 보관한다.
+- 검색 유입 후 유효 노선 조회·개별 CTA·구매를 연결하는 측정이 우선 병목이다. 현재 보고서만으로 CTA의 효과를 단정할 수 없으므로 기존 딥링크/안내 실험을 유지한다. 확정/지급 원장 별도 대조와 전송 지연을 고려한 후속 평가가 필요하다. 계정 설정과 광고 상태는 변경하지 않았다.
+
 ### 시작 점검 후속 — 계정 확인 및 첫 개선
 
 - 사용자가 로그인한 링크프라이스 계정에서 Aero Surcharge 사이트 필터를 선택해 28일 리포트와 마이리얼트립 승인·실적 조건을 확인했다. 집계와 개별 수수료 조건은 Git 제외된 baseline.json에 보관했다. 아직 GA4/Search Console 수신은 미확인이다.
