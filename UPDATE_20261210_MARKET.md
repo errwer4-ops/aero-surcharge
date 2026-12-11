@@ -61,3 +61,15 @@ EIA 보관 페이지 상단은 과거 주간을 표시하고 종전 table6.csv �
 - 별도 뉴스/전망6개 언어12개 검사 통과. 모바일390px·데스크톱1440px 전망 첫 화면, 모바일 항공유/EIA/연간전망 기사 화면을 육안 확인. 가로 넘침·페이지 오류 없음. 외부 요청 차단, 제휴 클릭 미발생.
 - 최종 소스 SHA256: `0c4b0124037eecc72113bddb802081525552fa4df4cb9d50b957e9cb2fb51347`. 공개 검증 요약: `docs/review-evidence/20261210-market-verification.json`.
 - origin/main fetch 후 HEAD와 동일(0 ahead/0 behind) 확인. 시작 시 미커밋 전일 보고서까지 해시 동일하게 보존했고 관련 파일만 명시적으로 스테이징한다.
+
+### 배포 대기 중 추가 측정 확인
+
+- GA4 참여도 이벤트 보고서의11/12~12/9 전체10개 행을 읽어 route_search와 route_result_view 수신을 확인했다. 개별 결과의 유효성 매개변수·기기별 CTA 전환까지 검증한 것은 아니다. affiliate_click/cta_fare_compare는 해당 보고서 목록에 없었으며 이를 실제 클릭0건이나 수집 장애로 단정하지 않는다. 기존 동의 조건을 유지하고 LinkPrice 원장과 기간·측정범위가 다른 점을 기록했다. 세부 집계는 비공개 checkpoint에 보관한다.
+
+### 운영 배포 완료 — 12/10 11:15 KST 이후 검증
+
+- 커밋 `92d36642862adb6980eb8608414881dd121e66b3`, 제목 `add 20261210 news and forecast`. 관련22개 파일을 명시적으로 스테이징하고 origin/main에 일반push했다. 시작 시 존재하던 전일 보고서 추가 기록도 보존했다.
+- GitHub Actions Data validation #32(run48453775855) 및 validate job 전체 success. 실제 운영 Vercel aero-surcharge 배포 `GfuM5e6wX6W69gG6M7HYmFUCnERi`는 Ready/success, 화면 완료시각11:15:38KST, 빌드9분29초. 중복 aero-v36는 확인 당시pending이며 운영 완료 판정에 사용하지 않는다.
+- 배포 상세: https://vercel.com/errwer4-8344s-projects/aero-surcharge/GfuM5e6wX6W69gG6M7HYmFUCnERi . 운영 https://aero-surcharge.com 의19개 대상 파일 모두HTTP200 및 로컬 정규화SHA256 일치. 새 market-dec10.js·공통 데이터·feed와 연결 화면 포함.
+- 운영 뉴스/전망6개 언어12개 검사,15초 지연 후 기준시각·제휴 안내·제목/구조화 데이터 정합성 통과.390px/1440px 가로 넘침과 페이지 오류 없음. 실제 운영 전망 모바일·데스크톱 및 EIA 기사 모바일 화면을 육안 확인했다. 외부 요청 차단으로 검증 과정의 분석/제휴 클릭 실적을 만들지 않았다.
+- 운영 파일/화면 검증 원본은 Git 제외 `artifacts/review-verification/market-dec10/production-files.json`, `verification/live-visual-verification.json` 및 스크린샷에 저장했다. 배포 후 이 후속 기록만 로컬 보고서에 추가했으며 추가 배포를 만들지 않았다. HEAD와 origin/main은 동일하다.
