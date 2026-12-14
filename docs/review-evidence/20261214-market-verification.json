@@ -1,0 +1,162 @@
+{
+  "at": "2026-12-14T00:23:31.132Z",
+  "sourceDigest": "c9bc543210fd12ed9bd908b6217e0ae53a2c0ec8a00a44d2851077f5909aa3d9",
+  "release": {
+    "path": "artifacts/review-verification/2026-12-14T00-14-58-657Z/summary.json",
+    "passed": true,
+    "checks": [
+      {
+        "name": "native",
+        "exitCode": 0
+      },
+      {
+        "name": "static",
+        "exitCode": 0
+      },
+      {
+        "name": "data",
+        "exitCode": 0
+      },
+      {
+        "name": "service-data",
+        "exitCode": 0
+      },
+      {
+        "name": "urls",
+        "exitCode": 0
+      },
+      {
+        "name": "myrealtrip",
+        "exitCode": 0
+      },
+      {
+        "name": "platform",
+        "exitCode": 0
+      },
+      {
+        "name": "home-period",
+        "exitCode": 0
+      },
+      {
+        "name": "home-interactions",
+        "exitCode": 0
+      },
+      {
+        "name": "news-loading",
+        "exitCode": 0
+      },
+      {
+        "name": "graph-notices",
+        "exitCode": 0
+      },
+      {
+        "name": "locale-period",
+        "exitCode": 0
+      },
+      {
+        "name": "planner",
+        "exitCode": 0
+      },
+      {
+        "name": "calculator",
+        "exitCode": 0
+      },
+      {
+        "name": "seo-snapshot",
+        "exitCode": 0
+      }
+    ]
+  },
+  "daily": {
+    "passed": true,
+    "cases": 72,
+    "priorArticles": 261,
+    "newArticles": 5,
+    "priorSnapshots": 71,
+    "delaySeconds": 12.5
+  },
+  "visual": {
+    "results": [
+      {
+        "name": "news",
+        "lang": "ko"
+      },
+      {
+        "name": "news",
+        "lang": "en"
+      },
+      {
+        "name": "news",
+        "lang": "ja"
+      },
+      {
+        "name": "news",
+        "lang": "zh"
+      },
+      {
+        "name": "news",
+        "lang": "fr"
+      },
+      {
+        "name": "news",
+        "lang": "de"
+      },
+      {
+        "name": "forecast",
+        "lang": "ko"
+      },
+      {
+        "name": "forecast",
+        "lang": "en"
+      },
+      {
+        "name": "forecast",
+        "lang": "ja"
+      },
+      {
+        "name": "forecast",
+        "lang": "zh"
+      },
+      {
+        "name": "forecast",
+        "lang": "fr"
+      },
+      {
+        "name": "forecast",
+        "lang": "de"
+      }
+    ],
+    "errors": [],
+    "screenshots": [
+      {
+        "path": "artifacts/review-verification/market-dec14/verification/forecast-view-390.png",
+        "sha256": "8502be7382544a5cc6e43505dc362e82bc2fb0e03b34d725d585e92dd876ee2e"
+      },
+      {
+        "path": "artifacts/review-verification/market-dec14/verification/forecast-view-1440.png",
+        "sha256": "c4bc4a89cb40c4160496e98cca21484eac43aea81311cd008ff3c740f8798a5e"
+      },
+      {
+        "path": "artifacts/review-verification/market-dec14/verification/news-jet-390.png",
+        "sha256": "bb81777185717909f76153c54c155432a3a146a84226dc1e0778d58aee9418c7"
+      },
+      {
+        "path": "artifacts/review-verification/market-dec14/verification/news-marine-390.png",
+        "sha256": "f932abfaab82f15ed38b9fcbc92f287a6167b4a5addb78a518a980c60745ac7e"
+      },
+      {
+        "path": "artifacts/review-verification/market-dec14/verification/news-iea-390.png",
+        "sha256": "e24dc67f350f0bfb4545bb72e7081c93f1ef86ad34aa5ad047ce5de39ab0c9fe"
+      }
+    ]
+  },
+  "preserved": [
+    "UPDATE_20261211_MARKET.md",
+    "public/market-dec11.js",
+    "scripts/verify_dec11.cjs",
+    "docs/review-evidence/20261211-market-sources.json"
+  ],
+  "affiliateLinksClicked": false,
+  "privatePerformanceDataPublished": false,
+  "previousDay": "December11 source/evidence and start-of-run dirty report preserved"
+}

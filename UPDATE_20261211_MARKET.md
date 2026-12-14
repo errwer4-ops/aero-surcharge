@@ -70,3 +70,18 @@ OPEC 공식11/29 두 결정문과 보도자료 목록을 다시 확인했다. �
 - 별도 뉴스/전망6개 언어12개 검사 통과. 모바일390px·데스크톱1440px 전망 첫 화면, 모바일 항공유/해상 기사 화면을 육안 확인. 가로 넘침·페이지 오류 없음. 외부 요청 차단, 제휴 클릭 미발생.
 - 최종 소스 SHA256: `d3f4a248b544cad1b1db10f7efc61e380904b1c8be3fdce3e4d9185c55e96a93`. 공개 검증 요약: `docs/review-evidence/20261211-market-verification.json`.
 - origin/main fetch 후 HEAD와 동일(0 ahead/0 behind) 확인. 시작 시 미커밋 전일 보고서까지 해시 동일하게 보존했고 관련 파일만 명시적으로 스테이징한다.
+
+### 커밋·원격 전송
+
+- 커밋: `20c9497190e485629514fd7a6095c504e99db6f8` — `add 20261211 news and forecast`. 관련22개 파일만 명시적으로 스테이징했다.
+- 일반 `git push origin main` 성공: `92d3664..20c9497`. force push 없음.
+- 실제 운영 프로젝트 배포: https://vercel.com/errwer4-8344s-projects/aero-surcharge/FdxaGKHF8r3y6uRPJj1fHKEoFj7j — 최초 확인 pending. 최종 상태/운영 파일 검증은 아래 후속 기록과 구분한다.
+
+### 최종 운영 반영 확인
+
+- 실제 운영 프로젝트 `aero-surcharge`의 커밋20c9497 배포가 **Ready / Production**. 완료시각2026-12-11 09:27:06 KST, 소요8분53초. 사용자 운영 도메인 `https://aero-surcharge.com`이 이 배포에 연결됨을 화면에서 확인했다. Vercel 원격 release15개 검사와 브라우저 설치 모두 통과. Node22 우선 적용 경고는 기존 설정이며 실패가 아니다.
+- GitHub Data validation run48680348932 completed/success. Vercel GitHub 상태도 aero-surcharge success(별도aero-v36도success).
+- 운영20개 파일 HTTP200 및 정규화SHA256 로컬 일치. 뉴스/전망6개 언어12개 운영검사, 모바일390px·데스크톱1440px 홈ICN→NRT 조회·YP12월 그래프·에어서울 원문표·KE계산기6개 화면검사 통과. 가로 넘침/페이지 오류 없음, 외부 요청은 차단해 제휴·분석 실적을 만들지 않았다. 운영 모바일 전망/해상 기사도 육안 확인했다.
+- 배포 증거: `artifacts/review-verification/market-dec11/deployment-status.json`, `production-files.json`, `verification/live-visual-verification.json`, `verification/live-core.json`.
+- HEAD와origin/main은 동일(0 ahead/0 behind). 코드 변경은 모두 배포됐고, 이 최종 배포 영수증만 로컬 보고서에 추가했다. 영수증을 위한 불필요한 재배포는 하지 않았다.
+- 남은 항목: BX 직접원문 접근,1월 공식MOPS/단계/금액,일부 자료의 정확한 공개시각,LinkPrice 재로그인 후 최신확정/지급 조회. 이것들을 완료로 처리하지 않는다.
