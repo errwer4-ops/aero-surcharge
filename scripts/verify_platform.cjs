@@ -74,8 +74,11 @@ async function main(){
     if(!audit){
       await verifyAnalyticsPrivacy(browser);
       const p=await reviewPage();await p.goto(base);await p.waitForTimeout(1800);
-      // The screenshot pass rejected consent; reopen the real settings UI before opting in.
-      await p.locator('.aero-privacy-open').click();
+      // Full runs already rejected consent in the screenshot pass. Standalone
+      // analytics runs still show the first-visit bar; use its visible control.
+      const settings = await p.locator('#aeroPrivacyBar').isVisible()
+        ? p.locator('#aeroConsentSettings') : p.locator('.aero-privacy-open');
+      await settings.click();
       await p.locator('#aeroConsentAnalytics').check();await p.locator('#aeroConsentSave').click();
       await p.evaluate(()=>{
         AeroAnalytics.track('month_compare',{airline:'KE',base_month:'2026-10',compare_month:'2026-11',email:'test@example.com',query:'private text'},'dedup-test');
