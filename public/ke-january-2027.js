@@ -43,7 +43,7 @@
 };
   var headings={ko:'한국 출발 국제선 · 1인 편도',en:'International flights from Korea · per person one way',ja:'韓国発国際線 · 1名片道',zh:'韩国出发国际航线 · 每人单程',fr:'Vols au départ de Corée · aller simple par personne',de:'Abflug aus Korea · pro Person und Strecke'};
   var url='https://www.koreanair.com/contents/footer/customer-support/notice/2027/2701-infuel';
-  var card={id:'ke-2027-01-official',category:'airline',date:'2026-12-16',dateKind:'site_update',sourceUrl:url,citationUrls:[url],badge:'NEW',priority:0,i18n:{}};
+  var card={id:'ke-2027-01-official',category:'airline',date:'2026-12-16',dateKind:'site_update',sourceUrl:url,citationUrls:[url],badge:'NEW',priority:1,i18n:{}};
   var copyPending={"ko":"1월 국제선 공식 MOPS 산정평균·평균환율·단계·금액은 미확인입니다.","en":"Official January international MOPS/FX averages, stages and amounts remain unverified.","ja":"1月国際線の公式MOPS・平均為替・段階・金額は未確認です。","zh":"1月国际线官方MOPS、平均汇率、档位和金额尚未核实。","fr":"Moyennes officielles MOPS/change, barèmes et montants internationaux de janvier non vérifiés.","de":"Offizielle internationale Januar-MOPS-/Devisenmittel, Stufen und Beträge ungeprüft."};
   Object.keys(copy).forEach(function(l){
     var c=copy[l],p=r.packs[l];
