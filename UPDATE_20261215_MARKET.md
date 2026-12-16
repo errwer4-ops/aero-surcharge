@@ -48,3 +48,17 @@
 - 블로그 예약 글 공개 주소에서 본문·모바일 390px 줄바꿈·가로 넘침 없음·계산기 링크 도착을 확인했다. 관리자 예약/임시보관함은 이번 실행에서 새로 열람하지 못했으며, 공개 글이 확인돼 중복 게시하지 않았다. 상세 기록은 Git 제외 경로에만 보관한다.
 - 최종 소스 SHA256: `c7ef2057336dd2393cf7072ec6c2ea1ad80ea603582a9efe62c0696bae4830d7`. 공개 검증 요약: `docs/review-evidence/20261215-market-verification.json`.
 - origin/main fetch 후 HEAD와 동일(0 ahead/0 behind) 확인. 시작 시 미커밋 전일 보고서와 검증 스크립트는 해시 동일하게 보존했다. 관련 파일만 명시적으로 스테이징한다.
+
+### 원격 배포 시작
+
+- 커밋 `74dc4c00611f2faaa5a9ff48a62e5929ee851815` (`add 20261215 news and forecast`)를 main에 일반 push했다. 커밋 직후 작업 트리는 깨끗했다.
+- Vercel 실제 운영 프로젝트 배포 https://vercel.com/errwer4-8344s-projects/aero-surcharge/AN9CrCmor95qGdEu6sLPJArC4ds8 는 동일 커밋의 aero-v36 빌드 뒤에서 대기한다. 선행 빌드의 home-interactions 통과 로그를 확인했으며 단순 대기를 실패나 성공으로 보고하지 않는다.
+- GitHub Data validation run49435013685는 서버에서 변경 데이터 검사와 설치를 완료하고 release 검증 중이다. 최종 완료 상태와 운영 파일 대조는 별도 후속 기록한다.
+
+### 커밋·배포 및 운영 반영
+
+- 커밋 `74dc4c00611f2faaa5a9ff48a62e5929ee851815` — `add 20261215 news and forecast`. 관련 22개 파일만 스테이징, main 일반 push 완료. 시작 시 변경사항을 보존했다.
+- 실제 `aero-surcharge` 프로젝트 Production 배포 성공. 배포 URL: https://vercel.com/errwer4-8344s-projects/aero-surcharge/AN9CrCmor95qGdEu6sLPJArC4ds8 . GitHub Data validation run49435013685 success. 중복 프로젝트 aero-v36를 운영 완료의 근거로 쓰지 않았다.
+- 운영 도메인 https://aero-surcharge.com 에서 22개 파일 HTTP200/정규화 SHA256 일치. 뉴스·전망 6개 언어 12개 검사와 모바일390px·데스크톱1440px 홈조회·그래프·계산기 6개 검사 통과. 지연 후 표시 안정성·가로 넘침·페이지 오류 확인. 외부 분석/제휴 요청 차단, 제휴 클릭 없음.
+- 최종 확인 시각: 2026-12-15T01:24:42.013Z. 근거: Git 제외 market-dec15/deployment-status.json,production-files.json,verification/live-visual-verification.json,verification/live-core.json.
+- 배포 영수증은 로컬 보고서에 추가하며 이 문서 기록만으로 추가 재배포하지 않는다. 남은 항목: 1월 국제선 여객 공식 요율·MOPS/평균환율/단계, OZ/BX 상세 원문 재검증, 재로그인이 필요한 LinkPrice 최신 수익.
