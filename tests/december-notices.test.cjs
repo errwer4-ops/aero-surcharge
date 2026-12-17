@@ -177,9 +177,13 @@ test('December confirms 44 independently reviewed KE/OZ/BX/LJ/ZE/TW/7C amounts a
       assert.equal(forecast.noticeCheckedAt, api.checkedAt);
     } else {
       assert.equal(forecast.targetPeriod,'2027.01');
-      assert.deepEqual(forecast.confirmedAirlines,[], 'December confirmations cannot certify January');
-      assert.deepEqual([...forecast.unverifiedAirlines].sort(),['7C','BX','KE','LJ','OZ','RS','TW','YP','ZE']);
-      assert.equal(forecast.noticeCheckedAt,null);
+      const january = require('../public/source-provenance.js').getNotice('KE','2027.01');
+      assert.deepEqual(feed.meta.inputs.januaryNotice, january);
+      assert.deepEqual(feed.meta.inputs.januaryOfficialAmounts, {KE:january.amounts});
+      assert.deepEqual(forecast.confirmedAirlines,['KE'], 'only the independently reviewed January notice applies');
+      assert.deepEqual(feed.latest.confirmedAirlines,forecast.confirmedAirlines);
+      assert.deepEqual([...forecast.unverifiedAirlines].sort(),['7C','BX','LJ','OZ','RS','TW','YP','ZE']);
+      assert.equal(forecast.noticeCheckedAt,january.sourceVerifiedAt);
       for(const key of ['officialAmounts','officialStage','predictedMin','predictedMax'])assert.equal(forecast[key],null);
       const archive=feed.archive.find(x=>x.latest.forecastTargetMonth==='2026-12');
       assert(archive,'December outlook remains archived');

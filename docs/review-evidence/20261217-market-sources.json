@@ -1,0 +1,314 @@
+{
+  "cutoff": "2026-12-17T09:00:00+09:00",
+  "reviewedAt": "2026-12-17T00:12:36.461Z",
+  "passengerNotice": {
+    "airline": "KE",
+    "month": "2027.01",
+    "status": "source_reconciled",
+    "sourceUrl": "https://www.koreanair.com/contents/footer/customer-support/notice/2027/2701-infuel",
+    "currency": "KRW",
+    "direction": "one_way",
+    "departureCountry": "KR",
+    "publishedAt": null,
+    "effectiveFrom": "2027-01-01",
+    "effectiveTo": "2027-01-31",
+    "sourceVerifiedAt": "2026-12-17T00:12:36.461Z",
+    "bands": [
+      "~499 mi",
+      "500~999 mi",
+      "1,000~1,499 mi",
+      "1,500~1,999 mi",
+      "2,000~2,999 mi",
+      "3,000~3,999 mi",
+      "4,000~4,999 mi",
+      "5,000~6,499 mi",
+      "6,500~9,999 mi"
+    ],
+    "amounts": [
+      34600,
+      46600,
+      65300,
+      81200,
+      102500,
+      103800,
+      171700,
+      232900,
+      256900
+    ],
+    "routesByGroup": [
+      [
+        "ICN-SHE",
+        "ICN-TAO",
+        "ICN-DLC",
+        "ICN-YNJ",
+        "ICN-CGQ",
+        "ICN-YNZ",
+        "ICN-FUK",
+        "ICN-KMI",
+        "PUS-FUK",
+        "PUS-PVG"
+      ],
+      [
+        "ICN-PVG",
+        "ICN-PEK",
+        "ICN-TSN",
+        "ICN-CSX",
+        "ICN-NKG",
+        "ICN-HRB",
+        "ICN-NGO",
+        "ICN-NRT",
+        "ICN-KIX",
+        "ICN-SDJ",
+        "ICN-TPE",
+        "ICN-CTS",
+        "ICN-OKA",
+        "GMP-HND",
+        "PUS-NRT",
+        "PUS-TPE"
+      ],
+      [
+        "ICN-CAN",
+        "ICN-XIY",
+        "ICN-SZX",
+        "ICN-XMN",
+        "ICN-CKG",
+        "ICN-TFU",
+        "ICN-HKG",
+        "ICN-UBN",
+        "ICN-MFM"
+      ],
+      [
+        "ICN-MNL",
+        "ICN-HAN",
+        "ICN-CEB",
+        "ICN-DAD",
+        "ICN-CRK"
+      ],
+      [
+        "ICN-BKK",
+        "ICN-SIN",
+        "ICN-RGN",
+        "ICN-KUL",
+        "ICN-SGN",
+        "ICN-GUM",
+        "ICN-DEL",
+        "ICN-KTM",
+        "ICN-CNX",
+        "ICN-HKT",
+        "ICN-CXR",
+        "ICN-PQC",
+        "ICN-ALA"
+      ],
+      [
+        "ICN-CGK",
+        "ICN-DPS"
+      ],
+      [
+        "ICN-SVO",
+        "ICN-DXB",
+        "ICN-HNL",
+        "ICN-BNE",
+        "ICN-IST"
+      ],
+      [
+        "ICN-LHR",
+        "ICN-LAX",
+        "ICN-LAS",
+        "ICN-YVR",
+        "ICN-SFO",
+        "ICN-SYD",
+        "ICN-SEA",
+        "ICN-AMS",
+        "ICN-AKL",
+        "ICN-CDG",
+        "ICN-FRA",
+        "ICN-MXP",
+        "ICN-VIE",
+        "ICN-FCO",
+        "ICN-BUD",
+        "ICN-PRG",
+        "ICN-ZRH",
+        "ICN-MAD",
+        "ICN-BCN",
+        "ICN-LIS"
+      ],
+      [
+        "ICN-JFK",
+        "ICN-DFW",
+        "ICN-BOS",
+        "ICN-ORD",
+        "ICN-ATL",
+        "ICN-IAD",
+        "ICN-YYZ"
+      ]
+    ]
+  },
+  "review": "Korean Air public notice ?pageNum=1, January column and ticketing dates reviewed on web. Direct HTML shell alone insufficient. Reported Dec16 by Newsis and Yonhap. No on-page publication clock. Selected listed routes only, not schedule evidence.",
+  "decemberComparison": [
+    50800,
+    69500,
+    97500,
+    120200,
+    169600,
+    172200,
+    231000,
+    336400,
+    377800
+  ],
+  "receipts": [
+    {
+      "id": "iata",
+      "url": "https://www.iata.org/contentassets/9036deaf9c984009a3515fd6aa1c5e24/fuel_price_analysis.jpg",
+      "receivedAt": "2026-12-17T00:06:27.655Z",
+      "lastModified": "Mon, 14 Dec 2026 07:54:30 GMT",
+      "sha256": "34dd36741865f7a86e16cd641d31339095446de3b95476ad78ba5f5054bd8900"
+    },
+    {
+      "id": "imo",
+      "url": "https://www.imo.org/en/mediacentre/hottopics/pages/middle-east-highlighted-incidents.aspx",
+      "receivedAt": "2026-12-17T00:06:29.043Z",
+      "lastModified": null,
+      "sha256": "814ec5221dd13d177971056638eb3f7830fd388c84c51013eafbce456fd9d76f"
+    },
+    {
+      "id": "windward",
+      "url": "https://insights.windward.ai/",
+      "receivedAt": "2026-12-17T00:06:28.098Z",
+      "lastModified": "Wed, 16 Dec 2026 22:21:01 GMT",
+      "sha256": "5a58a64f30c4abdd0961eb57a83f3dd20a345a833a3dd6900e44117e97adabf1"
+    },
+    {
+      "id": "KE",
+      "url": "https://www.koreanair.com/contents/footer/customer-support/notice/2026/2612-infuel",
+      "receivedAt": "2026-12-17T00:06:27.870Z",
+      "lastModified": "Wed, 02 Dec 2026 06:20:15 GMT",
+      "sha256": "1e147a3bb2b40c0a55e58fac1d0c78d0bba34ad68e97e75576373bbf03c9987f"
+    },
+    {
+      "id": "OZ",
+      "url": "https://flyasiana.com/C/KR/KO/customer/notice/detail?id=CM202611160002531020",
+      "receivedAt": "2026-12-17T00:06:28.166Z",
+      "lastModified": "Wed, 02 Dec 2026 06:20:15 GMT",
+      "sha256": "74f7e02b01f4f2ddb8e825513ddc5ed555db564694d6d4194acfaeb1bb5f697f"
+    },
+    {
+      "id": "LJ",
+      "url": "https://www.hanjinsabre.com/Airlinegroup/BoardView/?CDA=LJ&TAB=3&BID=90147",
+      "receivedAt": "2026-12-17T00:06:27.748Z",
+      "lastModified": null,
+      "sha256": "e2ffd70cc85e2942da01b58a7e98eb2bd53e69ebd44a1b087344da08a5b59271"
+    },
+    {
+      "id": "ZE",
+      "url": "https://www.hanjinsabre.com/Airlinemain/BoardView/?CDA=ZE&TAB=3&BID=90153",
+      "receivedAt": "2026-12-17T00:06:27.764Z",
+      "lastModified": null,
+      "sha256": "7346189fc898e55699f1549328c196543853c65b657c3726dfd23667255061cf"
+    },
+    {
+      "id": "TW",
+      "url": "https://www.trinityairways.com/app/customerCenter/notice/retrieve/12752",
+      "receivedAt": "2026-12-17T00:06:27.785Z",
+      "lastModified": null,
+      "sha256": "18545bc35f30febb6aa2effa5637b75c8f6a5bef6c3ffab5bb01ea2711d9aa1b"
+    },
+    {
+      "id": "RS",
+      "url": "https://www.hanjinsabre.com/Airlinemain/Main/RS",
+      "receivedAt": "2026-12-17T00:06:27.779Z",
+      "lastModified": null,
+      "sha256": "8e1b05732b93d588b552af93078bf19476394cfe2091771a0d31b1280790a48a"
+    },
+    {
+      "id": "ZE-table",
+      "url": "https://cdn.topasweb.com/topas-attach/board/editor/202611/202611171247168542590.png",
+      "receivedAt": "2026-12-17T00:06:27.772Z",
+      "lastModified": "Tue, 17 Nov 2026 03:47:17 GMT",
+      "sha256": "cc8692602dd609c256aa48f63ed75184be23b437b41aed3ccb3f7e1cd6a8bd56"
+    },
+    {
+      "id": "opec29",
+      "url": "https://www.opec.org/pr-detail/623-29-november-2026.html",
+      "receivedAt": "2026-12-17T00:06:28.850Z",
+      "lastModified": "Mon, 14 Dec 2026 15:15:21 GMT",
+      "sha256": "01e61b705522bdade980965a417fcab0ff279e3aa632b1ef22b3bc27a448a70b"
+    },
+    {
+      "id": "opec42",
+      "url": "https://www.opec.org/pr-detail/628-29-november-2026.html",
+      "receivedAt": "2026-12-17T00:06:29.128Z",
+      "lastModified": "Mon, 14 Dec 2026 15:15:20 GMT",
+      "sha256": "00631774eb3ae07ce55e5ea793a7575d7b4c65744163c902d53a71ea28f5e0ef"
+    },
+    {
+      "id": "7C",
+      "url": "https://www.jejuair.net/ko/customerServiceCenter/noticeDetail.json",
+      "receivedAt": "2026-12-17T00:06:28.117Z",
+      "lastModified": null,
+      "sha256": "160315665570830493c1a75f89aa48ecc2b41d9f60a8bd932478da1cddb35d77"
+    },
+    {
+      "id": "RS-december",
+      "url": "https://www.hanjinsabre.com/Airlinemain/BoardView/?CDA=RS&TAB=3&BID=90302",
+      "receivedAt": "2026-12-17T00:06:27.788Z",
+      "lastModified": null,
+      "sha256": "fa38ea9ece5e8cf6236acf75eddec7dc87f7538e9519ed4b3a44f13ce1aa2408"
+    },
+    {
+      "id": "RS-table",
+      "url": "https://www.hanjinsabre.com/dext5editordata/2026/11/20261130_14001746_47468.png",
+      "receivedAt": "2026-12-17T00:06:27.956Z",
+      "lastModified": "Mon, 30 Nov 2026 05:00:17 GMT",
+      "sha256": "f3084a99f3327c34c2f9bdb3bc9a7d66c85cb53212a32c5a8493fc5762de3ae3"
+    },
+    {
+      "id": "ke-jan",
+      "url": "https://www.koreanair.com/contents/footer/customer-support/notice/2027/2701-infuel",
+      "receivedAt": "2026-12-17T00:06:27.777Z",
+      "lastModified": "Wed, 02 Dec 2026 06:20:15 GMT",
+      "sha256": "1e147a3bb2b40c0a55e58fac1d0c78d0bba34ad68e97e75576373bbf03c9987f"
+    },
+    {
+      "id": "mops",
+      "url": "https://mobile.newsis.com/view_amp.html?ar_id=NISX20261216_0003911460",
+      "receivedAt": "2026-12-17T00:06:27.797Z",
+      "lastModified": null,
+      "sha256": "b2e0e3187a9cc1a327db6c8ff380e981ee66bca06cd6aa325a47a31374d0fd5c"
+    },
+    {
+      "id": "stage",
+      "url": "https://www.yna.co.kr/view/AKR20261216130200003",
+      "receivedAt": "2026-12-17T00:06:27.766Z",
+      "lastModified": null,
+      "sha256": "929841a58fe9ff382b2ede6f0aa7cb5ebb246a5c6e9c29441d439f13881f8bfc"
+    },
+    {
+      "id": "fx",
+      "url": "https://biz.chosun.com/policy/policy_sub/2026/12/16/2DOBLKHVZVCSPM32XL27HSN4VE/",
+      "receivedAt": "2026-12-17T00:06:28.053Z",
+      "lastModified": "Wed, 16 Dec 2026 23:56:03 GMT",
+      "sha256": "974e76048a0b493ec9b04572d17ec80a3f9287315cdaccc9c78297cfeaafbe7f"
+    },
+    {
+      "id": "oil",
+      "url": "https://pflpetroleum.com/reports/petroleum-daily-report-12-16-2026/",
+      "receivedAt": "2026-12-17T00:06:28.716Z",
+      "lastModified": "Wed, 16 Dec 2026 21:25:58 GMT",
+      "sha256": "2bb6572868b71f12cc98a1e787f9f557b0821bbf84918e28c5555c868a9abf9c"
+    },
+    {
+      "id": "contracts",
+      "url": "https://pricing.ems.schneider-electric.com/cme/ngco/default.aspx",
+      "receivedAt": "2026-12-17T00:06:31.544Z",
+      "lastModified": null,
+      "sha256": "cf05b928109c10139d3c686febd509f6957252f475746c49788055291e62719c"
+    },
+    {
+      "id": "inventory",
+      "url": "https://www.eia.gov/petroleum/supply/weekly/archive/2026/2026_12_16/download/psw01.2.csv",
+      "receivedAt": "2026-12-17T00:06:27.953Z",
+      "lastModified": "Wed, 16 Dec 2026 16:04:32 GMT",
+      "sha256": "3c960f93f7691f82ef4857d573a9eef6895fc5c8e792f04abdb80b4457ce781e"
+    }
+  ]
+}

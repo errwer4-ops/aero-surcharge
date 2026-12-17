@@ -117,7 +117,19 @@ test('whole notice counts and CI fail closed for any changed route map, band or 
 test('reviewed manifest is immutable and independent receipts agree', () => {
   assert.throws(() => { trust.getNotice('7C', '2026.11').amounts[0] = 0; });
   const receipt = JSON.parse(fs.readFileSync('docs/review-evidence/source-reconciliation.json', 'utf8'));
-  const monthlyManifest = trust.manifest.filter(entry => entry.month !== '2026.12').map(entry => {
+  const january = require('../docs/review-evidence/20261217-market-sources.json');
+  const janEntries = trust.manifest.filter(entry => entry.month === '2027.01');
+  assert.equal(janEntries.length, 1);
+  const { evidence, ...jan } = janEntries[0];
+  assert.equal(evidence.file, 'docs/review-evidence/20261217-market-sources.json');
+  assert.deepEqual(jan, january.passengerNotice);
+  assert.deepEqual(jan.amounts, [34600,46600,65300,81200,102500,103800,171700,232900,256900]);
+  assert.deepEqual(january.decemberComparison, trust.getNotice('KE', '2026.12').amounts);
+  for (const [route, index] of [['ICN-FUK',0],['ICN-NRT',1],['ICN-HKG',2],['ICN-HAN',3],['ICN-BKK',4],['ICN-DPS',5],['ICN-HNL',6],['ICN-LAX',7],['ICN-JFK',8]]) {
+    assert.equal(trust.evaluate({ ...row('KE','2027.01',index), route }).status, 'verified');
+    assert.equal(trust.evaluate({ ...row('KE','2027.01',index), route:route.split('-').reverse().join('-') }).status, 'unresolved');
+  }
+  const monthlyManifest = trust.manifest.filter(entry => !['2026.12','2027.01'].includes(entry.month)).map(entry => {
     if (entry.airline !== 'YP' || entry.month !== '2026.11') return entry;
     // The separate Nov10 condition receipt is checked above; the original
     // monthly reconciliation must still match its complete historical receipt.

@@ -102,6 +102,21 @@
     return notice.displayBandIndices?(notice.displayBandIndices[index]===null?-1:notice.displayBandIndices[index]):index;
   }
   function recordFor(context,code,month){
+    if(month==='2027-01'){
+      var jan=code==='KE'&&window.AeroSourceTrust&&window.AeroSourceTrust.getNotice(code,month);
+      if(!jan)return null;
+      var pair=context.origin+'-'+context.destination;
+      var band=jan.routesByGroup.findIndex(function(group){return group.includes(pair);});
+      if(band<0)return null;
+      // Use the same route basis as earlier months. The source band is checked separately.
+      var rowMatch=bridge.findRow(code,pair);
+      return core.reconcile({airline:code,month:month,origin:context.origin,destination:context.destination,
+        currency:jan.currency,direction:jan.direction,departureCountry:jan.departureCountry,
+        basis:rowMatch?(rowMatch.row.range||rowMatch.row.label):jan.bands[band],
+        band:jan.bands[band],sourceBand:jan.bands[band],bandIndex:band,amount:jan.amounts[band],
+        status:'confirmed',validationStatus:'passed',sourceUrl:jan.sourceUrl,publishedAt:jan.publishedAt,
+        effectiveFrom:jan.effectiveFrom,effectiveTo:jan.effectiveTo,collectedAt:jan.sourceVerifiedAt});
+    }
     var selected=month==='2026-12'?{present:false}:core.selectFeedRecord(feedRecords,{airline:code,origin:context.origin,destination:context.destination,month:month,direction:'one_way'});
     if(selected.present)return core.reconcile(selected.record);
     var route=context.origin+'-'+context.destination, matched=bridge.findRow(code,route), data=window.SAVING_COMPARE_DATA[code];
@@ -172,7 +187,7 @@
     if(!context.route)return [];
     return context.route.airlines.filter(function(code){return value.airline==='all'||value.airline===code;}).map(function(code){
       var base=recordFor(context,code,value.baseMonth),target=recordFor(context,code,value.targetMonth);
-      return {code:code,name:bridge.airlineName(code),base:base,target:target,comparison:core.compare(base,target)};
+      return {code:code,name:bridge.airlineName(code).replace(/\s*\([A-Z0-9]{2}\)$/, ''),base:base,target:target,comparison:core.compare(base,target)};
     });
   }
   function allRecords(value){
@@ -180,6 +195,7 @@
     if(!context.route)return [];
     var months=['2026-10','2026-11'];
     if(window.AeroDecemberNotices)months.push('2026-12');
+    if(window.AeroSourceTrust&&window.AeroSourceTrust.getNotice('KE','2027-01'))months.push('2027-01');
     feedRecords.forEach(function(record){if(months.indexOf(record.month)<0)months.push(record.month);});
     Object.keys(window.MANUAL_OVERRIDES||{}).forEach(function(code){Object.keys(window.MANUAL_OVERRIDES[code]||{}).forEach(function(m){m=m.replace('.','-');if(core.month(m)&&months.indexOf(m)<0)months.push(m);});});
     return context.route.airlines.filter(function(code){return value.airline==='all'||code===value.airline;}).flatMap(function(code){return months.map(function(month){return recordFor(context,code,month);}).filter(Boolean);});

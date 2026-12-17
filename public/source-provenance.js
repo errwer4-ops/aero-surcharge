@@ -1191,6 +1191,156 @@
     "pages": null
   }
 }
+,
+{
+  "airline": "KE",
+  "month": "2027.01",
+  "status": "source_reconciled",
+  "sourceUrl": "https://www.koreanair.com/contents/footer/customer-support/notice/2027/2701-infuel",
+  "currency": "KRW",
+  "direction": "one_way",
+  "departureCountry": "KR",
+  "publishedAt": null,
+  "effectiveFrom": "2027-01-01",
+  "effectiveTo": "2027-01-31",
+  "sourceVerifiedAt": "2026-12-17T00:12:36.461Z",
+  "bands": [
+    "~499 mi",
+    "500~999 mi",
+    "1,000~1,499 mi",
+    "1,500~1,999 mi",
+    "2,000~2,999 mi",
+    "3,000~3,999 mi",
+    "4,000~4,999 mi",
+    "5,000~6,499 mi",
+    "6,500~9,999 mi"
+  ],
+  "amounts": [
+    34600,
+    46600,
+    65300,
+    81200,
+    102500,
+    103800,
+    171700,
+    232900,
+    256900
+  ],
+  "routesByGroup": [
+    [
+      "ICN-SHE",
+      "ICN-TAO",
+      "ICN-DLC",
+      "ICN-YNJ",
+      "ICN-CGQ",
+      "ICN-YNZ",
+      "ICN-FUK",
+      "ICN-KMI",
+      "PUS-FUK",
+      "PUS-PVG"
+    ],
+    [
+      "ICN-PVG",
+      "ICN-PEK",
+      "ICN-TSN",
+      "ICN-CSX",
+      "ICN-NKG",
+      "ICN-HRB",
+      "ICN-NGO",
+      "ICN-NRT",
+      "ICN-KIX",
+      "ICN-SDJ",
+      "ICN-TPE",
+      "ICN-CTS",
+      "ICN-OKA",
+      "GMP-HND",
+      "PUS-NRT",
+      "PUS-TPE"
+    ],
+    [
+      "ICN-CAN",
+      "ICN-XIY",
+      "ICN-SZX",
+      "ICN-XMN",
+      "ICN-CKG",
+      "ICN-TFU",
+      "ICN-HKG",
+      "ICN-UBN",
+      "ICN-MFM"
+    ],
+    [
+      "ICN-MNL",
+      "ICN-HAN",
+      "ICN-CEB",
+      "ICN-DAD",
+      "ICN-CRK"
+    ],
+    [
+      "ICN-BKK",
+      "ICN-SIN",
+      "ICN-RGN",
+      "ICN-KUL",
+      "ICN-SGN",
+      "ICN-GUM",
+      "ICN-DEL",
+      "ICN-KTM",
+      "ICN-CNX",
+      "ICN-HKT",
+      "ICN-CXR",
+      "ICN-PQC",
+      "ICN-ALA"
+    ],
+    [
+      "ICN-CGK",
+      "ICN-DPS"
+    ],
+    [
+      "ICN-SVO",
+      "ICN-DXB",
+      "ICN-HNL",
+      "ICN-BNE",
+      "ICN-IST"
+    ],
+    [
+      "ICN-LHR",
+      "ICN-LAX",
+      "ICN-LAS",
+      "ICN-YVR",
+      "ICN-SFO",
+      "ICN-SYD",
+      "ICN-SEA",
+      "ICN-AMS",
+      "ICN-AKL",
+      "ICN-CDG",
+      "ICN-FRA",
+      "ICN-MXP",
+      "ICN-VIE",
+      "ICN-FCO",
+      "ICN-BUD",
+      "ICN-PRG",
+      "ICN-ZRH",
+      "ICN-MAD",
+      "ICN-BCN",
+      "ICN-LIS"
+    ],
+    [
+      "ICN-JFK",
+      "ICN-DFW",
+      "ICN-BOS",
+      "ICN-ORD",
+      "ICN-ATL",
+      "ICN-IAD",
+      "ICN-YYZ"
+    ]
+  ],
+  "evidence": {
+    "id": "KE-2027-01-20261217",
+    "method": "official_web_notice_column_review",
+    "file": "docs/review-evidence/20261217-market-sources.json",
+    "hashEncoding": "utf8_lf",
+    "sha256": "fb58e57f261cbe75d8a4f17a44254ba402123cc12cfcb4eb9caa09586200958d"
+  }
+}
 ]; // REVIEWED_MANIFEST
   function freeze(value) { if (value && typeof value === 'object') { Object.keys(value).forEach(function (key) { freeze(value[key]); }); Object.freeze(value); } return value; }
   freeze(manifest);
