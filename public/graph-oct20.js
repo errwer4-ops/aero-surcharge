@@ -133,6 +133,57 @@
     a.decemberTicketingStart=valid?n.ticketingStart:null;
     a.decemberTicketingEnd=valid?n.ticketingEnd:null;
   });
+  // Keep the December archive intact. January is a separate, partially filed month.
+  var janLabels={
+  "ko": [
+    "2027년 1월",
+    "1월 공시 확인 중",
+    "1월 1~31일 발권 · 한국 출발 1인 편도",
+    "1월은 대한항공·진에어·이스타항공만 확인했습니다. 12월과 비교하려면 월에서 2027년 1월을 선택하세요."
+  ],
+  "en": [
+    "January 2027",
+    "January unverified",
+    "Issued Jan 1–31 · one way from Korea per person",
+    "January covers KE, LJ and ZE only. Select January 2027 to compare with December."
+  ],
+  "ja": [
+    "2027年1月",
+    "1月は未確認",
+    "1月1〜31日発券・韓国発1名片道",
+    "1月はKE・LJ・ZEのみ確認済みです。2027年1月を選ぶと12月と比較できます。"
+  ],
+  "zh": [
+    "2027年1月",
+    "1月待核实",
+    "1月1日至31日出票 · 韩国出发每人单程",
+    "1月仅核实了 KE、LJ、ZE。选择2027年1月可与12月比较。"
+  ],
+  "fr": [
+    "Janvier 2027",
+    "Janvier non vérifié",
+    "Billets émis du 1 au 31 janvier · aller simple par personne au départ de Corée",
+    "Janvier couvre uniquement KE, LJ et ZE. Sélectionnez janvier 2027 pour comparer avec décembre."
+  ],
+  "de": [
+    "Januar 2027",
+    "Januar ungeprüft",
+    "Ausstellung 1.–31. Januar · ab Korea pro Person und Strecke",
+    "Für Januar sind nur KE, LJ und ZE bestätigt. Wählen Sie Januar 2027 für den Vergleich mit Dezember."
+  ]
+};
+  AIRLINES.forEach(function(a){
+    var jan=window.AeroSourceTrust&&window.AeroSourceTrust.getNotice(a.code,'2027-01');
+    var dec=window.AeroDecemberNotices&&window.AeroDecemberNotices.getNotice(a.code);
+    var valid=jan&&dec&&jan.status==='source_reconciled'&&jan.currency===a.currency&&
+      jan.bands.length===dec.bands.length&&jan.bands.every(function(b,i){return b===dec.bands[i];});
+    var indices=valid&&(dec.displayBandIndices||jan.amounts.map(function(_,i){return i;}));
+    a.jan=a.bands.map(function(_,i){
+      var idx=valid?indices[i]:null;
+      return idx!=null&&Number.isFinite(jan.amounts[idx])?jan.amounts[idx]:null;
+    });
+    a.januaryNoticeUrl=valid?jan.sourceUrl:null;
+  });
   var decemberCopy={
   "ko": {
     "title": "유류할증료 데이터 아카이브 | 2026년 4월~12월 항공사별 비교",
@@ -292,6 +343,8 @@
     'graph.card2.title':p.card2,'graph.card2.body':p.card2Body,'graph.filter.oct':p.oct,'graph.th.oct':p.thOct,'graph.th.change':p.change,
     'graph.chartNote':p.note,'graph.tableNote':p.table,'graph.faq.a1':p.faq1,'graph.faq.q2':p.faqQ,'graph.faq.a2':p.faqA,'graph.related.may':p.related,
     'graph.filter.nov':p.nov,'graph.th.nov':p.thNov,'graph.pending.nov':p.pending,'graph.notice.oct':p.octNotice,'graph.notice.nov':p.novNotice,
+    'graph.filter.jan':janLabels[lang][0],'graph.th.jan':janLabels[lang][0],'graph.pending.jan':janLabels[lang][1],
+    'graph.period.jan':janLabels[lang][2],'graph.jan.note':janLabels[lang][3],
     'graph.filter.dec':decemberCopy[lang].dec,'graph.th.dec':decemberCopy[lang].thDec,'graph.pending.dec':decemberCopy[lang].pending,
     'graph.notice.dec':decemberCopy[lang].decNotice,'graph.change.template':decemberCopy[lang].compare,
     'graph.period.dec.RS':decemberCopy[lang].rsPeriod,'graph.period.dec.KE':decemberCopy[lang].kePeriod,'graph.period.dec.OZ':decemberCopy[lang].ozPeriod,'graph.period.dec.BX':decemberCopy[lang].bxPeriod,'graph.period.dec.LJ':decemberCopy[lang].ljPeriod,'graph.period.dec.ZE':decemberCopy[lang].zePeriod,'graph.period.dec.TW':decemberCopy[lang].twPeriod,'graph.period.dec.7C':decemberCopy[lang].jejuPeriod,

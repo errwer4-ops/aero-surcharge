@@ -1341,6 +1341,191 @@
     "sha256": "fb58e57f261cbe75d8a4f17a44254ba402123cc12cfcb4eb9caa09586200958d"
   }
 }
+,
+{
+  "airline": "LJ",
+  "month": "2027.01",
+  "status": "source_reconciled",
+  "sourceUrl": "https://www.hanjinsabre.com/Airlinemain/BoardView/?CDA=LJ&TAB=3&BID=90455",
+  "currency": "USD",
+  "direction": "one_way",
+  "departureCountry": "KR",
+  "publishedAt": "2026-12-16",
+  "effectiveFrom": "2027-01-01",
+  "effectiveTo": "2027-01-31",
+  "sourceVerifiedAt": "2026-12-18T00:06:59.473Z",
+  "bands": [
+    "1~599 mi",
+    "600~1,199 mi",
+    "1,200~1,799 mi",
+    "1,800~2,399 mi"
+  ],
+  "amounts": [
+    23,
+    33,
+    55,
+    60
+  ],
+  "routesByGroup": [
+    [
+      "CJU-PVG",
+      "ICN-FUK",
+      "PUS-FUK",
+      "ICN-KKJ",
+      "ICN-KIX",
+      "PUS-KIX",
+      "ICN-TAK",
+      "PUS-NGO",
+      "ICN-TAO",
+      "ICN-YNT",
+      "ICN-UKB"
+    ],
+    [
+      "ICN-OKA",
+      "PUS-OKA",
+      "ICN-NRT",
+      "PUS-NRT",
+      "ICN-NGO",
+      "ICN-SHI",
+      "PUS-SHI",
+      "ICN-ISG",
+      "ICN-CTS",
+      "PUS-CTS",
+      "ICN-TPE",
+      "PUS-TPE",
+      "CJU-TPE",
+      "ICN-RMQ",
+      "PUS-RMQ",
+      "CJU-HKG",
+      "ICN-YIH"
+    ],
+    [
+      "ICN-CRK",
+      "PUS-CRK",
+      "PUS-CEB",
+      "PUS-GUM",
+      "PUS-UBN",
+      "ICN-KWL"
+    ],
+    [
+      "ICN-DAD",
+      "PUS-DAD",
+      "ICN-CEB",
+      "ICN-TAG",
+      "ICN-GUM",
+      "ICN-BKI",
+      "ICN-BKK",
+      "PUS-BKK",
+      "ICN-CNX",
+      "ICN-CXR",
+      "PUS-CXR",
+      "ICN-PQC",
+      "PUS-PQC",
+      "ICN-SGN"
+    ]
+  ],
+  "evidence": {
+    "id": "LJ-2027-01-20261218",
+    "method": "airline_gds_original_html_review",
+    "file": "docs/review-evidence/20261218-market-sources.json",
+    "hashEncoding": "utf8_lf",
+    "sha256": "d4c2541eef4132710b4adcb168f05682df24b54c94fc26ecfccd5dfd3f300b32"
+  }
+}
+,
+{
+  "airline": "ZE",
+  "month": "2027.01",
+  "status": "source_reconciled",
+  "sourceUrl": "https://www.hanjinsabre.com/Airlinemain/BoardView/?CDA=ZE&TAB=3&BID=90452",
+  "currency": "USD",
+  "direction": "one_way",
+  "departureCountry": "KR",
+  "publishedAt": "2026-12-16",
+  "effectiveFrom": "2027-01-01",
+  "effectiveTo": "2027-01-31",
+  "sourceVerifiedAt": "2026-12-18T00:06:59.473Z",
+  "bands": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6"
+  ],
+  "amounts": [
+    27,
+    34,
+    41,
+    49,
+    56,
+    64
+  ],
+  "routesByGroup": [
+    [
+      "ICN-FUK",
+      "PUS-FUK",
+      "PUS-KIX",
+      "PUS-KMJ",
+      "CJU-PVG",
+      "CJJ-YNJ",
+      "ICN-YNT",
+      "ICN-KOJ"
+    ],
+    [
+      "ICN-NRT",
+      "ICN-KIX",
+      "ICN-CTS",
+      "PUS-CTS",
+      "ICN-OKA",
+      "PUS-OKA",
+      "ICN-TKS",
+      "GMP-TSA",
+      "ICN-TPE",
+      "CJJ-TPE",
+      "CJU-TPE",
+      "PUS-TPE",
+      "ICN-PVG",
+      "CJJ-PVG",
+      "PUS-YNJ",
+      "ICN-CGO",
+      "ICN-HET",
+      "PUS-XMN",
+      "PUS-HGH"
+    ],
+    [
+      "ICN-HKG",
+      "CJJ-DYG",
+      "ICN-XMN",
+      "CJJ-XMN",
+      "TAE-DYG",
+      "PUS-HKG"
+    ],
+    [
+      "ICN-DAD"
+    ],
+    [
+      "ICN-BKK",
+      "ICN-CNX",
+      "PUS-CNX",
+      "ICN-CXR",
+      "ICN-PQC",
+      "PUS-PQC",
+      "ICN-MDC"
+    ],
+    [
+      "ICN-ALA",
+      "PUS-ALA"
+    ]
+  ],
+  "evidence": {
+    "id": "ZE-2027-01-20261218",
+    "method": "airline_gds_original_table_image_review",
+    "file": "docs/review-evidence/20261218-market-sources.json",
+    "hashEncoding": "utf8_lf",
+    "sha256": "d4c2541eef4132710b4adcb168f05682df24b54c94fc26ecfccd5dfd3f300b32"
+  }
+}
 ]; // REVIEWED_MANIFEST
   function freeze(value) { if (value && typeof value === 'object') { Object.keys(value).forEach(function (key) { freeze(value[key]); }); Object.freeze(value); } return value; }
   freeze(manifest);

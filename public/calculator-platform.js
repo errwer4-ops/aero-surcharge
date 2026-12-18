@@ -103,8 +103,8 @@
   }
   function recordFor(context,code,month){
     if(month==='2027-01'){
-      var jan=code==='KE'&&window.AeroSourceTrust&&window.AeroSourceTrust.getNotice(code,month);
-      if(!jan)return null;
+      var jan=window.AeroSourceTrust&&window.AeroSourceTrust.getNotice(code,month);
+      if(!jan||!Array.isArray(jan.routesByGroup))return null;
       var pair=context.origin+'-'+context.destination;
       var band=jan.routesByGroup.findIndex(function(group){return group.includes(pair);});
       if(band<0)return null;
@@ -112,7 +112,7 @@
       var rowMatch=bridge.findRow(code,pair);
       return core.reconcile({airline:code,month:month,origin:context.origin,destination:context.destination,
         currency:jan.currency,direction:jan.direction,departureCountry:jan.departureCountry,
-        basis:rowMatch?(rowMatch.row.range||rowMatch.row.label):jan.bands[band],
+        basis:code==='ZE'?'route-group-'+(band+1):rowMatch?(rowMatch.row.range||rowMatch.row.label):jan.bands[band],
         band:jan.bands[band],sourceBand:jan.bands[band],bandIndex:band,amount:jan.amounts[band],
         status:'confirmed',validationStatus:'passed',sourceUrl:jan.sourceUrl,publishedAt:jan.publishedAt,
         effectiveFrom:jan.effectiveFrom,effectiveTo:jan.effectiveTo,collectedAt:jan.sourceVerifiedAt});
