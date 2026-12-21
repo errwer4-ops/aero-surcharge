@@ -32,6 +32,19 @@
     var proof=record.status!=='forecast'&&technicallyValid(record)?sourceEvaluation(record,evaluator):{status:'unresolved',reason:'data_validation_incomplete'};
     return Object.assign({},record,{status:record.status==='forecast'?'forecast':proof.status==='verified'?'confirmed':'unconfirmed',verificationStatus:proof.status==='verified'?'verified':'unverified',sourceVerificationStatus:proof.sourceVerificationStatus||'unresolved',verifiedAt:proof.status==='verified'?proof.sourceVerifiedAt||null:null,verificationReason:proof.reason||null,publishedAt:proof.status==='verified'?proof.sourcePublishedAt||null:record.publishedAt||null,effectiveFrom:proof.status==='verified'?proof.effectiveFrom||null:record.effectiveFrom||null,effectiveTo:proof.status==='verified'?proof.effectiveTo||null:record.effectiveTo||null});
   }
+  // Only use a published group that names this exact direction and airport pair.
+  function groupedRecord(notice, origin, destination, basis) {
+    if (!notice || !Array.isArray(notice.routesByGroup)) return null;
+    var i=officialRouteGroupIndex(notice,origin,destination);
+    if(i<0 || !money(notice.amounts[i]))return null;
+    var band=notice.bands[i];
+    return reconcile({airline:notice.airline,month:notice.month.replace('.','-'),origin:origin,destination:destination,
+      currency:notice.currency,direction:notice.direction,departureCountry:notice.departureCountry,
+      basis:notice.airline==='ZE'?'route-group-'+(i+1):basis||band,
+      band:band,sourceBand:band,bandIndex:i,amount:notice.amounts[i],
+      status:'confirmed',validationStatus:'passed',sourceUrl:notice.sourceUrl,publishedAt:notice.publishedAt,
+      effectiveFrom:notice.effectiveFrom,effectiveTo:notice.effectiveTo,collectedAt:notice.sourceVerifiedAt});
+  }
   function compare(base, target, evaluator) {
     if (!base || !target || !money(base.amount) || !money(target.amount)) return { valid:false, reason:'missing' };
     if (!isConfirmed(base,evaluator) || !isConfirmed(target,evaluator)) return { valid:false, reason:'unconfirmed' };
@@ -165,5 +178,5 @@
       acknowledge:function (id, records) { var entry=state.saved.find(function (item) {return identity(item.conditions)===id;}); if(entry){entry.snapshot=Object.assign({},entry.snapshotVersion===SNAPSHOT_VERSION?entry.snapshot:{},snapshot(records));entry.observed=Object.assign({},entry.snapshotVersion===SNAPSHOT_VERSION?entry.observed:{},observedRecords(records));entry.snapshotVersion=SNAPSHOT_VERSION;persist();} }
     };
   }
-  return {STORAGE_KEY:STORAGE_KEY,SNAPSHOT_VERSION:SNAPSHOT_VERSION,noticeRouteApplicability:noticeRouteApplicability,month:month,money:money,compare:compare,safeUrl:safeUrl,isConfirmed:isConfirmed,reconcile:reconcile,officialRouteGroupIndex:officialRouteGroupIndex,validatedFeedRecords:validatedFeedRecords,selectFeedRecord:selectFeedRecord,lowestVerified:lowestVerified,normalizeConditions:normalizeConditions,identity:identity,snapshot:snapshot,observedRecords:observedRecords,changes:changes,createStore:createStore};
+  return {STORAGE_KEY:STORAGE_KEY,SNAPSHOT_VERSION:SNAPSHOT_VERSION,noticeRouteApplicability:noticeRouteApplicability,month:month,money:money,compare:compare,groupedRecord:groupedRecord,safeUrl:safeUrl,isConfirmed:isConfirmed,reconcile:reconcile,officialRouteGroupIndex:officialRouteGroupIndex,validatedFeedRecords:validatedFeedRecords,selectFeedRecord:selectFeedRecord,lowestVerified:lowestVerified,normalizeConditions:normalizeConditions,identity:identity,snapshot:snapshot,observedRecords:observedRecords,changes:changes,createStore:createStore};
 });

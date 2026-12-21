@@ -65,11 +65,6 @@
   function currentMonth(){var parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit'}).formatToParts(new Date());return parts.find(function(p){return p.type==='year';}).value+'-'+parts.find(function(p){return p.type==='month';}).value;}
   function conditions(context){return {origin:context.origin,destination:context.destination,airline:el('savingAirlineFilter').value,baseMonth:el('savingBaseMonth').value,targetMonth:el('savingTargetMonth').value,passengers:context.passengers,trip:context.trip};}
   function decemberPeriodNote(){return t('아시아나는 12월 1~16일 발권분만 해당합니다. 12월 17일 이후 통합항공사 요율은 별도 확인이 필요합니다. 이 금액은 12월 전체에 적용되지 않습니다.','Asiana: tickets issued December 1–16 only. The integrated airline’s rates from December 17 require separate confirmation. This amount does not cover the whole of December.');}
-  // Initialize the new comparison once; saved searches and later user selections win.
-  if(window.AeroDecemberNotices && !store.state.recent){
-    var initialBase=el('savingBaseMonth'),initialTarget=el('savingTargetMonth');
-    if(initialBase.value===initialBase.defaultValue && initialTarget.value===initialTarget.defaultValue){initialBase.value='2026-11';initialTarget.value='2026-12';}
-  }
   function installNoticeRouteSupport(){
     if(!window.SAVING_INDEX_ROUTE_MAP || !Array.isArray(window.SAVING_DESTINATIONS))return;
     core.noticeRouteApplicability.forEach(function(route){
@@ -84,7 +79,8 @@
     // December applicability adds lookup choices without changing older route bands.
     var twDecember=window.AeroDecemberNotices&&window.AeroDecemberNotices.getNotice('TW');
     var trust=window.AeroSourceTrust;
-    [twDecember,trust&&trust.getNotice('TW','2027-01'),trust&&trust.getNotice('RS','2027-01')].forEach(function(notice){
+    var january=['KE','LJ','ZE','TW','RS'].map(function(code){return trust&&trust.getNotice(code,'2027-01');});
+    [twDecember].concat(january).forEach(function(notice){
       var airline=notice&&(notice.airline||notice.code);
       if(notice&&Array.isArray(notice.routesByGroup))notice.routesByGroup.forEach(function(group,index){
         if(!core.money(notice.amounts[index]))return;
@@ -108,23 +104,13 @@
   function recordFor(context,code,month){
     if(month==='2027-01'||(code==='RS'&&month==='2026-12')){
       var jan=window.AeroSourceTrust&&window.AeroSourceTrust.getNotice(code,month);
-      if(!jan||!Array.isArray(jan.routesByGroup))return null;
-      var pair=context.origin+'-'+context.destination;
-      var band=jan.routesByGroup.findIndex(function(group){return group.includes(pair);});
-      if(band<0)return null;
-      // Use the same route basis as earlier months. The source band is checked separately.
-      var rowMatch=bridge.findRow(code,pair);
-      return core.reconcile({airline:code,month:month,origin:context.origin,destination:context.destination,
-        currency:jan.currency,direction:jan.direction,departureCountry:jan.departureCountry,
-        basis:code==='ZE'?'route-group-'+(band+1):rowMatch?(rowMatch.row.range||rowMatch.row.label):jan.bands[band],
-        band:jan.bands[band],sourceBand:jan.bands[band],bandIndex:band,amount:jan.amounts[band],
-        status:'confirmed',validationStatus:'passed',sourceUrl:jan.sourceUrl,publishedAt:jan.publishedAt,
-        effectiveFrom:jan.effectiveFrom,effectiveTo:jan.effectiveTo,collectedAt:jan.sourceVerifiedAt});
+      var rowMatch=bridge.findRow(code,context.origin+'-'+context.destination);
+      return core.groupedRecord(jan,context.origin,context.destination,rowMatch&&(rowMatch.row.range||rowMatch.row.label));
     }
     var selected=month==='2026-12'?{present:false}:core.selectFeedRecord(feedRecords,{airline:code,origin:context.origin,destination:context.destination,month:month,direction:'one_way'});
     if(selected.present)return core.reconcile(selected.record);
     var route=context.origin+'-'+context.destination, matched=bridge.findRow(code,route), data=window.SAVING_COMPARE_DATA[code];
-    if(month==='2026-12'&&(code==='TW'||code==='7C')){
+    if(month==='2026-12'&&(code==='TW'||code==='7C'||code==='LJ')){
       var twApi=window.AeroDecemberNotices,twNotice=twApi&&twApi.getNotice(code);
       var twIndex=core.officialRouteGroupIndex(twNotice,context.origin,context.destination);
       if(twIndex<0)return null;
@@ -191,7 +177,7 @@
     if(!context.route)return [];
     return context.route.airlines.filter(function(code){return value.airline==='all'||value.airline===code;}).map(function(code){
       var base=recordFor(context,code,value.baseMonth),target=recordFor(context,code,value.targetMonth);
-      return {code:code,name:bridge.airlineName(code).replace(/\s*\([A-Z0-9]{2}\)$/, ''),base:base,target:target,comparison:core.compare(base,target)};
+      return {code:code,name:code==='TW'&&[value.baseMonth,value.targetMonth].includes('2027-01')?(window.getCurrentLang()==='ko'?'트리니티항공':'Trinity Airways'):bridge.airlineName(code).replace(/\s*\([A-Z0-9]{2}\)$/, ''),base:base,target:target,comparison:core.compare(base,target)};
     });
   }
   function allRecords(value){
@@ -237,6 +223,9 @@
     var title=document.querySelector('.saving-tool-title'),sub=document.querySelector('.saving-tool-sub'),badge=document.querySelector('.saving-tool-badge');
     title.textContent=t('노선·항공사·발권월별 유류할증료 비교','Compare fuel surcharges by route, airline and ticketing month');
     sub.textContent=t('같은 항공사·구간·통화의 공시를 월별로 비교합니다.','Compare monthly notices for the same airline, band and currency.');
+    var shortcut=el('compareDecJan');
+    shortcut.hidden=value.baseMonth==='2026-12'&&value.targetMonth==='2027-01';
+    shortcut.textContent=({ko:'12월과 1월 비교',en:'Compare Dec and Jan',ja:'12月と1月を比較',zh:'对比12月和1月',fr:'Comparer décembre et janvier',de:'Dezember und Januar vergleichen'})[window.getCurrentLang()]||'Compare Dec and Jan';
     badge.textContent=value.baseMonth+' → '+value.targetMonth;
     var note=document.querySelector('.saving-note');if(note)note.textContent=t('‘확인 중’은 사이트의 확인 상태이며 항공사의 미공시를 뜻하지 않습니다. 최종 금액은 예약 화면에서 확인하세요.','“Checking” refers to this site’s review, not whether the airline has published a notice. Confirm the final amount when booking.');
     if(note&&(value.baseMonth==='2026-12'||value.targetMonth==='2026-12')&&(value.airline==='all'||value.airline==='OZ'))note.appendChild(document.createTextNode(' '+decemberPeriodNote()));
@@ -254,6 +243,7 @@
   function render(context){
     lastContext=context;
     var value=conditions(context),rows=getRows(context,value),multiplier=context.passengers*context.trip;
+    rows.sort(function(a,b){return Number(b.comparison.valid)-Number(a.comparison.valid);});
     var available=rows.filter(function(row){return row.base||row.target;});
     var lowest=core.lowestVerified(rows.map(function(row){return row.target;}));
     el('savingCarrierCount').textContent=String(available.length);
@@ -322,9 +312,26 @@
     if(next===renderedMonths){bridge.update();return;}
     search('month');
   });});
-  document.addEventListener('aero:calculator-ready',function(){installNoticeRouteSupport();if(!restored){restored=true;if(store.state.recent)restore(store.state.recent);}bridge.update();});
+  el('compareDecJan').addEventListener('click',function(){
+    el('savingBaseMonth').value='2026-12';
+    el('savingTargetMonth').value='2027-01';
+    search('month');
+    el('savingBaseMonth').focus();
+  });
+  function initializeConditions(){
+    installNoticeRouteSupport();
+    if(!restored){
+      restored=true;
+      var pair=/^#compare-([A-Z]{3})-([A-Z]{3})-([12])$/.exec(location.hash);
+      var linked=pair&&restore({origin:pair[1],destination:pair[2],airline:'all',passengers:1,trip:Number(pair[3]),baseMonth:'2026-12',targetMonth:'2027-01'});
+      if(!linked&&store.state.recent)restore(store.state.recent);
+    }
+    bridge.update();
+  }
+  document.addEventListener('aero:calculator-ready',initializeConditions);
   document.addEventListener('aero:source-provenance-ready',function(){bridge.update();});
-  installNoticeRouteSupport();
+  if(window.renderSavingCalculator)initializeConditions();
+  else installNoticeRouteSupport();
   fetch('data/official_surcharge_feed.json',{credentials:'same-origin'}).then(function(response){return response.ok?response.json():null;}).then(function(feed){feedRecords=core.validatedFeedRecords(feed);feedLoaded=true;bridge.update();}).catch(function(){feedLoaded=true;bridge.update();/* Keep source-reconciled embedded notices if the feed is unavailable. */});
   bridge.update();
 })();

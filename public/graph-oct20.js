@@ -1,6 +1,6 @@
 (function(){
   'use strict';
-  var stamp='2026-11-17';
+  var stamp='2026-12-21';
   var october={
     KE:[49000,65800,98000,116200,162400,168000,226800,322000,362600],
     OZ:[53400,79400,104000,128700,153300,178000,202600,251900,301200],
@@ -139,37 +139,43 @@
     "2027년 1월",
     "1월 공시 확인 중",
     "1월 1~31일 발권 · 한국 출발 1인 편도",
-    "1월은 대한항공·진에어·이스타항공·에어서울·트리니티항공만 확인했습니다. 12월과 비교하려면 월에서 2027년 1월을 선택하세요."
+    "1월 공시를 확인한 항공사는 대한항공·진에어·이스타항공·에어서울·트리니티항공입니다. 빈칸은 0원이 아닙니다.",
+    "12월 → 1월 비교"
   ],
   "en": [
     "January 2027",
     "January unverified",
     "Issued Jan 1–31 · one way from Korea per person",
-    "January covers KE, LJ, ZE, RS and TW only. Select January 2027 to compare with December."
+    "January notices are verified for KE, LJ, ZE, RS and TW. Gaps indicate missing amounts, not zero.",
+    "Dec → Jan comparison"
   ],
   "ja": [
     "2027年1月",
     "1月は未確認",
     "1月1〜31日発券・韓国発1名片道",
-    "1月はKE・LJ・ZE・RS・TWのみ確認済みです。2027年1月を選ぶと12月と比較できます。"
+    "1月はKE・LJ・ZE・RS・TWの公示を確認済みです。空欄は金額未確認で、0円ではありません。",
+    "12月 → 1月の比較"
   ],
   "zh": [
     "2027年1月",
     "1月待核实",
     "1月1日至31日出票 · 韩国出发每人单程",
-    "1月仅核实了 KE、LJ、ZE、RS、TW。选择2027年1月可与12月比较。"
+    "1月已核实 KE、LJ、ZE、RS、TW 的公告。空白表示暂无金额，并非零元。",
+    "12月 → 1月对比"
   ],
   "fr": [
     "Janvier 2027",
     "Janvier non vérifié",
     "Billets émis du 1 au 31 janvier · aller simple par personne au départ de Corée",
-    "Janvier couvre uniquement KE, LJ, ZE, RS et TW. Sélectionnez janvier 2027 pour comparer avec décembre."
+    "Les avis de janvier sont vérifiés pour KE, LJ, ZE, RS et TW. Une case vide indique un montant inconnu.",
+    "Déc. → janv."
   ],
   "de": [
     "Januar 2027",
     "Januar ungeprüft",
     "Ausstellung 1.–31. Januar · ab Korea pro Person und Strecke",
-    "Für Januar sind nur KE, LJ, ZE, RS und TW bestätigt. Wählen Sie Januar 2027 für den Vergleich mit Dezember."
+    "Für Januar sind KE, LJ, ZE, RS und TW bestätigt. Leere Felder stehen für fehlende Beträge.",
+    "Dez. → Jan."
   ]
 };
   AIRLINES.forEach(function(a){
@@ -187,13 +193,13 @@
   });
   var decemberCopy={
   "ko": {
-    "title": "유류할증료 데이터 아카이브 | 2026년 4월~12월 항공사별 비교",
-    "h1": "2026년 4~12월 국제선 유류할증료 데이터 아카이브",
+    "title": "12월·1월 유류할증료 비교 | 항공사별 월별 추이",
+    "h1": "12월·1월 유류할증료 비교",
     "summary": "KE·OZ·BX·LJ·ZE·TW·7C는 12월 유류할증료 인하를 공시했습니다. RS·YP의 12월 국제선 여객 금액은 이번 확인에서 검증하지 못했습니다. YP는 12월 공지 제목만 확인했습니다.",
     "period": "대한항공·에어부산·진에어·이스타항공·TW는 12월 1~31일, 아시아나는 1~16일 발권 기준입니다. 한국 출발 편도이며 BX·LJ·ZE 원문은 USD, TW는 KRW입니다. 아시아나 17일 이후 금액은 별도 확인이 필요합니다. 제주항공(7C): 12월 1~31일 발권 · 한국 출발 1인 편도 · USD",
-    "answerTitle": "12월 공시 금액은 11월보다 어떻게 달라지나요?",
-    "answerBody": "확인된 7개사 12월 금액은 11월보다 낮습니다. 같은 항공사·노선군·원통화끼리 비교합니다. 진에어는 4개 구간만 공시되어 전체 평균 증감률을 표시하지 않습니다. TW의 4,000~4,999마일 구간은 공시 금액이 없습니다.",
-    "note": "최근 4개월은 9월·10월·11월·12월입니다. 전체를 선택하면 4월부터 표시합니다. 과거 월을 선택하면 해당 월과 직전 월을 비교합니다. 환산액은 사이트 비교용 환율 기준입니다.",
+    "answerTitle": "1월 발권 시 얼마나 달라지나요?",
+    "answerBody": "항공사를 고르면 구간별로 두 달의 공시 금액이 표시됩니다. 같은 노선의 정확한 차액은 계산기에서 확인하세요.",
+    "note": "최근 4개월은 2026년 10월부터 2027년 1월까지입니다. 전체를 선택하면 2026년 4월부터 표시합니다.",
     "pending": "12월 공시 미확인",
     "dec": "2026년 12월",
     "thDec": "12월",
@@ -208,13 +214,13 @@
     "jejuPeriod": "12월 1~31일 발권 · 한국 출발 1인 편도 · USD"
   },
   "en": {
-    "title": "Fuel Surcharge Archive | April–December 2026 by Airline",
-    "h1": "April–December 2026 International Fuel Surcharge Archive",
+    "title": "December vs January fuel surcharges by airline",
+    "h1": "December vs January fuel surcharges by airline",
     "summary": "KE, OZ, BX, LJ, ZE, TW and 7C have announced lower December surcharges. December passenger amounts for RS and YP remain unverified. Only the December notice title was accessible for YP.",
     "period": "Korean Air, Air Busan, Jin Air, Eastar Jet and TW: tickets issued December 1–31; Asiana: December 1–16. One-way from Korea; BX/LJ/ZE publish in USD and TW in KRW. Check Asiana rates from December 17 separately. Jeju Air (7C): Tickets issued December 1–31 · one person, one way from Korea · USD",
-    "answerTitle": "How do December notices compare with November?",
-    "answerBody": "Verified December amounts for seven airlines are lower than November. Compare matching airline, route group and original currency. Jin Air publishes only four bands, so its overall average change is not shown. TW has no published amount for the 4,000–4,999-mile band.",
-    "note": "Latest four months: September, October, November and December. All shows April onward. Selecting a past month compares it with its preceding month. Conversions use site comparison rates.",
+    "answerTitle": "How much does the surcharge change in January?",
+    "answerBody": "Select an airline to compare both months by band. Use the calculator for the difference on a specific route.",
+    "note": "The latest four months cover October 2026 to January 2027. All starts in April 2026.",
     "pending": "December notice unverified",
     "dec": "December 2026",
     "thDec": "December",
@@ -229,13 +235,13 @@
     "jejuPeriod": "Tickets issued December 1–31 · one person, one way from Korea · USD"
   },
   "ja": {
-    "title": "燃油サーチャージアーカイブ | 2026年4月～12月",
-    "h1": "2026年4月～12月 国際線燃油サーチャージアーカイブ",
+    "title": "12月と1月の燃油サーチャージ比較 | 航空会社別推移",
+    "h1": "12月と1月の燃油サーチャージ比較",
     "summary": "KE・OZ・BX・LJ・ZE・TW・7Cは12月の燃油サーチャージ引き下げを公示しました。 RS・YPの12月国際線旅客金額は未確認です。YPは12月公示の見出しのみ確認しました。",
     "period": "大韓航空・エアプサン・ジンエアー・イースター航空・TWは12月1～31日、アシアナ航空は1～16日発券分。韓国発片道でBX・LJ・ZEはUSD、TWはKRWです。アシアナの17日以降は別途確認が必要です。 チェジュ航空（7C）: 12月1～31日発券・韓国発1人片道・USD",
-    "answerTitle": "12月の公示金額は11月よりどう変わりますか？",
-    "answerBody": "確認済み7社の12月額は11月より低下。同じ航空会社・路線区分・公示通貨で比較します。ジンエアーは4区分のみ公示のため全体平均の増減率は表示しません。TWの4,000～4,999マイル区分には公示金額がありません。",
-    "note": "直近4か月は9・10・11・12月。全てで4月から表示。過去の月を選ぶと直前月と比較します。換算額はサイト比較用レートです。",
+    "answerTitle": "1月発券分はどれくらい変わりますか？",
+    "answerBody": "航空会社を選ぶと区間ごとに両月の公示額を比較できます。路線ごとの差額は計算機で確認してください。",
+    "note": "直近4か月は2026年10月から2027年1月までです。全期間では2026年4月から表示します。",
     "pending": "12月公示未確認",
     "dec": "2026年12月",
     "thDec": "12月",
@@ -250,13 +256,13 @@
     "jejuPeriod": "12月1～31日発券・韓国発1人片道・USD"
   },
   "zh": {
-    "title": "燃油附加费档案 | 2026年4月至12月",
-    "h1": "2026年4月至12月国际线燃油附加费档案",
+    "title": "12月与1月燃油附加费对比 | 各航司月度趋势",
+    "h1": "12月与1月燃油附加费对比",
     "summary": "KE、OZ、BX、LJ、ZE、TW及7C已公告下调12月燃油附加费。 RS、YP的12月国际客运金额尚未核实；YP仅确认了12月公告标题。",
     "period": "大韩、釜山、真航空、易斯达及TW为12月1日至31日出票，韩亚为1日至16日。均为韩国出发单程；BX、LJ、ZE以USD公告，TW以KRW公告。韩亚17日起金额须另行核实。 济州航空（7C）: 12月1日至31日出票·韩国出发每人单程·USD",
-    "answerTitle": "12月公告金额比11月如何变化？",
-    "answerBody": "已核实7家航司12月金额低于11月。按相同航司、航线组及原币种比较。真航空仅公布4个区间，因此不显示整体平均变化率。TW的4,000至4,999英里区间没有公告金额。",
-    "note": "最近4个月为9、10、11、12月；全部显示4月起档案。选择历史月份时与其上月比较。换算金额使用网站比较汇率。",
+    "answerTitle": "1月出票的附加费有何变化？",
+    "answerBody": "选择航司可按区间对比两个月的公告金额。请用计算器查询具体航线的差额。",
+    "note": "最近四个月为2026年10月至2027年1月。全部数据从2026年4月开始。",
     "pending": "12月公告尚未核实",
     "dec": "2026年12月",
     "thDec": "12月",
@@ -271,13 +277,13 @@
     "jejuPeriod": "12月1日至31日出票·韩国出发每人单程·USD"
   },
   "fr": {
-    "title": "Archives des surtaxes | avril–décembre 2026",
-    "h1": "Archives des surtaxes internationales avril–décembre 2026",
+    "title": "Surtaxes de décembre et janvier par compagnie",
+    "h1": "Surtaxes de décembre et janvier par compagnie",
     "summary": "KE, OZ, BX, LJ, ZE, TW et 7C ont annoncé une baisse des surcharges de décembre. Les montants passagers de décembre pour RS et YP restent non vérifiés. Seul le titre de l’avis YP était accessible.",
     "period": "Émission du 1er au 31 décembre pour Korean Air, Air Busan, Jin Air, Eastar Jet et TW ; du 1er au 16 pour Asiana. Aller simple depuis la Corée ; BX/LJ/ZE publient en USD et TW en KRW. Vérifier séparément Asiana dès le 17. Jeju Air (7C): Émission du 1er au 31 décembre · une personne, aller simple de Corée · USD",
-    "answerTitle": "Comment décembre évolue-t-il par rapport à novembre ?",
-    "answerBody": "Les montants vérifiés des sept compagnies baissent en décembre. Comparer la même compagnie, le même groupe de lignes et la devise d’origine. Jin Air ne publie que quatre tranches : la variation moyenne globale reste non affichée. TW ne publie aucun montant pour la tranche de 4 000 à 4 999 miles.",
-    "note": "Quatre derniers mois : septembre, octobre, novembre, décembre. Tout affiche depuis avril. Un mois historique est comparé au précédent. Les conversions utilisent les taux comparatifs du site.",
+    "answerTitle": "Quel est l’écart pour une émission en janvier ?",
+    "answerBody": "Choisissez une compagnie pour comparer les deux mois par tranche. Le calculateur indique l’écart sur un trajet précis.",
+    "note": "Les quatre derniers mois couvrent octobre 2026 à janvier 2027. La série complète commence en avril 2026.",
     "pending": "Avis de décembre non vérifié",
     "dec": "Décembre 2026",
     "thDec": "Décembre",
@@ -292,13 +298,13 @@
     "jejuPeriod": "Émission du 1er au 31 décembre · une personne, aller simple de Corée · USD"
   },
   "de": {
-    "title": "Kerosinzuschlag-Archiv | April–Dezember 2026",
-    "h1": "Internationales Kerosinzuschlag-Archiv April–Dezember 2026",
+    "title": "Kerosinzuschläge im Dezember und Januar nach Fluggesellschaft",
+    "h1": "Kerosinzuschläge im Dezember und Januar nach Fluggesellschaft",
     "summary": "KE, OZ, BX, LJ, ZE, TW und 7C haben niedrigere Dezember-Zuschläge veröffentlicht. Die Dezember-Passagierbeträge für RS und YP bleiben ungeprüft. Bei YP war nur der Titel der Dezember-Mitteilung zugänglich.",
     "period": "Ausstellung vom 1.–31. Dezember für Korean Air, Air Busan, Jin Air, Eastar Jet und TW; vom 1.–16. für Asiana. Einfach ab Korea; BX/LJ/ZE veröffentlichen in USD, TW in KRW. Asiana ab dem 17. gesondert prüfen. Jeju Air (7C): Ausstellung 1.–31. Dezember · eine Person, einfach ab Korea · USD",
-    "answerTitle": "Wie verändert sich Dezember gegenüber November?",
-    "answerBody": "Die geprüften Dezemberbeträge der sieben Airlines sind niedriger als im November. Gleiche Airline, Streckengruppe und Originalwährung vergleichen. Jin Air veröffentlicht nur vier Gruppen; eine Änderung des Gesamtdurchschnitts wird deshalb nicht angezeigt. TW veröffentlicht keinen Betrag für die Gruppe von 4.000 bis 4.999 Meilen.",
-    "note": "Letzte vier Monate: September, Oktober, November, Dezember. Alle zeigt ab April. Historische Monate werden mit dem jeweiligen Vormonat verglichen. Umrechnungen nutzen Vergleichskurse der Website.",
+    "answerTitle": "Wie hoch ist der Unterschied im Januar?",
+    "answerBody": "Wählen Sie eine Fluggesellschaft für den Vergleich nach Tarifstufe. Der Rechner zeigt die Differenz für eine bestimmte Strecke.",
+    "note": "Die letzten vier Monate reichen von Oktober 2026 bis Januar 2027. Alle Daten ab April 2026 sind unter „Alle“ verfügbar.",
     "pending": "Dezember-Mitteilung ungeprüft",
     "dec": "Dezember 2026",
     "thDec": "Dezember",
@@ -329,7 +335,7 @@
     rsAirline.decemberTicketingStart=rs.notice.ticketingStart;
     rsAirline.decemberTicketingEnd=rs.notice.ticketingEnd;
   }
-  if(rs)Object.keys(decemberCopy).forEach(function(l){var d=decemberCopy[l],a=rs.copy[l];d.summary=a.all;d.answerBody=a.all+' '+a.note;d.rsPeriod=a.title+' · '+a.scope;d.period+=' '+d.rsPeriod;});
+  if(rs)Object.keys(decemberCopy).forEach(function(l){var d=decemberCopy[l],a=rs.copy[l];d.summary=a.all;d.rsPeriod=a.title+' · '+a.scope;d.period+=' '+d.rsPeriod;});
   var graphLabels={
     ko:['공시 구간 없음','환산 기준 없음','금액 없음','유류할증료 전망','사이트 비교용 참고환율','실시간 시장환율·항공사 산정평균·실제 결제환율이 아닙니다.'],
     en:['No published band','Conversion rate unavailable','No amount','Fuel surcharge outlook','Site comparison reference rate','Not live market FX, an airline calculation average or a payment rate.'],
@@ -345,14 +351,14 @@
     'graph.chartNote':p.note,'graph.tableNote':p.table,'graph.faq.a1':p.faq1,'graph.faq.q2':p.faqQ,'graph.faq.a2':p.faqA,'graph.related.may':p.related,
     'graph.filter.nov':p.nov,'graph.th.nov':p.thNov,'graph.pending.nov':p.pending,'graph.notice.oct':p.octNotice,'graph.notice.nov':p.novNotice,
     'graph.filter.jan':janLabels[lang][0],'graph.th.jan':janLabels[lang][0],'graph.pending.jan':janLabels[lang][1],
-    'graph.period.jan':janLabels[lang][2],'graph.jan.note':janLabels[lang][3],
+    'graph.period.jan':janLabels[lang][2],'graph.jan.note':janLabels[lang][3],'graph.filter.decJan':janLabels[lang][4],
     'graph.filter.dec':decemberCopy[lang].dec,'graph.th.dec':decemberCopy[lang].thDec,'graph.pending.dec':decemberCopy[lang].pending,
     'graph.notice.dec':decemberCopy[lang].decNotice,'graph.change.template':decemberCopy[lang].compare,
     'graph.period.dec.RS':decemberCopy[lang].rsPeriod,'graph.period.dec.KE':decemberCopy[lang].kePeriod,'graph.period.dec.OZ':decemberCopy[lang].ozPeriod,'graph.period.dec.BX':decemberCopy[lang].bxPeriod,'graph.period.dec.LJ':decemberCopy[lang].ljPeriod,'graph.period.dec.ZE':decemberCopy[lang].zePeriod,'graph.period.dec.TW':decemberCopy[lang].twPeriod,'graph.period.dec.7C':decemberCopy[lang].jejuPeriod,
     'graph.period.dec.YP':yp?yp.copy[lang].yp+' · USD. '+yp.copy[lang].basis:'',
     'graph.noBand':graphLabels[lang][0],'graph.rateUnavailable':graphLabels[lang][1],'graph.noData':graphLabels[lang][2],
     'graph.related.june':graphLabels[lang][3]
-  };if(lang==='zh')values['airline.YP']='Air Premia (YP)';
+  };values['airline.TW']=lang==='ko'?'트리니티항공':'Trinity Airways';if(lang==='zh')values['airline.YP']='Air Premia (YP)';
   Object.assign(GRAPH_I18N[lang],values);Object.assign(window.I18N[lang],values);});}
   function syncPeriodCopy(){
     var missing={ko:'11월 금액 없음',en:'No November amount',ja:'11月金額なし',zh:'无11月金额',fr:'Aucun montant pour novembre',de:'Kein November-Betrag'};
@@ -362,9 +368,9 @@
       var rateNote=typeof rate==='number'&&Number.isFinite(rate)&&rate>0?' '+graphLabels[lang][4]+': 1 USD = '+(1/rate).toLocaleString('en-US',{maximumFractionDigits:2})+' KRW. '+graphLabels[lang][5]:'';
       if(copy)Object.assign(p,{desc:copy.summary,sub:copy.short,notice:copy.summary,intro:copy.period,card1Body:t[5],note:t[5]+rateNote,table:copy.period+' '+t[4],faq1:copy.summary,pending:missing[lang]});
       var d=decemberCopy[lang];
-      Object.assign(p,{title:d.title,h1:d.h1,desc:d.summary+' '+d.period,sub:d.summary,notice:d.summary,intro:d.period,
+      Object.assign(p,{title:d.title,h1:d.h1,desc:window.I18N[lang]['graph.interface.intro']+' '+janLabels[lang][3]+' '+d.summary,sub:d.summary,notice:d.summary,intro:d.period,
         answerTitle:d.answerTitle,answerBody:d.answerBody,card1:d.h1,card1Body:d.note,card2:d.answerTitle,card2Body:d.answerBody,
-        note:d.note+rateNote,table:d.period+' '+d.answerBody,faq1:d.summary+' '+d.period,faqQ:d.answerTitle,faqA:d.answerBody,
+        note:d.note+rateNote,table:d.period+' '+d.answerBody,faq1:janLabels[lang][3]+' '+d.summary+' '+d.period,faqQ:d.answerTitle,faqA:d.answerBody,
         related:d.answerTitle,change:d.compare.replace('{previous}',novemberCopy[lang][8]).replace('{current}',d.thDec)});
     });
     installCopy();
@@ -388,6 +394,6 @@
     document.querySelectorAll('script[type="application/ld+json"]').forEach(function(el){try{var d=JSON.parse(el.textContent);function update(x){if(!x||typeof x!=='object')return;if(x['@type']==='WebPage'){x.name=p.title;x.description=p.desc;x.dateModified=stamp;x.inLanguage=l;}if(x['@type']==='FAQPage'){x.mainEntity=[{'@type':'Question',name:p.h1+'?',acceptedAnswer:{'@type':'Answer',text:p.faq1}},{'@type':'Question',name:p.faqQ,acceptedAnswer:{'@type':'Answer',text:p.faqA}}];x.dateModified=stamp;x.inLanguage=l;}if(Array.isArray(x['@graph']))x['@graph'].forEach(update);}update(d);el.textContent=JSON.stringify(d);}catch(e){}});
   };
   window.addEventListener('aero:notice-period-change',function(){renderPage();});
-  filterState.month='recent4';
+  filterState.month='jan';
   renderPage();
 })();

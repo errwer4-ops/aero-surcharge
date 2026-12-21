@@ -182,6 +182,10 @@
       var confirmedCount=announced&&window.AeroSourceTrust?window.AeroSourceTrust.summarize(announced.notices,announced.month).verifiedCount:0;
       if(state&&announced&&announced.month===market.forecastTargetMonth&&announced.month===state.nextMonth&&confirmedCount>0)c.quick2d=({"ko":"{count}개사 12월 공시 확인 · 발권 판단 보기","en":"December notices verified for {count} airlines · booking guide","ja":"{count}社の12月公示を確認・購入判断ガイド","zh":"已核实{count}家航司12月公告·出票参考","fr":"Avis de décembre vérifiés pour {count} compagnies · guide de réservation","de":"Dezembermitteilungen von {count} Airlines geprüft · Buchungsratgeber"})[lang].replace('{count}',confirmedCount);
       if(hasNextForecast&&market.forecastTargetMonth==='2027-01')c.quick2d=({ko:'1월 단계·금액 미확정 · 발권 판단 보기',en:'January stages and amounts unconfirmed · booking guide',ja:'1月の段階・金額は未確定 · 購入判断',zh:'1月档位与金额未确定 · 出票参考',fr:'Barèmes et montants de janvier non confirmés',de:'Januar-Stufen und Beträge unbestätigt'})[lang];
+      if(state&&state.nextMonth==='2027-01'&&window.AeroSourceTrust&&window.AeroSourceTrust.getNotice('KE','2027-01')){
+        c.s3='2026.12 → 2027.01';
+        c.quick2d=({ko:'1월 공시 확인 항공사와 발권월별 차이',en:'January notices and ticketing month differences',ja:'1月の公示と発券月別の差額',zh:'1月公告及出票月差额',fr:'Avis de janvier et écarts selon le mois d’émission',de:'Januar-Mitteilungen und Monatsvergleich'})[lang];
+      }
       // Keep the relation available to renderers without rewriting stored data.
       c.noticeRelation=state&&state.relation||'archive';
     });

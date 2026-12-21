@@ -4681,12 +4681,12 @@ window.krwRefHtml = function(amount, currency, mult) {
 /* ─── 공항 데이터 ─── */
 var AIRPORT_GROUPS = [
   { key:'index.region.korea',    codes:['ICN','GMP','PUS','CJU','CJJ','TAE'] },
-  { key:'index.region.japan',    codes:['NRT','HND','KIX','FUK','CTS','OKA','NGO','KMJ','NGS','OIT','HIJ','KOJ','MYJ','HKD','FSZ','TAK','AKJ','KKJ','KMI','SDJ','UKB'] },
-  { key:'index.region.china',    codes:['PVG','PEK','CAN','CTU','XIY','CGO','CKG','YNJ','DYG','SHA','TAO','WEH','YNT','NTG','HRB','KWL','SYX','SHE','DLC','TSN','HGH','NKG','SZX','XMN','CSX','CGQ','HAK','YNZ'] },
-  { key:'index.region.taiwan',   codes:['TPE','KHH','RMQ','TXG'] },
-  { key:'index.region.seasia',   codes:['HKG','SIN','BKK','MNL','KUL','SGN','HAN','DAD','DPS','CGK','RGN','CNX','HKT','NHA','MFM','PNH','REP','VTE','ULN','UBN','GUM','SPN','PQC','DLI','BTH','HPH'] },
+  { key:'index.region.japan',    codes:['NRT','HND','KIX','FUK','CTS','OKA','NGO','KMJ','NGS','OIT','HIJ','KOJ','MYJ','HKD','FSZ','TAK','AKJ','KKJ','KMI','SDJ','UKB','HSG','YGJ','SHI','ISG','TKS'] },
+  { key:'index.region.china',    codes:['PVG','PEK','CAN','CTU','XIY','CGO','CKG','YNJ','DYG','SHA','TAO','WEH','YNT','NTG','HRB','KWL','SYX','SHE','DLC','TSN','HGH','NKG','SZX','XMN','CSX','CGQ','HAK','YNZ','TFU','TNA','PKX','LYI','WNZ','WUH','YIH','HET'] },
+  { key:'index.region.taiwan',   codes:['TPE','KHH','RMQ','TXG','TSA'] },
+  { key:'index.region.seasia',   codes:['HKG','SIN','BKK','MNL','KUL','SGN','HAN','DAD','DPS','CGK','RGN','CNX','HKT','NHA','MFM','PNH','REP','VTE','ULN','UBN','GUM','SPN','PQC','DLI','BTH','HPH','DMK','SAI','MDC'] },
   { key:'index.region.seasia2',  codes:['CEB','TAG','CRK','DVO','ILO','MNL','BKI','KCH','PEN','KLO','CXR','PPS'] },
-  { key:'index.region.swasia',   codes:['DEL','BOM','CMB','KTM','DAC','MLE','TBS','ALA','FRU','TSE','TAS','SVO','VVO'] },
+  { key:'index.region.swasia',   codes:['DEL','BOM','CMB','KTM','DAC','MLE','TBS','ALA','FRU','TSE','TAS','SVO','VVO','BSZ'] },
   { key:'index.region.usa',     codes:['LAX','JFK','EWR','SFO','SEA','HNL','IAD','BOS','ORD','ATL','DFW','LAS','BIS'] },
   { key:'index.region.canada',  codes:['YVR','YYZ'] },
   { key:'index.region.australia', codes:['SYD','MEL','BNE'] },
@@ -8357,6 +8357,31 @@ function matchRegionCodes(ql){
 }
 
 /* ─── 공항 검색 자동완성용 items 반환 ─── */
+// Airport codes appearing in the January 2027 route notices (OurAirports).
+[["HSG","사가","Saga","佐賀","佐贺"],
+ ["YGJ","요나고","Yonago","米子","米子"],
+ ["SHI","미야코지마 시모지시마","Miyakojima Shimojishima","宮古島 下地島","宫古岛 下地岛"],
+ ["ISG","이시가키","Ishigaki","石垣","石垣"],
+ ["TKS","도쿠시마","Tokushima","徳島","德岛"],
+ ["TFU","청두 톈푸","Chengdu Tianfu","成都天府","成都天府"],
+ ["TNA","지난 야오창","Jinan Yaoqiang","済南遥墻","济南遥墙"],
+ ["PKX","베이징 다싱","Beijing Daxing","北京大興","北京大兴","Pékin Daxing","Peking Daxing"],
+ ["LYI","린이","Linyi","臨沂","临沂"],
+ ["WNZ","원저우","Wenzhou","温州","温州"],
+ ["WUH","우한","Wuhan","武漢","武汉"],
+ ["YIH","이창","Yichang","宜昌","宜昌"],
+ ["HET","후허하오터","Hohhot","フフホト","呼和浩特"],
+ ["TSA","타이베이 쑹산","Taipei Songshan","台北松山","台北松山","Taipei Songshan","Taipeh Songshan"],
+ ["DMK","방콕 돈므앙","Bangkok Don Mueang","バンコク ドンムアン","曼谷廊曼"],
+ ["SAI","시엠립 앙코르","Siem Reap Angkor","シェムリアップ アンコール","暹粒吴哥"],
+ ["MDC","마나도","Manado","マナド","万鸦老"],
+ ["BSZ","비슈케크 마나스","Bishkek Manas","ビシュケク マナス","比什凯克玛纳斯","Bichkek Manas","Bischkek Manas"]].forEach(function(row){
+  var code=row[0];
+  ['ko','en','ja','zh','fr','de'].forEach(function(lang,index){
+    window.I18N[lang]['airport.'+code]=row[index+1]||row[2];
+  });
+  AIRPORT_ALIASES[code]=[row[2]];
+});
 window.getAirportSearchItems = function(){
   var items = [];
   AIRPORT_GROUPS.forEach(function(grp){

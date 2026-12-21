@@ -94,6 +94,10 @@ async function main(){
       events=await p.evaluate(()=>dataLayer.filter(x=>x[0]==='event').map(x=>[x[1],x[2]]));
       assert.equal(events.filter(x=>x[0]==='route_search').length,1);
       assert.equal(events.filter(x=>x[0]==='route_result_view').length,1);
+      assert.equal(await p.locator('#monthResult tr[data-comparable="true"]').count(),5);
+      assert.match(await p.locator('#monthResult [data-code="KE"]').innerText(),/22,900/);
+      assert.equal(await p.locator('#routeArchive').getAttribute('open'),null);
+      await p.locator('#routeArchive > summary').click();
       const ke=p.locator('#cardsGrid .al-card').filter({has:p.locator('.card-code',{hasText:/^KE$/})});
       assert.match(await ke.locator('.route-summary-metric-primary').innerText(),/KRW 76,000/,'selected route amount is visible first');
       assert.match(await ke.locator('.route-summary-change').innerText(),/10,200/,'selected route difference is preserved');
@@ -109,6 +113,7 @@ async function main(){
       assert.equal(await p.locator('#resultBadge').innerText(),'ICN → FUK');
       await p.locator('#originAirportInput').fill('PUS');await p.locator('#destAirportInput').fill('NRT');
       await p.locator('#searchBtn').click();await p.waitForTimeout(100);
+      await p.locator('#routeArchive > summary').click();
       const bxCard=p.locator('#cardsGrid .al-card').filter({has:p.locator('a[href*="noticeDetail?id=4407"]')});
       await bxCard.locator('.route-details > summary').click();
       const bxRow=bxCard.locator('tr.highlighted');

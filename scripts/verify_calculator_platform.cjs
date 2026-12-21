@@ -15,9 +15,14 @@ async function main(){
     await page.goto(base+'/fuel-surcharge-calculator.html');await page.waitForFunction(()=>window.AeroCalculatorPlatform && window.SAVING_INDEX_ROUTE_MAP && document.querySelector('#savingTableWrap tbody'));
     await page.waitForTimeout(4300);
     async function route(origin,destination){await page.locator('#savingOriginInput').fill(origin);await page.locator('#savingOriginInput').press('Enter');await page.locator('#savingDestinationInput').fill(destination);await page.locator('#savingDestinationInput').press('Enter');}
-    assert.equal(await page.locator('#savingBaseMonth').inputValue(),'2026-11','fresh visit starts from the current November notice');
-    assert.equal(await page.locator('#savingTargetMonth').inputValue(),'2026-12','fresh visit compares the announced December notice');
+    assert.equal(await page.locator('#savingBaseMonth').inputValue(),'2026-12','fresh visit starts from December');
+    assert.equal(await page.locator('#savingTargetMonth').inputValue(),'2027-01','fresh visit compares January');
     await route('ICN','NRT');await page.selectOption('#savingAirlineFilter','all');
+    assert.match(await page.locator('tr[data-airline="KE"]').innerText(),/22,900/);
+    assert.equal(await page.locator('#compareDecJan').isVisible(),false);
+    await page.locator('#savingBaseMonth').fill('2026-11');
+    await page.locator('#savingTargetMonth').fill('2026-12');
+    assert(await page.locator('#compareDecJan').isVisible());
     const december=await page.evaluate(()=>{
       const context=AeroCalculatorBridge.contextFor('ICN','NRT');
       return AeroCalculatorPlatform.getRows(context,{airline:'all',baseMonth:'2026-11',targetMonth:'2026-12'}).map(r=>({code:r.code,base:r.base,target:r.target,comparison:r.comparison}));
@@ -107,7 +112,23 @@ async function main(){
     }
     await checkChangedFeed(false);await checkChangedFeed(true);
     const home=await context.newPage();await home.goto(base+'/index.html');await home.waitForFunction(()=>window.OFFICIAL_ROUTE_MAP && OFFICIAL_ROUTE_MAP.BX['PUS-UBN'] && document.getElementById('destSelect').querySelector('option[value="UBN"]'));
+    const comparisons=await home.evaluate(()=>['KE','LJ','ZE','RS','TW'].flatMap(code=>
+      AeroSourceTrust.getNotice(code,'2027-01').routesByGroup.flat().map(pair=>{
+        const [dep,arr]=pair.split('-');
+        if(!document.querySelector('#destSelect option[value="'+arr+'"]'))throw Error('missing destination '+arr);
+        const row=renderHomeMonthComparison({dep,arr}).find(r=>r.code===code);
+        return {code,pair,dec:row.base?.amount,jan:row.next.amount,diff:row.diff.difference};
+      })));
+    const calculator=await page.evaluate(rows=>rows.map(({code,pair})=>{
+      const [dep,arr]=pair.split('-');
+      const row=AeroCalculatorPlatform.getRows(AeroCalculatorBridge.contextFor(dep,arr),{baseMonth:'2026-12',targetMonth:'2027-01',airline:code})[0];
+      return {code,pair,dec:row.base?.amount,jan:row.target.amount,diff:row.comparison.difference};
+    }),comparisons);
+    assert.deepEqual(calculator,comparisons,'home and calculator agree on every January route, including missing baselines');
+    assert.equal(comparisons.length,283);
+    assert.equal(comparisons.filter(x=>x.diff!==undefined).length,269);
     await home.locator('#originAirportInput').fill('PUS');await home.locator('#destAirportInput').fill('UBN');await home.locator('#searchBtn').click();
+    await home.locator('#routeArchive > summary').click();
     const homeBx=home.locator('#cardsGrid .al-card').filter({has:home.locator('a[href*="noticeDetail?id=4407"]')});
     assert.equal(await homeBx.locator('.route-details').getAttribute('open'),null,'full charging bands start collapsed');
     assert((await homeBx.locator('.route-summary-metric-primary').innerText()).includes('USD 90'),'selected route amount remains visible');

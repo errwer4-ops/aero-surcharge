@@ -231,7 +231,11 @@ async function verifyDecemberTooltip(page,x,label){
     assert.equal(await page.locator('#graphDataDetails').getAttribute('open'),null,'detailed data starts collapsed');
     report.currencySelectorOptions=await page.locator('#navCurr option').evaluateAll(options=>options.map(option=>option.value));
     assert.deepEqual([...report.currencySelectorOptions].sort(),[...currencies].sort(),'nine real currency options');
-    assert.deepEqual(initial.monthKeys,['sep','oct','nov','dec']);verifyNovember(initial,'initial recent four');verifyDecember(initial,'initial December');
+    assert.deepEqual(initial.monthKeys,['dec','jan']);
+    assert.deepEqual(initial.points.filter(p=>p.month==='jan').map(p=>p.code).sort(),['KE','LJ','RS','TW','ZE']);
+    verifyDecember(initial,'initial December');
+    await page.selectOption('#filterMonth','recent4');
+    verifyNovember(await capture(page),'recent four');
     for(const lang of langs){
       await page.selectOption('#navLang',lang);
       await page.selectOption('#filterMonth','nov');
@@ -258,7 +262,7 @@ async function verifyDecemberTooltip(page,x,label){
       assert.equal(await page.locator('#graphTooltip').isVisible(),false,'old tooltip hidden after '+selector+' change');
     }
     await page.selectOption('#navLang','ko');await page.selectOption('#navCurr','USD');await page.selectOption('#filterAirline','YP');
-    for(const [filter,months] of [['recent4',['sep','oct','nov','dec']],['all',['apr','may','june','july','aug','sep','oct','nov','dec']],['nov',['nov']]]){
+    for(const [filter,months] of [['recent4',['oct','nov','dec','jan']],['all',['apr','may','june','july','aug','sep','oct','nov','dec','jan']],['nov',['nov']]]){
       await page.selectOption('#filterMonth',filter);const x=await capture(page);assert.deepEqual(x.monthKeys,months);verifyNovember(x,'YP filter '+filter);
     }
     await page.selectOption('#filterView','change');
@@ -295,7 +299,7 @@ async function verifyDecemberTooltip(page,x,label){
     await page.setViewportSize({width:320,height:844});
     await page.selectOption('#navCurr','KRW');await page.selectOption('#filterAirline','all');await page.selectOption('#filterMonth','all');
     const narrow=await capture(page);verifyNovember(narrow,'320px all airlines/all months');
-    assert.deepEqual(narrow.monthKeys,['apr','may','june','july','aug','sep','oct','nov','dec'],'narrow chart keeps all nine months');
+    assert.deepEqual(narrow.monthKeys,['apr','may','june','july','aug','sep','oct','nov','dec','jan'],'narrow chart keeps all ten months');
     const ordered=narrow.points.slice().sort((a,b)=>a.x-b.x);
     ordered.forEach((point,i)=>{
       assert(point.x>=0&&point.x+point.w<=narrow.canvas.internalWidth,'narrow bar stays within the canvas');
@@ -330,6 +334,7 @@ async function verifyDecemberTooltip(page,x,label){
     const decemberBefore=await capture(page);verifyDecember(decemberBefore,'December before delay');
     await page.waitForTimeout(12000);const decemberAfter=await capture(page);verifyDecember(decemberAfter,'December after 12 seconds');assert.deepEqual(decemberAfter.airlines,decemberBefore.airlines,'December arrays remain stable');assert.deepEqual(decemberAfter.table,decemberBefore.table,'December table remains stable');
     await page.selectOption('#filterView','change');
+    await page.selectOption('#filterMonth','dec');
     const decemberChanges=await capture(page);assert.deepEqual(decemberChanges.points.map(p=>p.code).sort(),['7C','BX','KE','OZ','RS','TW','YP','ZE'],'only comparable December aggregate changes drawn; LJ has different band coverage');
     decemberChanges.points.forEach(p=>near(p.value,(average(decemberExpected[p.code].amounts)-average(expected[p.code].values))/average(expected[p.code].values)*100,'December versus November source comparison'));
     await page.selectOption('#filterView','amount');await page.mouse.move(0,0);await page.locator('#graphCanvas').screenshot({path:path.join(out,'december-desktop.png')});

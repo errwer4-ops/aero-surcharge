@@ -122,6 +122,7 @@ async function main() {
     await page.waitForFunction(() => window._searchCtx?.dep === 'ICN' && window._searchCtx?.arr === 'NRT' && document.querySelector('#cardsGrid .al-card'));
     const koreanMeta = (await page.locator('#resultMeta').innerText()).trim();
     assert(koreanMeta.length > 0, 'search metadata is visible');
+    await page.locator('#routeArchive > summary').click();
     await page.locator('#ftabData').click();
 
     await page.evaluate(() => {
