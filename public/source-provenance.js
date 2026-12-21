@@ -973,7 +973,9 @@
       "ICN-TNA",
       "ICN-SHE",
       "TAE-YNJ",
-      "CJJ-YNJ"
+      "CJJ-YNJ",
+      "ICN-PKX",
+      "ICN-LYI"
     ],
     [
       "ICN-NGO",
@@ -1002,7 +1004,9 @@
       "TAE-DYG",
       "TAE-HET",
       "CJU-HKG",
-      "CJU-MFM"
+      "CJU-MFM",
+      "ICN-WNZ",
+      "ICN-WUH"
     ],
     [
       "ICN-HKG",
@@ -1081,6 +1085,11 @@
     "originalSourceSha256": "61f0cd3060de76a4b8f822b598fc84eaf62101b1da375f42820ce86b8c9ddf81",
     "file": "docs/review-evidence/20261119-tw-december.json",
     "pages": null
+  },
+  "routeReview": {
+    "file": "docs/review-evidence/20261221-tw-route-bindings.json",
+    "reviewedAt": "2026-12-21T00:22:59.086Z",
+    "sha256": "5c0d018099752d1baac6a2060ddd5ba158ba67bc87dbfda5b3bc64007a4ed3b9"
   }
 }
 ,
@@ -1524,6 +1533,268 @@
     "file": "docs/review-evidence/20261218-market-sources.json",
     "hashEncoding": "utf8_lf",
     "sha256": "d4c2541eef4132710b4adcb168f05682df24b54c94fc26ecfccd5dfd3f300b32"
+  }
+}
+,
+{
+  "airline": "RS",
+  "month": "2026.12",
+  "status": "source_reconciled",
+  "sourceUrl": "https://flyairseoul.com/CW/ko/noticeContent.do?seq=11283&pageNo=1",
+  "currency": "KRW",
+  "direction": "one_way",
+  "departureCountry": "KR",
+  "publishedAt": "2026-11-17",
+  "effectiveFrom": "2026-12-01",
+  "effectiveTo": "2026-12-31",
+  "sourceVerifiedAt": "2026-12-21T00:08:26.800Z",
+  "bands": [
+    "300~700 mi (exclusive upper)",
+    "700~1,100 mi (exclusive upper)",
+    "1,100~1,500 mi (exclusive upper)",
+    "1,500~1,900 mi (exclusive upper)",
+    "1,900~2,300 mi (exclusive upper)"
+  ],
+  "amounts": [
+    64200,
+    73600,
+    91000,
+    104400,
+    112400
+  ],
+  "routesByGroup": [
+    [
+      "ICN-TAK",
+      "ICN-FUK",
+      "ICN-KIX",
+      "ICN-YGJ"
+    ],
+    [
+      "ICN-NRT"
+    ],
+    [
+      "ICN-DYG"
+    ],
+    [
+      "ICN-DAD"
+    ],
+    [
+      "ICN-CXR",
+      "ICN-GUM"
+    ]
+  ],
+  "evidence": {
+    "id": "RS-2026-12-20261221",
+    "file": "docs/review-evidence/20261221-market-sources.json",
+    "hashEncoding": "utf8_lf",
+    "method": "airline_notice_html_review",
+    "sha256": "df7b69ffe3a4c99c0a5374b3575d2fd7ea244f2700cda7d77175521627fd750a"
+  }
+}
+,
+{
+  "airline": "RS",
+  "month": "2027.01",
+  "status": "source_reconciled",
+  "sourceUrl": "https://flyairseoul.com/CW/ko/noticeContent.do?seq=11363&pageNo=1",
+  "currency": "KRW",
+  "direction": "one_way",
+  "departureCountry": "KR",
+  "publishedAt": "2026-12-16",
+  "effectiveFrom": "2027-01-01",
+  "effectiveTo": "2027-01-31",
+  "sourceVerifiedAt": "2026-12-21T00:08:26.800Z",
+  "bands": [
+    "300~700 mi (exclusive upper)",
+    "700~1,100 mi (exclusive upper)",
+    "1,100~1,500 mi (exclusive upper)",
+    "1,500~1,900 mi (exclusive upper)",
+    "1,900~2,300 mi (exclusive upper)"
+  ],
+  "amounts": [
+    42600,
+    49300,
+    62600,
+    70600,
+    73300
+  ],
+  "routesByGroup": [
+    [
+      "ICN-TAK",
+      "ICN-FUK",
+      "ICN-KIX",
+      "ICN-YGJ"
+    ],
+    [
+      "ICN-NRT"
+    ],
+    [
+      "ICN-DYG"
+    ],
+    [
+      "ICN-DAD"
+    ],
+    [
+      "ICN-CXR",
+      "ICN-GUM"
+    ]
+  ],
+  "evidence": {
+    "id": "RS-2027-01-20261221",
+    "file": "docs/review-evidence/20261221-market-sources.json",
+    "hashEncoding": "utf8_lf",
+    "method": "airline_notice_html_review",
+    "sha256": "df7b69ffe3a4c99c0a5374b3575d2fd7ea244f2700cda7d77175521627fd750a"
+  }
+}
+,
+{
+  "airline": "TW",
+  "month": "2027.01",
+  "status": "source_reconciled",
+  "sourceUrl": "https://www.trinityairways.com/app/customerCenter/notice/retrieve/12763",
+  "currency": "KRW",
+  "direction": "one_way",
+  "departureCountry": "KR",
+  "publishedAt": "2026-12-18",
+  "effectiveFrom": "2027-01-01",
+  "effectiveTo": "2027-01-31",
+  "sourceVerifiedAt": "2026-12-21T00:08:26.800Z",
+  "bands": [
+    "0~599 mi",
+    "600~1,199 mi",
+    "1,200~1,799 mi",
+    "1,800~2,399 mi",
+    "2,400~3,999 mi",
+    "4,000~4,999 mi",
+    "5,000+ mi"
+  ],
+  "amounts": [
+    26700,
+    46600,
+    58600,
+    76000,
+    81300,
+    null,
+    182600
+  ],
+  "routesByGroup": [
+    [
+      "ICN-FUK",
+      "TAE-FUK",
+      "CJJ-FUK",
+      "PUS-FUK",
+      "CJU-FUK",
+      "ICN-HSG",
+      "TAE-HSG",
+      "PUS-HSG",
+      "ICN-OIT",
+      "PUS-OIT",
+      "ICN-KMJ",
+      "TAE-KMJ",
+      "ICN-KIX",
+      "TAE-KIX",
+      "PUS-KIX",
+      "CJU-KIX",
+      "CJJ-KIX",
+      "ICN-KOJ",
+      "CJU-NGO",
+      "ICN-UKB",
+      "ICN-TAO",
+      "ICN-TNA",
+      "ICN-SHE",
+      "TAE-YNJ",
+      "CJJ-YNJ",
+      "ICN-PKX",
+      "ICN-LYI"
+    ],
+    [
+      "ICN-NGO",
+      "ICN-OKA",
+      "TAE-OKA",
+      "ICN-NRT",
+      "TAE-NRT",
+      "CJU-NRT",
+      "PUS-NRT",
+      "PUS-HND",
+      "ICN-CTS",
+      "TAE-CTS",
+      "PUS-CTS",
+      "GMP-TSA",
+      "TAE-TPE",
+      "PUS-TPE",
+      "CJU-TPE",
+      "CJJ-TPE",
+      "ICN-RMQ",
+      "PUS-RMQ",
+      "ICN-KHH",
+      "GMP-KHH",
+      "PUS-KHH",
+      "CJU-KHH",
+      "ICN-WNZ",
+      "ICN-WUH",
+      "TAE-DYG",
+      "CJU-HKG",
+      "CJU-MFM"
+    ],
+    [
+      "ICN-HKG",
+      "TAE-HKG",
+      "PUS-HKG",
+      "ICN-MFM",
+      "ICN-SYX",
+      "ICN-HAK",
+      "ICN-KLO",
+      "ICN-UBN",
+      "TAE-UBN",
+      "CJJ-UBN"
+    ],
+    [
+      "TAE-GUM",
+      "ICN-BKK",
+      "ICN-DMK",
+      "TAE-BKK",
+      "CJJ-BKK",
+      "CJJ-DMK",
+      "ICN-CNX",
+      "TAE-CNX",
+      "PUS-CNX",
+      "ICN-VTE",
+      "TAE-VTE",
+      "PUS-VTE",
+      "ICN-DAD",
+      "TAE-DAD",
+      "PUS-DAD",
+      "CJJ-DAD",
+      "ICN-CXR",
+      "TAE-CXR",
+      "CJJ-CXR",
+      "PUS-CXR",
+      "ICN-PQC",
+      "ICN-SAI"
+    ],
+    [
+      "ICN-SIN",
+      "CJU-SIN",
+      "CJJ-DPS",
+      "ICN-CGK",
+      "ICN-BSZ"
+    ],
+    [],
+    [
+      "ICN-SYD",
+      "ICN-BCN",
+      "ICN-FCO",
+      "ICN-CDG",
+      "ICN-YVR"
+    ]
+  ],
+  "evidence": {
+    "id": "TW-2027-01-20261221",
+    "file": "docs/review-evidence/20261221-market-sources.json",
+    "hashEncoding": "utf8_lf",
+    "method": "airline_notice_html_review",
+    "sha256": "df7b69ffe3a4c99c0a5374b3575d2fd7ea244f2700cda7d77175521627fd750a"
   }
 }
 ]; // REVIEWED_MANIFEST

@@ -1,0 +1,65 @@
+{
+  "airline": "TW",
+  "period": "2026-12",
+  "reviewedAt": "2026-12-21T00:22:59.086Z",
+  "scope": "Airports resolved for routes also listed in January. The original fare table, verification date and earlier route review are retained. No airport inferred for the December Cheongju–Bangkok entry.",
+  "original": "docs/review-evidence/20261119-tw-december.json",
+  "mappings": [
+    {
+      "literal": "인천-다싱",
+      "pair": "ICN-PKX",
+      "group": 1,
+      "code": "PKX"
+    },
+    {
+      "literal": "인천-린이",
+      "pair": "ICN-LYI",
+      "group": 1,
+      "code": "LYI"
+    },
+    {
+      "literal": "인천-원저우",
+      "pair": "ICN-WNZ",
+      "group": 2,
+      "code": "WNZ"
+    },
+    {
+      "literal": "인천-우한",
+      "pair": "ICN-WUH",
+      "group": 2,
+      "code": "WUH"
+    }
+  ],
+  "receipts": [
+    {
+      "id": "TW",
+      "url": "https://www.trinityairways.com/app/customerCenter/notice/retrieve/12752",
+      "receivedAt": "2026-12-21T00:02:36.365Z",
+      "sha256": "6e24e60ec905c9eca9f25a0a1cecdd85595d07929c15119edee4d629a0ef59fa"
+    },
+    {
+      "id": "WNZ",
+      "url": "https://ourairports.com/airports/ZSWZ/",
+      "receivedAt": "2026-12-21T00:22:13.896Z",
+      "sha256": "337ad15ae7038ecf8e5bf1d6eb6a6648a0546fe69d4fe0ff6cc923e74118640a"
+    },
+    {
+      "id": "LYI",
+      "url": "https://ourairports.com/airports/ZSLY/",
+      "receivedAt": "2026-12-21T00:22:13.918Z",
+      "sha256": "821cc07cd7a33493dc66fa0f48ec5cbfe4dd303660393585749b26e4b94e1717"
+    },
+    {
+      "id": "PKX",
+      "url": "https://ourairports.com/airports/ZBAD/",
+      "receivedAt": "2026-12-21T00:22:13.928Z",
+      "sha256": "278e951c9445ab318fbf5d07c6fec09e68b038a8c29ce5642c912201ae9aefb5"
+    },
+    {
+      "id": "WUH",
+      "url": "https://ourairports.com/airports/ZHHH/",
+      "receivedAt": "2026-12-21T00:22:14.047Z",
+      "sha256": "85ab5938fa801edd78128346bd539d6e4dbcb77f0d88505318c25573600424b4"
+    }
+  ]
+}

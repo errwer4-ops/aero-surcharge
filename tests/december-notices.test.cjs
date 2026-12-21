@@ -21,7 +21,7 @@ test('TW December source preserves six prices, a seventh unpriced group and time
   assert.equal(tw.verifiedAt, '2026-11-19T06:50:02.498Z');
   assert(Date.parse(tw.collectedAt) > Date.parse('2026-11-19T09:00:00+09:00'));
   assert.equal(tw.infantExemption, 'under_2_without_seat'); assert.equal(tw.officialStage, null);
-  assert.deepEqual(tw.routesByGroup.map(r=>r.length),[25,27,18,27,7,0,7]);
+  assert.deepEqual(tw.routesByGroup.map(r=>r.length),[27,29,18,27,7,0,7]);
   assert.deepEqual(tw.routesByGroup[5], [], 'the original sixth group has neither price nor routes');
   for (const [origin,destination,index,amount] of [
     ['ICN','KIX',0,40100], ['CJU','NGO',0,40100], ['ICN','NGO',1,69600],
@@ -56,7 +56,20 @@ test('TW independent receipt binds source prices, literal Korean routes and retr
   assert.equal(receipt.reviewedAt,'2026-11-19T06:50:02.498Z'); assert.equal(receipt.sources.length,1);
   const source=receipt.sources[0],notice=api.getNotice('TW'),entry=trust.getNotice('TW','2026.12');
   assert.equal(source.airline,'TW');
-  for(const field of ['bands','amounts','routesByGroup']) {assert.deepEqual(notice[field],source[field]);assert.deepEqual(entry[field],source[field]);}
+  for(const field of ['bands','amounts']) {assert.deepEqual(notice[field],source[field]);assert.deepEqual(entry[field],source[field]);}
+  const proof=fs.readFileSync('docs/review-evidence/20261221-tw-route-bindings.json','utf8').replace(/\r\n/g,'\n');
+  assert.equal(require('crypto').createHash('sha256').update(proof).digest('hex'),entry.routeReview.sha256);
+  assert.deepEqual(notice.routeReview,entry.routeReview);
+  const {mappings,receipts}=JSON.parse(proof), groups=structuredClone(source.routesByGroup);
+  assert.deepEqual(mappings.map(m=>m.pair),['ICN-PKX','ICN-LYI','ICN-WNZ','ICN-WUH']);
+  for(const m of mappings){
+    assert(source.originalRoutesKo[m.group-1].includes(m.literal));
+    assert(receipts.some(r=>r.id===m.code&&r.url.startsWith('https://ourairports.com/airports/')));
+    assert(!notice.routeMappingUnresolved.some(r=>r.literal===m.literal));
+    groups[m.group-1].push(m.pair);
+    assert.equal(api.record('TW',m.group-1,'ICN',m.code).amount,m.group===1?40100:69600);
+  }
+  assert.deepEqual(notice.routesByGroup,groups);assert.deepEqual(entry.routesByGroup,groups);
   assert.deepEqual(notice.november,source.november); assert.deepEqual(notice.majorRoutesKo,source.majorRoutesKo);
   assert.equal(source.originalRoutesKo.reduce((n,r)=>n+r.length,0),119,'all literal original routes retained');
   assert.equal(notice.url,source.url); assert.equal(entry.sourceUrl,source.url);
@@ -179,12 +192,12 @@ test('December confirms 44 independently reviewed KE/OZ/BX/LJ/ZE/TW/7C amounts a
       assert.equal(forecast.targetPeriod,'2027.01');
       const january = require('../public/source-provenance.js').getNotice('KE','2027.01');
       assert.deepEqual(feed.meta.inputs.januaryNotice, january);
-      assert.deepEqual(feed.meta.inputs.januaryNotices,['KE','LJ','ZE'].map(code=>require('../public/source-provenance.js').getNotice(code,'2027.01')));
-      assert.deepEqual(feed.meta.inputs.januaryOfficialAmounts, {KE:january.amounts,LJ:[23,33,55,60],ZE:[27,34,41,49,56,64]});
-      assert.deepEqual(forecast.confirmedAirlines,['KE','LJ','ZE'], 'only independently reviewed January notices apply');
+      assert.deepEqual(feed.meta.inputs.januaryNotices,['KE','LJ','ZE','RS','TW'].map(code=>require('../public/source-provenance.js').getNotice(code,'2027.01')));
+      assert.deepEqual(feed.meta.inputs.januaryOfficialAmounts, {KE:january.amounts,LJ:[23,33,55,60],ZE:[27,34,41,49,56,64],RS:[42600,49300,62600,70600,73300],TW:[26700,46600,58600,76000,81300,null,182600]});
+      assert.deepEqual(forecast.confirmedAirlines,['KE','LJ','ZE','RS','TW'], 'only independently reviewed January notices apply');
       assert.deepEqual(feed.latest.confirmedAirlines,forecast.confirmedAirlines);
-      assert.deepEqual([...forecast.unverifiedAirlines].sort(),['7C','BX','OZ','RS','TW','YP']);
-      assert.equal(forecast.noticeCheckedAt,feed.meta.inputs.januaryNotices[2].sourceVerifiedAt);
+      assert.deepEqual([...forecast.unverifiedAirlines].sort(),['7C','BX','OZ','YP']);
+      assert.equal(forecast.noticeCheckedAt,feed.meta.inputs.januaryNotices[4].sourceVerifiedAt);
       for(const key of ['officialAmounts','officialStage','predictedMin','predictedMax'])assert.equal(forecast[key],null);
       const archive=feed.archive.find(x=>x.latest.forecastTargetMonth==='2026-12');
       assert(archive,'December outlook remains archived');
@@ -211,7 +224,8 @@ test('unverified December airlines and the OZ post-merger period never receive i
   for (const code of api.unverifiedAirlines) {
     assert.equal(api.getNotice(code), null);
     assert.equal(api.record(code, 0, 'ICN', 'NRT'), null);
-    assert.equal(trust.getNotice(code, '2026.12'), null);
+    if(code==='RS')assert.deepEqual(trust.getNotice(code,'2026.12').amounts,[64200,73600,91000,104400,112400]);
+    else assert.equal(trust.getNotice(code, '2026.12'), null);
   }
   assert.equal(api.getNotice('OZ').postPeriodRateConfirmed, false);
   assert.match(api.getNotice('OZ').postPeriodRule, /12월 17일.*통합항공사/);

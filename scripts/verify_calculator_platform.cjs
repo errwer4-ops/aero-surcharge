@@ -22,8 +22,13 @@ async function main(){
       const context=AeroCalculatorBridge.contextFor('ICN','NRT');
       return AeroCalculatorPlatform.getRows(context,{airline:'all',baseMonth:'2026-11',targetMonth:'2026-12'}).map(r=>({code:r.code,base:r.base,target:r.target,comparison:r.comparison}));
     });
-    assert.deepEqual(december.filter(r=>r.target).map(r=>r.code).sort(),['7C','BX','KE','LJ','OZ','TW','ZE'],'only the seven verified December notices enter the calculator');
+    assert.deepEqual(december.filter(r=>r.target).map(r=>r.code).sort(),['7C','BX','KE','LJ','OZ','RS','TW','ZE'],'only the eight verified December notices enter the calculator');
+    const decemberRS=december.find(r=>r.code==='RS');assert.equal(decemberRS.target.amount,73600);assert.equal(decemberRS.target.direction,'one_way');
     const decemberTW=december.find(r=>r.code==='TW');assert.equal(decemberTW.base.amount,76000);assert.equal(decemberTW.target.amount,69600);assert.equal(decemberTW.target.currency,'KRW');assert.equal(decemberTW.comparison.valid,true);assert.equal(decemberTW.comparison.difference,-6400);assert.equal(decemberTW.target.effectiveTo,'2026-12-31');
+    for(const [code,current,next] of [['RS',73600,49300],['TW',69600,46600]]){
+      const row=await page.evaluate(code=>AeroCalculatorPlatform.getRows(AeroCalculatorBridge.contextFor('ICN','NRT'),{airline:code,baseMonth:'2026-12',targetMonth:'2027-01'})[0],code);
+      assert.equal(row.base.amount,current);assert.equal(row.target.amount,next);assert.equal(row.comparison.valid,true);assert.equal(row.comparison.difference,next-current);
+    }
     const jejuCases=[['ICN','PVG',43,40],['PUS','KIX',43,40],['ICN','KIX',54,51],['PUS','CRK',66,61],['ICN','CRK',79,73],['PUS','GUM',79,73],['ICN','GUM',89,82],['ICN','SIN',103,95]];
     for(const [origin,destination,previous,next] of jejuCases){
       const result=await page.evaluate(({origin,destination})=>{const c=AeroCalculatorBridge.contextFor(origin,destination);const base=AeroCalculatorPlatform.recordFor(c,'7C','2026-11'),target=AeroCalculatorPlatform.recordFor(c,'7C','2026-12');return{base,target,comparison:AeroCalculatorCore.compare(base,target)};},{origin,destination});
@@ -35,7 +40,7 @@ async function main(){
     assert.equal(decemberKE.base.amount,76000);assert.equal(decemberKE.target.amount,69500);assert.equal(decemberKE.comparison.difference,-6500);assert.equal(decemberKE.comparison.valid,true);
     assert.equal(decemberOZ.base.amount,92200);assert.equal(decemberOZ.target.amount,84300);assert.equal(decemberOZ.comparison.difference,-7900);assert.equal(decemberOZ.comparison.valid,true);
     assert.equal(decemberKE.target.effectiveTo,'2026-12-31');assert.equal(decemberOZ.target.effectiveFrom,'2026-12-01');assert.equal(decemberOZ.target.effectiveTo,'2026-12-16','Asiana is never expanded to a whole-month rate');
-    for(const result of december.filter(r=>!['7C','BX','KE','LJ','OZ','TW','ZE'].includes(r.code))){assert.equal(result.target,null);assert.equal(result.comparison.valid,false);}
+    for(const result of december.filter(r=>!['7C','BX','KE','LJ','OZ','RS','TW','ZE'].includes(r.code))){assert.equal(result.target,null);assert.equal(result.comparison.valid,false);}
     assert.equal(await page.locator('#savingBestJune').innerText(),'KRW 69,500 / USD 50','December minima stay separate by original currency');
     for(const language of ['ko','en','ja','zh','fr','de']){
       await page.evaluate(language=>{setCurrentLang(language);applyLanguage();AeroCalculatorBridge.update();},language);

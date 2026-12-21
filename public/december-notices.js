@@ -520,7 +520,9 @@ var notices=[
       "ICN-TNA",
       "ICN-SHE",
       "TAE-YNJ",
-      "CJJ-YNJ"
+      "CJJ-YNJ",
+      "ICN-PKX",
+      "ICN-LYI"
     ],
     [
       "ICN-NGO",
@@ -549,7 +551,9 @@ var notices=[
       "TAE-DYG",
       "TAE-HET",
       "CJU-HKG",
-      "CJU-MFM"
+      "CJU-MFM",
+      "ICN-WNZ",
+      "ICN-WUH"
     ],
     [
       "ICN-HKG",
@@ -648,30 +652,6 @@ var notices=[
   "routeMappingScope": "Only independently resolved airport-code routes are used for lookups; full published Korean route names retained in majorRoutesKo",
   "routeMappingUnresolved": [
     {
-      "group": 1,
-      "literal": "인천-다싱",
-      "status": "unresolved",
-      "reason": "No existing Korean dictionary binding for다싱; do not substitutePEK(베이징)."
-    },
-    {
-      "group": 1,
-      "literal": "인천-린이",
-      "status": "unresolved",
-      "reason": "No existing Korean dictionary binding for린이."
-    },
-    {
-      "group": 2,
-      "literal": "인천-원저우",
-      "status": "unresolved",
-      "reason": "No existing Korean dictionary binding for원저우."
-    },
-    {
-      "group": 2,
-      "literal": "인천-우한",
-      "status": "unresolved",
-      "reason": "WUH appears as route-feed code but no Korean label binding; routefeed alone is not an authoritative name-code dictionary."
-    },
-    {
       "group": 2,
       "literal": "양양-옌지",
       "status": "unresolved",
@@ -706,7 +686,12 @@ var notices=[
       ]
     }
   ],
-  "sourceTableCaptionCaveat": "Original fare table caption says November; article title and explicit ticketing period identify December. Original source preserved."
+  "sourceTableCaptionCaveat": "Original fare table caption says November; article title and explicit ticketing period identify December. Original source preserved.",
+  "routeReview": {
+    "file": "docs/review-evidence/20261221-tw-route-bindings.json",
+    "reviewedAt": "2026-12-21T00:22:59.086Z",
+    "sha256": "5c0d018099752d1baac6a2060ddd5ba158ba67bc87dbfda5b3bc64007a4ed3b9"
+  }
 },
 {
   "code": "7C",

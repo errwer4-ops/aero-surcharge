@@ -82,15 +82,19 @@
       if(!window.SAVING_DESTINATIONS.some(function(item){return item.code===key;}))window.SAVING_DESTINATIONS.push({code:key,name:key,dep:route.origin,arr:route.destination,airlines:[route.airline],scope:route.scope});
     });
     // December applicability adds lookup choices without changing older route bands.
-    var tw=window.AeroDecemberNotices&&window.AeroDecemberNotices.getNotice('TW');
-    if(tw&&Array.isArray(tw.routesByGroup))tw.routesByGroup.forEach(function(group,index){
-      if(!core.money(tw.amounts[index]))return;
-      group.forEach(function(key){
-        var pair=key.split('-');
-        if(pair.length!==2||!pair.every(function(code){return /^[A-Z]{3}$/.test(code);}))return;
-        var item=window.SAVING_DESTINATIONS.find(function(route){return route.code===key||(route.dep===pair[0]&&route.arr===pair[1]);});
-        if(item){if(item.airlines.indexOf('TW')<0)item.airlines.push('TW');}
-        else window.SAVING_DESTINATIONS.push({code:key,name:key,dep:pair[0],arr:pair[1],airlines:['TW'],scope:'surcharge_applicability',scheduleVerified:false});
+    var twDecember=window.AeroDecemberNotices&&window.AeroDecemberNotices.getNotice('TW');
+    var trust=window.AeroSourceTrust;
+    [twDecember,trust&&trust.getNotice('TW','2027-01'),trust&&trust.getNotice('RS','2027-01')].forEach(function(notice){
+      var airline=notice&&(notice.airline||notice.code);
+      if(notice&&Array.isArray(notice.routesByGroup))notice.routesByGroup.forEach(function(group,index){
+        if(!core.money(notice.amounts[index]))return;
+        group.forEach(function(key){
+          var pair=key.split('-');
+          if(pair.length!==2||!pair.every(function(code){return /^[A-Z]{3}$/.test(code);}))return;
+          var item=window.SAVING_DESTINATIONS.find(function(route){return route.code===key||(route.dep===pair[0]&&route.arr===pair[1]);});
+          if(item){if(item.airlines.indexOf(airline)<0)item.airlines.push(airline);}
+          else window.SAVING_DESTINATIONS.push({code:key,name:key,dep:pair[0],arr:pair[1],airlines:[airline],scope:'surcharge_applicability',scheduleVerified:false});
+        });
       });
     });
     if(window.renderSavingCalculator)window.renderSavingCalculator();
@@ -102,7 +106,7 @@
     return notice.displayBandIndices?(notice.displayBandIndices[index]===null?-1:notice.displayBandIndices[index]):index;
   }
   function recordFor(context,code,month){
-    if(month==='2027-01'){
+    if(month==='2027-01'||(code==='RS'&&month==='2026-12')){
       var jan=window.AeroSourceTrust&&window.AeroSourceTrust.getNotice(code,month);
       if(!jan||!Array.isArray(jan.routesByGroup))return null;
       var pair=context.origin+'-'+context.destination;

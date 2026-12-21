@@ -139,42 +139,43 @@
     "2027년 1월",
     "1월 공시 확인 중",
     "1월 1~31일 발권 · 한국 출발 1인 편도",
-    "1월은 대한항공·진에어·이스타항공만 확인했습니다. 12월과 비교하려면 월에서 2027년 1월을 선택하세요."
+    "1월은 대한항공·진에어·이스타항공·에어서울·트리니티항공만 확인했습니다. 12월과 비교하려면 월에서 2027년 1월을 선택하세요."
   ],
   "en": [
     "January 2027",
     "January unverified",
     "Issued Jan 1–31 · one way from Korea per person",
-    "January covers KE, LJ and ZE only. Select January 2027 to compare with December."
+    "January covers KE, LJ, ZE, RS and TW only. Select January 2027 to compare with December."
   ],
   "ja": [
     "2027年1月",
     "1月は未確認",
     "1月1〜31日発券・韓国発1名片道",
-    "1月はKE・LJ・ZEのみ確認済みです。2027年1月を選ぶと12月と比較できます。"
+    "1月はKE・LJ・ZE・RS・TWのみ確認済みです。2027年1月を選ぶと12月と比較できます。"
   ],
   "zh": [
     "2027年1月",
     "1月待核实",
     "1月1日至31日出票 · 韩国出发每人单程",
-    "1月仅核实了 KE、LJ、ZE。选择2027年1月可与12月比较。"
+    "1月仅核实了 KE、LJ、ZE、RS、TW。选择2027年1月可与12月比较。"
   ],
   "fr": [
     "Janvier 2027",
     "Janvier non vérifié",
     "Billets émis du 1 au 31 janvier · aller simple par personne au départ de Corée",
-    "Janvier couvre uniquement KE, LJ et ZE. Sélectionnez janvier 2027 pour comparer avec décembre."
+    "Janvier couvre uniquement KE, LJ, ZE, RS et TW. Sélectionnez janvier 2027 pour comparer avec décembre."
   ],
   "de": [
     "Januar 2027",
     "Januar ungeprüft",
     "Ausstellung 1.–31. Januar · ab Korea pro Person und Strecke",
-    "Für Januar sind nur KE, LJ und ZE bestätigt. Wählen Sie Januar 2027 für den Vergleich mit Dezember."
+    "Für Januar sind nur KE, LJ, ZE, RS und TW bestätigt. Wählen Sie Januar 2027 für den Vergleich mit Dezember."
   ]
 };
   AIRLINES.forEach(function(a){
     var jan=window.AeroSourceTrust&&window.AeroSourceTrust.getNotice(a.code,'2027-01');
-    var dec=window.AeroDecemberNotices&&window.AeroDecemberNotices.getNotice(a.code);
+    var dec=window.AeroSourceTrust&&window.AeroSourceTrust.getNotice(a.code,'2026-12');
+    if(a.code!=='RS')dec=window.AeroDecemberNotices&&window.AeroDecemberNotices.getNotice(a.code);
     var valid=jan&&dec&&jan.status==='source_reconciled'&&jan.currency===a.currency&&
       jan.bands.length===dec.bands.length&&jan.bands.every(function(b,i){return b===dec.bands[i];});
     var indices=valid&&(dec.displayBandIndices||jan.amounts.map(function(_,i){return i;}));

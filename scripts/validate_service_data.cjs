@@ -185,8 +185,26 @@ function validateDecemberNotices(api, novemberNotices = []) {
   if (!validDate(api.checkedAt) || Date.parse(api.checkedAt) <= Date.parse('2026-11-16T09:00:00+09:00')) errors.push('12월 추가 공시 확인시각을 오전 09시 시장 스냅샷으로 소급할 수 없음');
   if (!Array.isArray(api.unverifiedAirlines) || JSON.stringify([...api.unverifiedAirlines].sort()) !== JSON.stringify([...unknown].sort())) errors.push('12월 나머지 2개 항공사 미확인 상태 불일치');
   if (api.checkedAt !== api.notices.map(n => n.verifiedAt).sort().at(-1)) errors.push('12월 집계 확인시각은 실제 항공사별 검증시각의 최댓값이어야 함');
-  for (const code of unknown) {
-    if (sourceTrust.getNotice(code, '2026.12')) errors.push(`${code}/2026.12: 새 원문 검토 없이 확정 상태를 추가할 수 없음`);
+  // RS has an independent carrier receipt outside the seven-airline December module.
+  if (sourceTrust.getNotice('YP', '2026.12')) errors.push('YP/2026.12: 결제일 공지를 발권일 요율로 사용할 수 없음');
+  const proofPath = 'docs/review-evidence/20261221-market-sources.json';
+  const proof = fs.readFileSync(path.join(root, proofPath), 'utf8').replace(/\r\n/g, '\n');
+  const hash = require('node:crypto').createHash('sha256').update(proof).digest('hex');
+  const review = JSON.parse(proof);
+  for (const [code, month, id, url] of [
+    ['RS', '2026.12', 'RS-dec', 'https://flyairseoul.com/CW/ko/noticeContent.do?seq=11283&pageNo=1'],
+    ['RS', '2027.01', 'RS-jan', 'https://flyairseoul.com/CW/ko/noticeContent.do?seq=11363&pageNo=1'],
+    ['TW', '2027.01', 'TW-jan', 'https://www.trinityairways.com/app/customerCenter/notice/retrieve/12763']
+  ]) {
+    const { evidence, ...actual } = sourceTrust.getNotice(code, month) || {};
+    const expectedNotice = review.notices.find(n => n.airline === code && n.month === month);
+    const receipt = review.receipts.find(r => r.id === id && r.url === url);
+    if (evidence?.file !== proofPath || evidence?.sha256 !== hash || !/^[a-f0-9]{64}$/.test(receipt?.sha256 || '') ||
+        !require('node:util').isDeepStrictEqual(actual, expectedNotice) || actual.sourceUrl !== url ||
+        actual.currency !== 'KRW' || actual.direction !== 'one_way' || actual.departureCountry !== 'KR' ||
+        actual.effectiveFrom !== month.replace('.', '-') + '-01' || actual.effectiveTo !== month.replace('.', '-') + '-31') {
+      errors.push(code + '/' + month + ': 항공사 원문·발권 조건·검토 기록 불일치');
+    }
   }
   for (const notice of api.notices) {
     const code = notice?.code, bandCount = ({ KE:9, OZ:9, BX:4, LJ:4, ZE:6, TW:7, '7C':6 })[code], reviewed = sourceTrust.getNotice(code, '2026.12');
@@ -226,7 +244,7 @@ function validateDecemberNotices(api, novemberNotices = []) {
   if (seen.size !== 7 || expected.some(code => !seen.has(code)) || api.notices.length !== 7) errors.push('12월 공식 확인 KE/OZ/BX/LJ/ZE/TW/7C 7개 공시 필요');
   const sourceReconciliation = sourceTrust.summarize(api.notices, '2026.12');
   if (sourceReconciliation.verifiedCount !== 7 || amountCount !== 44) errors.push('12월 원문 대조 7개 공시/44개 금액 불일치');
-  warnings.push('TW 6군 원문 대시는 null 유지. OZ 12월 17일 이후 통합항공사 적용 금액과 나머지 2개 항공사의 12월 요율은 미확인 상태로 유지');
+  warnings.push('TW 6군 원문 대시는 null 유지. RS는 별도 발권 공시로 검증. YP 결제일 기준과 OZ 통합 이후 요율은 공통 발권 계산에서 제외');
   return { passed: !errors.length, errors, warnings, airlineCount: seen.size, amountCount, unverifiedAirlines: unknown, sourceReconciliation };
 }
 
@@ -246,7 +264,7 @@ function main(args = process.argv.slice(2)) {
     decemberNotices,
     octoberGroups,
     manual: { ...manual, warnings: undefined, warningCount: manual.warnings.length },
-    limitation: '11월 공유 공시/명시적 10월 노선군 및 KE/OZ/BX/LJ/ZE/TW/7C 12월 공시는 검토된 원문 스냅샷과 대조. 12월 미확인 2개사와 OZ 17일 이후 금액은 확정하지 않음. TW 6군 금액은 원문 대시로 null 유지하며 시간대 미표시 게시시각을 오전 09시 시장 자료로 소급하지 않음. BX 12월 발표일은 미제공으로 null 유지. 과거 수동 JSON은 미변경 시 보존하며 구조 경고를 제공; 모든 역사 데이터의 원문 확인 완료를 의미하지 않음.' }, null, 2));
+    limitation: '11월 공유 공시/명시적 10월 노선군 및 KE/OZ/BX/LJ/ZE/TW/7C 12월 공시는 검토된 원문 스냅샷과 대조. RS 편도 조건은 별도 대조. YP 결제일과 OZ 17일 이후 금액은 발권 요율로 확정하지 않음. TW 6군 금액은 원문 대시로 null 유지하며 시간대 미표시 게시시각을 오전 09시 시장 자료로 소급하지 않음. BX 12월 발표일은 미제공으로 null 유지. 과거 수동 JSON은 미변경 시 보존하며 구조 경고를 제공; 모든 역사 데이터의 원문 확인 완료를 의미하지 않음.' }, null, 2));
   return result;
 }
 if (require.main === module) { try { process.exitCode = main().passed ? 0 : 1; } catch (error) { console.error(error.message); process.exitCode = 1; } }

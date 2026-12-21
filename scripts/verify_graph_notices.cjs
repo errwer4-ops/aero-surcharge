@@ -15,7 +15,7 @@ const currencies = ['KRW', 'USD', 'JPY', 'EUR', 'GBP', 'CNY', 'AUD', 'SGD', 'HKD
 const reviewed = trust.manifest.filter(n => n.month === '2026.11' && n.status === 'source_reconciled');
 assert.equal(reviewed.length, 9, 'nine independently reviewed November notices');
 const decemberReviewed = trust.manifest.filter(n => n.month === '2026.12' && n.status === 'source_reconciled');
-assert.deepEqual(decemberReviewed.map(n=>n.airline).sort(),['7C','BX','KE','LJ','OZ','TW','ZE'],'seven December notices independently reviewed');
+assert.deepEqual(decemberReviewed.map(n=>n.airline).sort(),['7C','BX','KE','LJ','OZ','RS','TW','ZE'],'eight December notices independently reviewed');
 const decemberExpected = Object.fromEntries(decemberReviewed.map(n=>[n.airline,n]));
 // YP is a separately reviewed, payment-date notice, outside the common
 // ticket-issuance calculator manifest. Use independent source evidence here.
@@ -27,7 +27,9 @@ const rsDecember=require('../docs/review-evidence/20261201-rs-december.json').no
 assert.deepEqual(rsDecember.amounts,[64200,73600,91000,104400,112400]);
 assert.deepEqual(rsDecember.november,[69100,80000,100300,115200,122000]);
 assert.equal(rsDecember.direction,'unverified');
-decemberExpected.RS={currency:rsDecember.currency,sourceUrl:rsDecember.url,amounts:rsDecember.amounts,effectiveFrom:rsDecember.ticketingStart,effectiveTo:rsDecember.ticketingEnd};
+assert.deepEqual(decemberExpected.RS.amounts,rsDecember.amounts);
+assert.equal(decemberExpected.RS.direction,'one_way');
+assert.equal(decemberExpected.RS.sourceUrl,'https://flyairseoul.com/CW/ko/noticeContent.do?seq=11283&pageNo=1');
 assert.equal(decemberExpected.KE.effectiveFrom,'2026-12-01');
 assert.equal(decemberExpected.KE.effectiveTo,'2026-12-31');
 assert.equal(decemberExpected.OZ.effectiveFrom,'2026-12-01');

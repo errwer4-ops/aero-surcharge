@@ -119,7 +119,7 @@ test('reviewed manifest is immutable and independent receipts agree', () => {
   const receipt = JSON.parse(fs.readFileSync('docs/review-evidence/source-reconciliation.json', 'utf8'));
   const january = require('../docs/review-evidence/20261217-market-sources.json');
   const janEntries = trust.manifest.filter(entry => entry.month === '2027.01');
-  assert.deepEqual(janEntries.map(n=>n.airline), ['KE','LJ','ZE']);
+  assert.deepEqual(janEntries.map(n=>n.airline), ['KE','LJ','ZE','RS','TW']);
   const extra = require('../docs/review-evidence/20261218-market-sources.json');
   for (const notice of extra.notices) {
     const {evidence, ...reviewed} = trust.getNotice(notice.airline, '2027.01');
@@ -133,6 +133,20 @@ test('reviewed manifest is immutable and independent receipts agree', () => {
       assert.equal(trust.evaluate({...record,route:'NRT-ICN'}).status,'unresolved');
     }));
   }
+  const updates=require('../docs/review-evidence/20261221-market-sources.json');
+  for(const notice of updates.notices){
+    const {evidence,...actual}=trust.getNotice(notice.airline,notice.month);
+    assert.deepEqual(actual,notice);
+    assert.equal(evidence.file,'docs/review-evidence/20261221-market-sources.json');
+    notice.routesByGroup.forEach((routes,i)=>routes.forEach(route=>{
+      const record={...row(notice.airline,notice.month,i),route};
+      assert.equal(trust.evaluate(record).status,'verified');
+      assert.equal(trust.evaluate({...record,route:'NRT-ICN'}).status,'unresolved');
+    }));
+  }
+  const trinity=trust.getNotice('TW','2027.01');
+  assert.equal(trinity.amounts[5],null);
+  for(const route of ['CJU-NNG','ICN-ZAG','ICN-FRA','ICN-HKT'])assert(!trinity.routesByGroup.flat().includes(route));
   const { evidence, ...jan } = janEntries[0];
   assert.equal(evidence.file, 'docs/review-evidence/20261217-market-sources.json');
   assert.deepEqual(jan, january.passengerNotice);
