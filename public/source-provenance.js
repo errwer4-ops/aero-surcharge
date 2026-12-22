@@ -1797,6 +1797,113 @@
     "sha256": "df7b69ffe3a4c99c0a5374b3575d2fd7ea244f2700cda7d77175521627fd750a"
   }
 }
+,
+{
+  "airline": "7C",
+  "month": "2027.01",
+  "status": "source_reconciled",
+  "sourceUrl": "https://www.jejuair.net/ko/customerServiceCenter/noticeDetail.do?billboardNo=0000000909&pageNum=1",
+  "currency": "USD",
+  "direction": "one_way",
+  "departureCountry": "KR",
+  "publishedAt": "2026-12-21",
+  "effectiveFrom": "2027-01-01",
+  "effectiveTo": "2027-01-31",
+  "sourceVerifiedAt": "2026-12-22T00:10:34.299Z",
+  "sourceKind": "consumer_official_site",
+  "bands": [
+    "1~500 mi",
+    "500~1,000 mi",
+    "1,000~1,500 mi",
+    "1,500~2,000 mi",
+    "2,000~2,500 mi",
+    "2,500 mi~"
+  ],
+  "amounts": [
+    27,
+    34,
+    41,
+    49,
+    56,
+    64
+  ],
+  "routesByGroup": [
+    [
+      "ICN-FUK",
+      "ICN-MYJ",
+      "ICN-OIT",
+      "ICN-HIJ",
+      "ICN-KOJ",
+      "ICN-NGS",
+      "ICN-WEH",
+      "ICN-YNT",
+      "ICN-YNJ",
+      "ICN-TAO",
+      "ICN-NTG",
+      "ICN-PVG",
+      "PUS-FUK",
+      "PUS-OIT",
+      "CJU-PVG",
+      "PUS-KIX"
+    ],
+    [
+      "ICN-NRT",
+      "ICN-CTS",
+      "ICN-OKA",
+      "ICN-NGO",
+      "ICN-FSZ",
+      "ICN-HKD",
+      "ICN-HRB",
+      "ICN-TPE",
+      "ICN-PEK",
+      "GMP-NRT",
+      "GMP-TPE",
+      "ICN-KIX",
+      "GMP-KIX"
+    ],
+    [
+      "ICN-HKG",
+      "ICN-MFM",
+      "ICN-KHH",
+      "ICN-DYG",
+      "ICN-KWL",
+      "CJU-HKG",
+      "PUS-CRK"
+    ],
+    [
+      "ICN-MNL",
+      "ICN-CEB",
+      "ICN-TAG",
+      "ICN-HAN",
+      "ICN-DAD",
+      "ICN-SPN",
+      "ICN-VTE",
+      "PUS-GUM",
+      "ICN-CRK"
+    ],
+    [
+      "ICN-BKK",
+      "ICN-CNX",
+      "ICN-DLI",
+      "ICN-SGN",
+      "ICN-PQC",
+      "ICN-BKI",
+      "ICN-GUM"
+    ],
+    [
+      "ICN-SIN",
+      "ICN-DPS",
+      "ICN-BTH"
+    ]
+  ],
+  "evidence": {
+    "id": "7C-2027-01-20261222",
+    "file": "docs/review-evidence/20261222-market-sources.json",
+    "hashEncoding": "utf8_lf",
+    "method": "official_notice_JSON_table_review",
+    "sha256": "cab6407bc46c07680d46ba8a14ce740e0d821539af029d23f2e7b6b82cfc4f40"
+  }
+}
 ]; // REVIEWED_MANIFEST
   function freeze(value) { if (value && typeof value === 'object') { Object.keys(value).forEach(function (key) { freeze(value[key]); }); Object.freeze(value); } return value; }
   freeze(manifest);

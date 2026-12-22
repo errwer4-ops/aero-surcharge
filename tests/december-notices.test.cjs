@@ -192,12 +192,12 @@ test('December confirms 44 independently reviewed KE/OZ/BX/LJ/ZE/TW/7C amounts a
       assert.equal(forecast.targetPeriod,'2027.01');
       const january = require('../public/source-provenance.js').getNotice('KE','2027.01');
       assert.deepEqual(feed.meta.inputs.januaryNotice, january);
-      assert.deepEqual(feed.meta.inputs.januaryNotices,['KE','LJ','ZE','RS','TW'].map(code=>require('../public/source-provenance.js').getNotice(code,'2027.01')));
-      assert.deepEqual(feed.meta.inputs.januaryOfficialAmounts, {KE:january.amounts,LJ:[23,33,55,60],ZE:[27,34,41,49,56,64],RS:[42600,49300,62600,70600,73300],TW:[26700,46600,58600,76000,81300,null,182600]});
-      assert.deepEqual(forecast.confirmedAirlines,['KE','LJ','ZE','RS','TW'], 'only independently reviewed January notices apply');
+      assert.deepEqual(feed.meta.inputs.januaryNotices,['KE','LJ','ZE','RS','TW','7C'].map(code=>require('../public/source-provenance.js').getNotice(code,'2027.01')));
+      assert.deepEqual(feed.meta.inputs.januaryOfficialAmounts, {KE:january.amounts,LJ:[23,33,55,60],ZE:[27,34,41,49,56,64],RS:[42600,49300,62600,70600,73300],TW:[26700,46600,58600,76000,81300,null,182600],'7C':[27,34,41,49,56,64]});
+      assert.deepEqual(forecast.confirmedAirlines,['KE','LJ','ZE','RS','TW','7C'], 'only independently reviewed January notices apply');
       assert.deepEqual(feed.latest.confirmedAirlines,forecast.confirmedAirlines);
-      assert.deepEqual([...forecast.unverifiedAirlines].sort(),['7C','BX','OZ','YP']);
-      assert.equal(forecast.noticeCheckedAt,feed.meta.inputs.januaryNotices[4].sourceVerifiedAt);
+      assert.deepEqual([...forecast.unverifiedAirlines].sort(),['BX','OZ','YP']);
+      assert.equal(forecast.noticeCheckedAt,feed.meta.inputs.januaryNotices[5].sourceVerifiedAt);
       for(const key of ['officialAmounts','officialStage','predictedMin','predictedMax'])assert.equal(forecast[key],null);
       const archive=feed.archive.find(x=>x.latest.forecastTargetMonth==='2026-12');
       assert(archive,'December outlook remains archived');

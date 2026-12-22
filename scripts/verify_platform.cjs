@@ -94,7 +94,7 @@ async function main(){
       events=await p.evaluate(()=>dataLayer.filter(x=>x[0]==='event').map(x=>[x[1],x[2]]));
       assert.equal(events.filter(x=>x[0]==='route_search').length,1);
       assert.equal(events.filter(x=>x[0]==='route_result_view').length,1);
-      assert.equal(await p.locator('#monthResult tr[data-comparable="true"]').count(),5);
+      assert.equal(await p.locator('#monthResult tr[data-comparable="true"]').count(),6);
       assert.match(await p.locator('#monthResult [data-code="KE"]').innerText(),/22,900/);
       assert.equal(await p.locator('#routeArchive').getAttribute('open'),null);
       await p.locator('#routeArchive > summary').click();

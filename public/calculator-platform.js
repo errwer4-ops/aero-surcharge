@@ -79,7 +79,7 @@
     // December applicability adds lookup choices without changing older route bands.
     var twDecember=window.AeroDecemberNotices&&window.AeroDecemberNotices.getNotice('TW');
     var trust=window.AeroSourceTrust;
-    var january=['KE','LJ','ZE','TW','RS'].map(function(code){return trust&&trust.getNotice(code,'2027-01');});
+    var january=['KE','LJ','ZE','TW','RS','7C'].map(function(code){return trust&&trust.getNotice(code,'2027-01');});
     [twDecember].concat(january).forEach(function(notice){
       var airline=notice&&(notice.airline||notice.code);
       if(notice&&Array.isArray(notice.routesByGroup))notice.routesByGroup.forEach(function(group,index){

@@ -50,8 +50,23 @@ async function main(){
      if(isDetail){const intro=await page.locator('.seo-intro').innerText(),cards=await page.locator('.summary-card-body').allTextContents();assert.equal(new Set([intro,...cards]).size,4,name+' distinct intro/cards');}
      for(const [date,expected] of [['2026-10-31T14:59:00Z',upcoming],['2026-11-30T15:00:00Z',archive],['2026-12-31T15:00:00Z',archive]]){
       await page.clock.setFixedTime(new Date(date));await page.evaluate(()=>window.dispatchEvent(new Event('focus')));await page.waitForTimeout(50);
-      assert.match(await page.locator('.page-sub').innerText(),expected[lang],name+' '+lang+' '+date);
-      assert.match(await page.locator('meta[name="description"]').getAttribute('content'),expected[lang],name+' metadata follows period');
+      const subline=await page.locator('.page-sub').innerText();
+      const description=await page.locator('meta[name="description"]').getAttribute('content');
+      if(name==='fuel-surcharge-jejuair' && expected===archive){
+        // 7C now has both December and January notices alongside its November archive.
+        const period=date.startsWith('2026-11')?'2026.12':'2027.01';
+        const range=period==='2026.12'?'USD 40–95':'USD 27–64';
+        const archived={ko:/11월 공시는 과거 기록/,en:/November archived/,ja:/11月は過去記録/,zh:/11月为历史记录/,fr:/novembre archivés/,de:/November archiviert/};
+        for(const text of [subline,description]){
+          assert.match(text,current[lang]);assert.match(text,archived[lang]);
+          assert(text.startsWith(period)&&text.includes(range),lang+' '+date+' '+text);
+          assert.doesNotMatch(text,archive[lang]);
+        }
+        assert(await page.locator('#jejuJanuary').isVisible());
+      }else{
+        assert.match(subline,expected[lang],name+' '+lang+' '+date);
+        assert.match(description,expected[lang],name+' metadata follows period');
+      }
       assert.equal(await values(page),original,name+' calendar must not change official amounts or conditions');
      }
     }

@@ -139,42 +139,42 @@
     "2027년 1월",
     "1월 공시 확인 중",
     "1월 1~31일 발권 · 한국 출발 1인 편도",
-    "1월 공시를 확인한 항공사는 대한항공·진에어·이스타항공·에어서울·트리니티항공입니다. 빈칸은 0원이 아닙니다.",
+    "1월 공시를 확인한 항공사는 대한항공·진에어·이스타항공·에어서울·트리니티항공·제주항공입니다. 빈칸은 0원이 아닙니다.",
     "12월 → 1월 비교"
   ],
   "en": [
     "January 2027",
     "January unverified",
     "Issued Jan 1–31 · one way from Korea per person",
-    "January notices are verified for KE, LJ, ZE, RS and TW. Gaps indicate missing amounts, not zero.",
+    "January notices are verified for KE, LJ, ZE, RS, TW and 7C. Gaps indicate missing amounts, not zero.",
     "Dec → Jan comparison"
   ],
   "ja": [
     "2027年1月",
     "1月は未確認",
     "1月1〜31日発券・韓国発1名片道",
-    "1月はKE・LJ・ZE・RS・TWの公示を確認済みです。空欄は金額未確認で、0円ではありません。",
+    "1月はKE・LJ・ZE・RS・TW・7Cの公示を確認済みです。空欄は金額未確認で、0円ではありません。",
     "12月 → 1月の比較"
   ],
   "zh": [
     "2027年1月",
     "1月待核实",
     "1月1日至31日出票 · 韩国出发每人单程",
-    "1月已核实 KE、LJ、ZE、RS、TW 的公告。空白表示暂无金额，并非零元。",
+    "1月已核实 KE、LJ、ZE、RS、TW、7C 的公告。空白表示暂无金额，并非零元。",
     "12月 → 1月对比"
   ],
   "fr": [
     "Janvier 2027",
     "Janvier non vérifié",
     "Billets émis du 1 au 31 janvier · aller simple par personne au départ de Corée",
-    "Les avis de janvier sont vérifiés pour KE, LJ, ZE, RS et TW. Une case vide indique un montant inconnu.",
+    "Les avis de janvier sont vérifiés pour KE, LJ, ZE, RS, TW et 7C. Une case vide indique un montant inconnu.",
     "Déc. → janv."
   ],
   "de": [
     "Januar 2027",
     "Januar ungeprüft",
     "Ausstellung 1.–31. Januar · ab Korea pro Person und Strecke",
-    "Für Januar sind KE, LJ, ZE, RS und TW bestätigt. Leere Felder stehen für fehlende Beträge.",
+    "Für Januar sind KE, LJ, ZE, RS, TW und 7C bestätigt. Leere Felder stehen für fehlende Beträge.",
     "Dez. → Jan."
   ]
 };

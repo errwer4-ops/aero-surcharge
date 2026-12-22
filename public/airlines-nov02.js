@@ -61,12 +61,68 @@ if(!code){
 }
 var n=verified.find(function(n){return n.code===code;});if(!n)return;
 var prefix={KE:'ke',OZ:'oz','7C':'jj',LJ:'lj',TW:'tw'}[code];
+var jejuJanuary=code==='7C'&&trust.getNotice('7C','2027-01');
+var jejuCopy={
+  "ko": [
+    "제주항공 유류할증료 · 2026.12 → 2027.01",
+    "1월 1~31일 발권 · 한국 출발 국제선 1인 편도 · USD 27–64",
+    "오사카행 편도를 12월 대신 1월에 발권하면 인천·김포 출발은 51→34달러, 부산 출발은 40→27달러입니다. 이미 산 표는 차액을 환급하지 않습니다.",
+    "공시 원문 · 2027.01"
+  ],
+  "en": [
+    "Jeju Air fuel surcharge · 2026.12 → 2027.01",
+    "Issued Jan 1–31 · international departures from Korea, one way per person · USD 27–64",
+    "From December to January, Incheon and Gimpo fall from $51 to $34 and Busan from $40 to $27. Earlier purchases receive no refund of the difference.",
+    "Official notice · 2027.01"
+  ],
+  "ja": [
+    "チェジュ航空の燃油サーチャージ · 2026.12 → 2027.01",
+    "1月1〜31日発券・韓国発国際線1名片道 · USD 27–64",
+    "12月から1月にかけて仁川・金浦発は51→34米ドル、釜山発は40→27米ドルです。購入済みの差額は払い戻されません。",
+    "公式案内 · 2027.01"
+  ],
+  "zh": [
+    "济州航空燃油附加费 · 2026.12 → 2027.01",
+    "1月1日至31日出票 · 韩国出发国际航班每人单程 · USD 27–64",
+    "从12月到1月，仁川或金浦出发从51降至34美元，釜山出发从40降至27美元。已购机票不退差价。",
+    "官方公告 · 2027.01"
+  ],
+  "fr": [
+    "Surtaxe carburant de Jeju Air · 2026.12 → 2027.01",
+    "Émission du 1 au 31 janvier · aller simple international par personne au départ de Corée · USD 27–64",
+    "De décembre à janvier, la surtaxe passe de 51 à 34 USD depuis Incheon ou Gimpo et de 40 à 27 USD depuis Busan. La différence sur un billet déjà acheté n’est pas remboursée.",
+    "Avis officiel · 2027.01"
+  ],
+  "de": [
+    "Kerosinzuschlag von Jeju Air · 2026.12 → 2027.01",
+    "Ausstellung 1.–31. Januar · internationale Flüge ab Korea pro Person und Strecke · USD 27–64",
+    "Von Dezember auf Januar sinkt der Zuschlag ab Incheon oder Gimpo von 51 auf 34 USD und ab Busan von 40 auf 27 USD. Bereits gekaufte Tickets erhalten keine Erstattung der Differenz.",
+    "Offizielle Mitteilung · 2027.01"
+  ]
+};
+function jejuPeriod(l){
+ if(!jejuJanuary||!window.AeroNoticePeriod)return null;
+ var month=window.AeroNoticePeriod.state().currentMonth;
+ if(month!=='2026-12'&&month!=='2027-01')return null;
+ var current=trust.getNotice('7C',month);
+ if(!current)return null;
+ var status={ko:'현재 적용',en:'currently applies',ja:'現在適用',zh:'当前适用',fr:'en vigueur',de:'aktuell gültig'};
+ var past={ko:'11월 공시는 과거 기록',en:'November archived',ja:'11月は過去記録',zh:'11月为历史记录',fr:'Avis de novembre archivés',de:'November archiviert'};
+ return month.replace('-','.')+' '+status[l]+' · USD '+Math.min.apply(null,current.amounts)+'–'+Math.max.apply(null,current.amounts)+' · '+past[l];
+}
 function updateDetailCopy(){Object.keys(labels).forEach(function(l){var c=copy(l),p=periodText[l]||periodText.en,d=I18N[l]||(I18N[l]={}),title=code+' · '+c[0];
  ['metaTitle','pageTitle','h1','sectionTitle'].forEach(function(k){d[prefix+'.'+k]=title;});
  d[prefix+'.metaDesc']=c[1]+'. '+c[2];d[prefix+'.intro']=p[3];d[prefix+'.footnote']=c[2];
  d[prefix+'.notice']=c[1];d[prefix+'.card2.body']=p[4];d[prefix+'.card3.body']=p[5];
  d[prefix+'.pageSub']=c[1];d[prefix+'.officialLinkText']=c[9]+' · 2026-11';
  d[prefix+'.rel.may']=c[9];d[prefix+'.rel.jun']=c[15];d[prefix+'.rel.notice']=c[9];d[prefix+'.rel.forecast']=c[15];
+ var period=jejuPeriod(l);
+ if(period){
+   var j=jejuCopy[l]||jejuCopy.en;
+   ['metaTitle','pageTitle','h1'].forEach(function(k){d['jj.'+k]=j[0];});
+   d['jj.pageSub']=period;d['jj.metaDesc']=period+'. KIX · '+j[2];d['jj.notice']='KIX · '+j[2];
+   d['jj.janTitle']=j[1];d['jj.janSource']=j[3];
+ }
 });}
 updateDetailCopy();
 window.renderSurchargeTable=function(){var c=copy(),body=document.getElementById('surchargeTableBody'),thead=document.getElementById('tableHead');
@@ -76,9 +132,11 @@ window.renderSurchargeTable=function(){var c=copy(),body=document.getElementById
  var foot=document.getElementById('tableFootnote');if(foot)foot.textContent=c[2];
  document.querySelectorAll('[data-i18n="'+prefix+'.officialLinkText"],[data-i18n="'+prefix+'.rel.may"],[data-i18n="'+prefix+'.rel.notice"]').forEach(function(a){a.href=n.url;});
  document.querySelectorAll('[data-i18n="'+prefix+'.rel.jun"],[data-i18n="'+prefix+'.rel.forecast"]').forEach(function(a){a.href='forecast.html';});
- head(code+' · '+c[0],c[1]+'. '+c[2]);
+ var period=jejuPeriod(lang());
+ if(period){var j=jejuCopy[lang()]||jejuCopy.en;stamp=jejuJanuary.sourceVerifiedAt;head(j[0],period+'. KIX · '+j[2]);}
+ else {stamp='2026-11-05T10:33:46+09:00';head(code+' · '+c[0],c[1]+'. '+c[2]);}
 };
-window.renderAirlinePage=function(){updateDetailCopy();if(window.applyLanguage)window.applyLanguage();window.renderSurchargeTable();};
+window.renderAirlinePage=function(){var panel=document.getElementById('jejuJanuary');if(panel)panel.hidden=!jejuPeriod(lang());updateDetailCopy();if(window.applyLanguage)window.applyLanguage();window.renderSurchargeTable();};
 window.addEventListener('aero:notice-period-change',function(){renderAirlinePage();});
 renderAirlinePage();
 })();
