@@ -232,7 +232,7 @@ async function verifyDecemberTooltip(page,x,label){
     report.currencySelectorOptions=await page.locator('#navCurr option').evaluateAll(options=>options.map(option=>option.value));
     assert.deepEqual([...report.currencySelectorOptions].sort(),[...currencies].sort(),'nine real currency options');
     assert.deepEqual(initial.monthKeys,['dec','jan']);
-    assert.deepEqual(initial.points.filter(p=>p.month==='jan').map(p=>p.code).sort(),['7C','KE','LJ','RS','TW','ZE']);
+    assert.deepEqual(initial.points.filter(p=>p.month==='jan').map(p=>p.code).sort(),['7C','BX','KE','LJ','RS','TW','ZE']);
     verifyDecember(initial,'initial December');
     await page.selectOption('#filterMonth','recent4');
     verifyNovember(await capture(page),'recent four');

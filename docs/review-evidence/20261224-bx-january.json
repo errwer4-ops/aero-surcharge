@@ -1,0 +1,92 @@
+{
+  "notices": [
+    {
+      "airline": "BX",
+      "month": "2027.01",
+      "status": "source_reconciled",
+      "sourceUrl": "https://www.airbusan.com/content/common/customercenter/noticeDetail?id=4442",
+      "currency": "USD",
+      "direction": "one_way",
+      "departureCountry": "KR",
+      "publishedAt": "2026-12-17",
+      "effectiveFrom": "2027-01-01",
+      "effectiveTo": "2027-01-31",
+      "sourceVerifiedAt": "2026-12-24T00:10:01.000Z",
+      "bands": [
+        "FUK / MYJ / KIX / NRT (PUS) / NGS / TAO / TAK / FSZ",
+        "NRT (ICN) / CTS / XIY / YNJ / DYG / HKG / MFM / TPE / KHH",
+        "SYX / UBN / CEB / KLO / DAD / CXR / VTE / BKI (PUS) / HAN / TAG / GUM / CNX (ICN)",
+        "BKK / DPS"
+      ],
+      "amounts": [
+        27,
+        48,
+        57,
+        66
+      ],
+      "routesByGroup": [
+        [
+          "PUS-FUK",
+          "ICN-FUK",
+          "PUS-MYJ",
+          "PUS-KIX",
+          "ICN-KIX",
+          "PUS-NRT",
+          "PUS-NGS",
+          "PUS-TAO",
+          "PUS-TAK",
+          "PUS-FSZ"
+        ],
+        [
+          "ICN-NRT",
+          "PUS-CTS",
+          "PUS-XIY",
+          "PUS-YNJ",
+          "PUS-DYG",
+          "PUS-HKG",
+          "ICN-HKG",
+          "PUS-MFM",
+          "PUS-TPE",
+          "PUS-KHH"
+        ],
+        [
+          "PUS-SYX",
+          "PUS-UBN",
+          "PUS-CEB",
+          "PUS-KLO",
+          "PUS-DAD",
+          "PUS-CXR",
+          "ICN-CXR",
+          "PUS-VTE",
+          "ICN-VTE",
+          "PUS-BKI",
+          "PUS-HAN",
+          "PUS-TAG",
+          "ICN-TAG",
+          "PUS-GUM",
+          "ICN-CNX"
+        ],
+        [
+          "PUS-BKK",
+          "ICN-BKK",
+          "PUS-DPS"
+        ]
+      ]
+    }
+  ],
+  "reviewedBy": "official_notice_browser_review",
+  "listUrl": "https://www.airbusan.com/content/common/customercenter/noticeList",
+  "title": "[한국 출발] 국제선 유류할증료 (2027년 1월)",
+  "publishedDateSource": "list row for notice 4442, date only",
+  "previous": {
+    "url": "https://www.airbusan.com/content/common/customercenter/noticeDetail?id=4431",
+    "amounts": [
+      40,
+      71,
+      84,
+      98
+    ]
+  },
+  "scope": "Ticketing Jan 1–31. Korea origin, per person one way. First departure country applies to the itinerary. Infants under two without a seat exempt. Changes after purchase do not lead to collection or refund.",
+  "mapping": "Announced destination groups intersected with supported ICN and PUS lookup routes. NRT depends on origin. BKI only PUS and CNX only ICN. Not a schedule."
+}

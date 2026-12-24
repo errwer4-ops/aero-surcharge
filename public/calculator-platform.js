@@ -79,7 +79,7 @@
     // December applicability adds lookup choices without changing older route bands.
     var twDecember=window.AeroDecemberNotices&&window.AeroDecemberNotices.getNotice('TW');
     var trust=window.AeroSourceTrust;
-    var january=['KE','LJ','ZE','TW','RS','7C'].map(function(code){return trust&&trust.getNotice(code,'2027-01');});
+    var january=['KE','LJ','ZE','TW','RS','7C','BX'].map(function(code){return trust&&trust.getNotice(code,'2027-01');});
     [twDecember].concat(january).forEach(function(notice){
       var airline=notice&&(notice.airline||notice.code);
       if(notice&&Array.isArray(notice.routesByGroup))notice.routesByGroup.forEach(function(group,index){
@@ -105,7 +105,9 @@
     if(month==='2027-01'||(code==='RS'&&month==='2026-12')){
       var jan=window.AeroSourceTrust&&window.AeroSourceTrust.getNotice(code,month);
       var rowMatch=bridge.findRow(code,context.origin+'-'+context.destination);
-      return core.groupedRecord(jan,context.origin,context.destination,rowMatch&&(rowMatch.row.range||rowMatch.row.label));
+      var basis=rowMatch&&(rowMatch.row.range||rowMatch.row.label);
+      if(code==='BX'&&jan)basis='route-group-'+(core.officialRouteGroupIndex(jan,context.origin,context.destination)+1);
+      return core.groupedRecord(jan,context.origin,context.destination,basis);
     }
     var selected=month==='2026-12'?{present:false}:core.selectFeedRecord(feedRecords,{airline:code,origin:context.origin,destination:context.destination,month:month,direction:'one_way'});
     if(selected.present)return core.reconcile(selected.record);

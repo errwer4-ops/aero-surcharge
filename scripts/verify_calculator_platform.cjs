@@ -112,7 +112,7 @@ async function main(){
     }
     await checkChangedFeed(false);await checkChangedFeed(true);
     const home=await context.newPage();await home.goto(base+'/index.html');await home.waitForFunction(()=>window.OFFICIAL_ROUTE_MAP && OFFICIAL_ROUTE_MAP.BX['PUS-UBN'] && document.getElementById('destSelect').querySelector('option[value="UBN"]'));
-    const comparisons=await home.evaluate(()=>['KE','LJ','ZE','RS','TW','7C'].flatMap(code=>
+    const comparisons=await home.evaluate(()=>['KE','LJ','ZE','RS','TW','7C','BX'].flatMap(code=>
       AeroSourceTrust.getNotice(code,'2027-01').routesByGroup.flat().map(pair=>{
         const [dep,arr]=pair.split('-');
         if(!document.querySelector('#destSelect option[value="'+arr+'"]'))throw Error('missing destination '+arr);
@@ -125,8 +125,8 @@ async function main(){
       return {code,pair,dec:row.base?.amount,jan:row.target.amount,diff:row.comparison.difference};
     }),comparisons);
     assert.deepEqual(calculator,comparisons,'home and calculator agree on every January route, including missing baselines');
-    assert.equal(comparisons.length,338);
-    assert.equal(comparisons.filter(x=>x.diff!==undefined).length,324);
+    assert.equal(comparisons.length,376);
+    assert.equal(comparisons.filter(x=>x.diff!==undefined).length,362);
     await home.locator('#originAirportInput').fill('PUS');await home.locator('#destAirportInput').fill('UBN');await home.locator('#searchBtn').click();
     await home.locator('#routeArchive > summary').click();
     const homeBx=home.locator('#cardsGrid .al-card').filter({has:home.locator('a[href*="noticeDetail?id=4407"]')});

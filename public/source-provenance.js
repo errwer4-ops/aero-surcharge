@@ -1903,6 +1903,86 @@
     "method": "official_notice_JSON_table_review",
     "sha256": "cab6407bc46c07680d46ba8a14ce740e0d821539af029d23f2e7b6b82cfc4f40"
   }
+},
+{
+  "airline": "BX",
+  "month": "2027.01",
+  "status": "source_reconciled",
+  "sourceUrl": "https://www.airbusan.com/content/common/customercenter/noticeDetail?id=4442",
+  "currency": "USD",
+  "direction": "one_way",
+  "departureCountry": "KR",
+  "publishedAt": "2026-12-17",
+  "effectiveFrom": "2027-01-01",
+  "effectiveTo": "2027-01-31",
+  "sourceVerifiedAt": "2026-12-24T00:10:01.000Z",
+  "bands": [
+    "FUK / MYJ / KIX / NRT (PUS) / NGS / TAO / TAK / FSZ",
+    "NRT (ICN) / CTS / XIY / YNJ / DYG / HKG / MFM / TPE / KHH",
+    "SYX / UBN / CEB / KLO / DAD / CXR / VTE / BKI (PUS) / HAN / TAG / GUM / CNX (ICN)",
+    "BKK / DPS"
+  ],
+  "amounts": [
+    27,
+    48,
+    57,
+    66
+  ],
+  "routesByGroup": [
+    [
+      "PUS-FUK",
+      "ICN-FUK",
+      "PUS-MYJ",
+      "PUS-KIX",
+      "ICN-KIX",
+      "PUS-NRT",
+      "PUS-NGS",
+      "PUS-TAO",
+      "PUS-TAK",
+      "PUS-FSZ"
+    ],
+    [
+      "ICN-NRT",
+      "PUS-CTS",
+      "PUS-XIY",
+      "PUS-YNJ",
+      "PUS-DYG",
+      "PUS-HKG",
+      "ICN-HKG",
+      "PUS-MFM",
+      "PUS-TPE",
+      "PUS-KHH"
+    ],
+    [
+      "PUS-SYX",
+      "PUS-UBN",
+      "PUS-CEB",
+      "PUS-KLO",
+      "PUS-DAD",
+      "PUS-CXR",
+      "ICN-CXR",
+      "PUS-VTE",
+      "ICN-VTE",
+      "PUS-BKI",
+      "PUS-HAN",
+      "PUS-TAG",
+      "ICN-TAG",
+      "PUS-GUM",
+      "ICN-CNX"
+    ],
+    [
+      "PUS-BKK",
+      "ICN-BKK",
+      "PUS-DPS"
+    ]
+  ],
+  "evidence": {
+    "id": "BX-2027-01-20261224",
+    "file": "docs/review-evidence/20261224-bx-january.json",
+    "hashEncoding": "utf8_lf",
+    "method": "official_notice_browser_table_and_list_date",
+    "sha256": "d1fe5623ce1118404be748af251c2965bf929cf2de80191d89616750e41ed99b"
+  }
 }
 ]; // REVIEWED_MANIFEST
   function freeze(value) { if (value && typeof value === 'object') { Object.keys(value).forEach(function (key) { freeze(value[key]); }); Object.freeze(value); } return value; }
