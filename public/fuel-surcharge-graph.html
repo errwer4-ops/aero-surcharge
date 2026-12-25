@@ -87,6 +87,9 @@
     .change-down { color:#047857; font-weight:700; }
     .change-note{ font-size:var(--font-caption); color:var(--muted,#888); }
     .null-cell{ color:var(--muted,#aaa); font-size:var(--font-small); }
+    .graph-example{margin:12px 0 16px;padding:12px 16px;border-inline-start:3px solid #4f46e5;line-height:1.6;font-size:14px;overflow-wrap:anywhere}
+    .graph-example a{display:block;width:fit-content;padding:10px 0 4px;min-height:44px;color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+    .graph-example a:focus-visible{outline:2px solid #4f46e5;outline-offset:3px}
     .graph-notice{ font-size:var(--font-small); color:var(--muted,#888); margin-bottom:18px; line-height:1.7; }
     .graph-answer{background:#fff;border:1px solid var(--line,#e5e7eb);border-left:4px solid var(--blue,#0284C7);border-radius:10px;padding:14px 16px;margin:16px 0 18px;}
     .graph-answer-title{font-size:var(--font-lead);font-weight:800;color:var(--text,#111);margin-bottom:6px;}
@@ -112,7 +115,7 @@
       "name": "12월·1월 유류할증료 비교 | 항공사별 월별 추이",
       "description": "2026년 12월과 2027년 1월 발권분을 비교하세요. 1월 공시를 확인한 항공사는 대한항공·진에어·이스타항공·에어서울·트리니티항공·제주항공·에어부산입니다. 빈칸은 0원이 아닙니다. 12월 공시 9개사 확인. 아시아나는 1~16일 발권분, 에어프레미아는 결제일 기준입니다.",
       "inLanguage": "ko",
-      "dateModified": "2026-12-21",
+      "dateModified": "2026-12-25",
       "publisher": {
         "@type": "Organization",
         "name": "Aero Surcharge",
@@ -155,11 +158,11 @@
           }
         }
       ],
-      "dateModified": "2026-12-21",
+      "dateModified": "2026-12-25",
       "inLanguage": "ko"
     }
   ],
-  "dateModified": "2026-12-21"
+  "dateModified": "2026-12-25"
 }
 </script>
 </head>
@@ -214,6 +217,7 @@
     <div class="chart-legend" id="chartLegend"><div class="legend-item" style="cursor: default;"><span class="legend-dot" style="background:#4f46e5"></span>2026년 12월</div><div class="legend-item" style="cursor: default;"><span class="legend-dot" style="background:#b45309"></span>2027년 1월</div><div class="legend-item" style="cursor: default;"><span class="legend-tag">USD 공시</span><span style="color:var(--muted);font-size:var(--font-caption)">전체 보기: 항공사별 평균 금액</span></div></div>
   </div>
   <p class="graph-notice" data-i18n-html="graph.chartNote">최근 4개월은 2026년 10월부터 2027년 1월까지입니다. 전체를 선택하면 2026년 4월부터 표시합니다. 사이트 비교용 참고환율: 1 USD = 1,340.88 KRW. 실시간 시장환율·항공사 산정평균·실제 결제환율이 아닙니다.</p>
+  <div class="graph-example" id="graphExample"><span data-i18n="graph.example.text">같은 나리타행도 출발지에 따라 다릅니다. 에어부산 1인 편도 기준으로 12월 대신 1월에 발권하면 인천발은 23달러, 부산발은 13달러 내립니다.</span><a href="fuel-surcharge-calculator.html#compare-ICN-NRT-1" data-i18n="graph.example.link">인천 → 나리타 12월·1월 공시 비교</a></div>
   <details class="graph-details" id="graphDataDetails">
     <summary><span id="graphDataTitle" data-i18n="graph.tableTitle">항공사별 유류할증료 상세 데이터</span></summary>
     <p class="graph-notice" id="graphTablePeriod" hidden>1월 1~31일 발권 · 한국 출발 1인 편도 · 대한항공 (KE): 발권 2026.12.01~12.31 · 한국 출발 편도 · 아시아나항공 (OZ): 발권 2026.12.01~12.16 · 한국 출발 편도. 12.17 이후 통합 항공사 금액 별도 확인 · 에어프레미아 (YP): 에어프레미아(YP): 12월 1~31일 결제 · USD. 에어프레미아는 결제일로 요율을, 발권일 환율로 원화 환산액을 정합니다. · 제주항공 (7C): 12월 1~31일 발권 · 한국 출발 1인 편도 · USD · 진에어 (LJ): 발권 2026.12.01~12.31 · 한국 출발 편도 · USD · 항공사 GDS 공지 · 이스타항공 (ZE): 발권 2026.12.01~12.31 · 한국 출발 편도 · USD · 항공사 GDS 공지 · 트리니티항공: 발권 2026.12.01~12.31 · 한국 출발 편도 · 공시 KRW · 에어서울 (RS): 에어서울(RS): 12월 1~31일 발권 · 한국 출발 · KRW · 편도 · 에어부산 (BX): 발권 2026.12.01~12.31 · 한국 출발 편도 · 공시 USD</p>
@@ -299,7 +303,7 @@
 <div id="graphTooltip"></div>
 
 <script src="source-provenance.js?v=20261224"></script>
-<script src="_shared.js?v=20261224"></script>
+<script src="_shared.js?v=20261225"></script>
 <script src="december-notices.js?v=20261221"></script>
 <script src="air-premia-december.js?v=20261126"></script>
 <script src="air-seoul-december.js?v=20261221"></script>
@@ -1377,6 +1381,6 @@ renderPage();
 // Canvas text must be redrawn when the shared web font has finished loading.
 if(document.fonts)document.fonts.ready.then(function(){drawChart();});
 </script>
-<script src="graph-oct20.js?v=20261224"></script>
+<script src="graph-oct20.js?v=20261225"></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 (function(){
   'use strict';
-  var stamp='2026-12-21';
+  var stamp='2026-12-25';
   var october={
     KE:[49000,65800,98000,116200,162400,168000,226800,322000,362600],
     OZ:[53400,79400,104000,128700,153300,178000,202600,251900,301200],
@@ -134,6 +134,32 @@
     a.decemberTicketingEnd=valid?n.ticketingEnd:null;
   });
   // Keep the December archive intact. January is a separate, partially filed month.
+  var exampleCopy={
+  "ko": [
+    "같은 나리타행도 출발지에 따라 다릅니다. 에어부산 1인 편도 기준으로 12월 대신 1월에 발권하면 인천발은 23달러, 부산발은 13달러 내립니다.",
+    "인천 → 나리타 12월·1월 공시 비교"
+  ],
+  "en": [
+    "The departure airport matters. For one person flying one way to Narita on Air Busan, the January surcharge drops by USD 23 from Incheon and USD 13 from Busan compared with December.",
+    "Compare December and January · Incheon → Narita"
+  ],
+  "ja": [
+    "同じ成田行きでも出発地で差が出ます。エアプサンの1名片道の燃油加算額は、12月発券に比べ1月発券では仁川発で23米ドル、釜山発で13米ドル下がります。",
+    "仁川 → 成田の12月・1月発券分を比較"
+  ],
+  "zh": [
+    "同样飞往成田，出发地不同，降幅也不同。釜山航空1月出票的每人单程燃油附加费比12月少收23美元（仁川出发）或13美元（釜山出发）。",
+    "对比12月与1月出票金额 · 仁川 → 成田"
+  ],
+  "fr": [
+    "Le départ compte aussi. Pour un aller simple vers Narita avec Air Busan, la surcharge par personne baisse de 23 USD au départ d’Incheon et de 13 USD au départ de Busan entre les billets émis en décembre et en janvier.",
+    "Comparer décembre et janvier · Incheon → Narita"
+  ],
+  "de": [
+    "Der Abflugort zählt. Für einen einfachen Flug nach Narita mit Air Busan sinkt der Zuschlag bei Ausstellung im Januar gegenüber Dezember ab Incheon um 23 USD und ab Busan um 13 USD pro Person.",
+    "Dezember und Januar vergleichen · Incheon → Narita"
+  ]
+};
   var janLabels={
   "ko": [
     "2027년 1월",
@@ -348,6 +374,7 @@
     'graph.metaTitle':p.title,'graph.metaDesc':p.desc,'graph.pageSub':p.sub,'graph.h1':p.h1,'graph.notice':p.notice,'graph.intro':p.intro,
     'graph.answer.title':p.answerTitle,'graph.answer.body':p.answerBody,'graph.card1.title':p.card1,'graph.card1.body':p.card1Body,
     'graph.card2.title':p.card2,'graph.card2.body':p.card2Body,'graph.filter.oct':p.oct,'graph.th.oct':p.thOct,'graph.th.change':p.change,
+    'graph.example.text':exampleCopy[lang][0],'graph.example.link':exampleCopy[lang][1],
     'graph.chartNote':p.note,'graph.tableNote':p.table,'graph.faq.a1':p.faq1,'graph.faq.q2':p.faqQ,'graph.faq.a2':p.faqA,'graph.related.may':p.related,
     'graph.filter.nov':p.nov,'graph.th.nov':p.thNov,'graph.pending.nov':p.pending,'graph.notice.oct':p.octNotice,'graph.notice.nov':p.novNotice,
     'graph.filter.jan':janLabels[lang][0],'graph.th.jan':janLabels[lang][0],'graph.pending.jan':janLabels[lang][1],
@@ -382,10 +409,18 @@
   var ogTitle=document.querySelector('meta[property="og:title"]');if(ogTitle)ogTitle.content=packs.ko.title;
   var ogDesc=document.querySelector('meta[property="og:description"]');if(ogDesc)ogDesc.content=packs.ko.desc;
   document.querySelectorAll('script[type="application/ld+json"]').forEach(function(node){try{var data=JSON.parse(node.textContent);data.dateModified=stamp;if(data['@type']==='WebPage'){data.name=packs.ko.title;data.description=packs.ko.desc;}node.textContent=JSON.stringify(data);}catch(e){}});
+  function syncExample(){
+    var example=document.getElementById('graphExample');
+    if(example)example.hidden=filterState.month!=='jan'||(filterState.airline!=='all'&&filterState.airline!=='BX');
+  }
+  ['filterMonth','filterAirline'].forEach(function(id){
+    document.getElementById(id).addEventListener('change',syncExample);
+  });
   var renderBase=renderPage;
   renderPage=function(){
     syncPeriodCopy();
     renderBase();
+    syncExample();
     if(rs&&rs.renderGraph)rs.renderGraph();
     var l=(window.SHARED_STATE&&SHARED_STATE.lang)||'ko',p=packs[l]||packs.en;
     document.title=p.title;
