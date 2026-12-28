@@ -1,6 +1,14 @@
 (function () {
   'use strict';
   // Presentation only: the release remains the owner of market facts and dates.
+  var naritaFareExample = {
+  "ko": "대한항공 인천→나리타 1인 편도 할증료는 12월 69,500원에서 1월 46,600원으로 내립니다. 다른 조건이 같다면 기본 운임이 22,900원 오를 때 두 달의 결제 총액이 같아집니다.",
+  "en": "On Korean Air from Incheon to Narita, the one-way surcharge per person falls from KRW 69,500 in December to KRW 46,600 in January. A KRW 22,900 rise in the base fare would leave the total unchanged if all other charges stay the same.",
+  "ja": "大韓航空の仁川発成田行きは1人片道の燃油サーチャージが12月の69,500ウォンから1月は46,600ウォンに下がります。他の条件が同じなら、基本運賃が22,900ウォン上がると支払総額は同じです。",
+  "zh": "大韩航空仁川至成田的单人单程燃油附加费从12月的69,500韩元降至1月的46,600韩元。其他费用不变时，若基础票价上涨22,900韩元，两个月的支付总额就相同。",
+  "fr": "Sur un aller simple Incheon–Narita avec Korean Air, la surcharge par personne passe de 69 500 KRW en décembre à 46 600 KRW en janvier. Si les autres frais restent identiques, une hausse de 22 900 KRW du tarif de base annule la baisse.",
+  "de": "Bei Korean Air sinkt der Zuschlag pro Person für den Hinflug von Incheon nach Narita von 69.500 KRW im Dezember auf 46.600 KRW im Januar. Steigt der Grundpreis um 22.900 KRW, bleibt der Gesamtpreis bei sonst gleichen Kosten gleich."
+};
   var copy = {
     ko: {
       eyebrow:'발권 전 확인', title:'{month} 유류할증료, 지금 발권할까요?',
@@ -105,6 +113,7 @@
     var pack=window.AERO_MARKET_RELEASE&&window.AERO_MARKET_RELEASE.packs[l];
     var guide=pack&&pack.bookingGuide;
     if(guide&&guide.targetMonth===n.forecastTargetMonth){result.lead=guide.lead;result.flexibleBody=guide.flexibleBody;}
+    if(n.currentAppliedMonth==="2026-12" && n.forecastTargetMonth==="2027-01" && n.januaryOfficialAmounts?.KE?.[1]===46600 && n.decemberOfficialAmounts?.KE?.amounts?.[1]===69500 && naritaFareExample[l]) result.reason=naritaFareExample[l];
     return result;
   }
   function currentBrief(p,n,c) {
