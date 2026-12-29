@@ -320,15 +320,32 @@
     search('month');
     el('savingBaseMonth').focus();
   });
+  // Direct opens, restored history and reloads are not new comparison actions.
+  function trackLinkedComparison(){
+    var navigation=window.performance?.getEntriesByType?.('navigation')[0];
+    if(navigation?.type!=='navigate'||!document.referrer||!window.AeroAnalytics?.consent?.()?.analytics)return;
+    var from=new URL(document.referrer);
+    if(from.origin!==location.origin)return;
+    var placement={'/forecast':'forecast_compare','/fuel-surcharge-graph':'graph_compare'}[from.pathname.replace(/\.html$/,'')];
+    if(!placement)return;
+    var context=bridge.getContext(),value=conditions(context);
+    var compared=getRows(context,value).filter(function(row){return row.comparison.valid;});
+    if(!compared.length||!el('savingTableWrap').querySelector('tr[data-airline]'))return;
+    track('month_compare',{origin:value.origin,destination:value.destination,placement:placement,
+      base_month:value.baseMonth,compare_month:value.targetMonth,result_status:'valid',
+      result_count:compared.length,trip_type:value.trip===2?'round_trip_estimate':'one_way'},'linked-comparison');
+  }
   function initializeConditions(){
     installNoticeRouteSupport();
+    var linked=false;
     if(!restored){
       restored=true;
       var pair=/^#compare-([A-Z]{3})-([A-Z]{3})-([12])$/.exec(location.hash);
-      var linked=pair&&restore({origin:pair[1],destination:pair[2],airline:'all',passengers:1,trip:Number(pair[3]),baseMonth:'2026-12',targetMonth:'2027-01'});
+      linked=pair&&restore({origin:pair[1],destination:pair[2],airline:'all',passengers:1,trip:Number(pair[3]),baseMonth:'2026-12',targetMonth:'2027-01'});
       if(!linked&&store.state.recent)restore(store.state.recent);
     }
     bridge.update();
+    if(linked)trackLinkedComparison();
   }
   document.addEventListener('aero:calculator-ready',initializeConditions);
   document.addEventListener('aero:source-provenance-ready',function(){bridge.update();});
