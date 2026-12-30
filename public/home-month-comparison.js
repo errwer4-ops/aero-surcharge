@@ -13,8 +13,8 @@
   function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
   function routeRow(airline,dep,arr){
     var code=airline.code;
-    var next=core.groupedRecord(trust.getNotice(code,'2027-01'),dep,arr);
-    var dec=trust.getNotice(code,'2026-12'), base=null;
+    var next=core.groupedRecord(trust.getComparisonNotice(code,'2027-01'),dep,arr);
+    var dec=trust.getComparisonNotice(code,'2026-12'), base=null;
     if(dec&&dec.routesByGroup)base=core.groupedRecord(dec,dep,arr);
     else if(dec&&(code==='KE'||code==='BX')){
       var pos=code==='BX'?core.officialRouteGroupIndex(window.AeroDecemberNotices.getNotice(code),dep,arr):window.AeroHomePlatform.selectedIndex(code,dep,arr);
@@ -51,6 +51,7 @@
     document.querySelector('#routeArchive > summary').textContent=c[10];
     box.innerHTML='<h2>'+c[0]+'</h2><p>'+(example?c[1]+' · ':'')+c[mult===2?5:4]+'</p>'+
       (body?'<table><caption class="sr-only">'+dep+' → '+arr+' · '+c[11]+'</caption><thead><tr><th scope="col">'+c[2]+'</th><th scope="col">2026.12</th><th scope="col">2027.01</th><th scope="col">'+c[3]+'</th></tr></thead><tbody>'+body+'</tbody></table><p>'+c[6]+'</p>':'<p>'+c[9]+'</p>')+
+      (rows.some(function(r){return r.code==='YP';})?'<p>'+esc(trust.paymentNote(window.getCurrentLang()))+'</p>':'')+
       '<div class="month-links">'+(body?'<a href="fuel-surcharge-calculator.html#compare-'+dep+'-'+arr+'-'+mult+'">'+c[7]+' →</a>':'')+'<a href="fuel-surcharge-graph.html">'+c[8]+' →</a></div>';
     return rows;
   }

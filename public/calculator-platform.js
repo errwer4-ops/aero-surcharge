@@ -79,7 +79,7 @@
     // December applicability adds lookup choices without changing older route bands.
     var twDecember=window.AeroDecemberNotices&&window.AeroDecemberNotices.getNotice('TW');
     var trust=window.AeroSourceTrust;
-    var january=['KE','LJ','ZE','TW','RS','7C','BX'].map(function(code){return trust&&trust.getNotice(code,'2027-01');});
+    var january=['KE','LJ','ZE','TW','RS','7C','BX','YP'].map(function(code){return trust&&trust.getComparisonNotice(code,'2027-01');});
     [twDecember].concat(january).forEach(function(notice){
       var airline=notice&&(notice.airline||notice.code);
       if(notice&&Array.isArray(notice.routesByGroup))notice.routesByGroup.forEach(function(group,index){
@@ -102,8 +102,8 @@
     return notice.displayBandIndices?(notice.displayBandIndices[index]===null?-1:notice.displayBandIndices[index]):index;
   }
   function recordFor(context,code,month){
-    if(month==='2027-01'||(code==='RS'&&month==='2026-12')){
-      var jan=window.AeroSourceTrust&&window.AeroSourceTrust.getNotice(code,month);
+    if(month==='2027-01'||((code==='RS'||code==='YP')&&month==='2026-12')){
+      var jan=window.AeroSourceTrust&&window.AeroSourceTrust.getComparisonNotice(code,month);
       var rowMatch=bridge.findRow(code,context.origin+'-'+context.destination);
       var basis=rowMatch&&(rowMatch.row.range||rowMatch.row.label);
       if(code==='BX'&&jan)basis='route-group-'+(core.officialRouteGroupIndex(jan,context.origin,context.destination)+1);
@@ -195,10 +195,11 @@
   function info(record){
     if(!record)return '<span class="calculator-pending">'+t('확인 중','Checking')+'</span>';
     var verified=core.isConfirmed(record);
+    function shownDate(value){return record.applicationBasis==='payment_date'&&value?value.slice(0,10):value;}
     var status=verified?t('공시 확인 완료','Notice confirmed'):t('확인 중','Checking');
     return '<span class="calculator-status">'+status+'</span><div class="calculator-source">'+(record.sourceUrl?'<a href="'+esc(record.sourceUrl)+'" target="_blank" rel="noopener noreferrer">'+t('공시 원문','Original notice')+'</a>':t('출처 확인 중','Checking source'))+
-      '<span>'+t('발표일: ','Published: ')+esc(record.publishedAt||t('미기록','not recorded'))+'</span><span>'+t('확인일: ','Checked: ')+esc(verified&&record.verifiedAt||t('미기록','not recorded'))+'</span><span>'+t('수집일: ','Collected: ')+esc(record.collectedAt||t('미기록','not recorded'))+'</span>'+
-      (record.effectiveFrom?'<span>'+t('발권 적용: ','Ticketing: ')+esc(record.effectiveFrom)+' – '+esc(record.effectiveTo)+'</span>':'')+
+      '<span>'+t('발표일: ','Published: ')+esc(shownDate(record.publishedAt)||t('미기록','not recorded'))+'</span><span>'+t('확인일: ','Checked: ')+esc(verified&&shownDate(record.verifiedAt)||t('미기록','not recorded'))+'</span><span>'+t('수집일: ','Collected: ')+esc(shownDate(record.collectedAt)||t('미기록','not recorded'))+'</span>'+
+      (record.effectiveFrom?'<span>'+(record.applicationBasis==='payment_date'?({ko:'결제일 기준 ',en:'Payment dates ',ja:'決済日 ',zh:'付款日期 ',fr:'Paiement ',de:'Zahlung '})[window.getCurrentLang()]:t('발권 적용: ','Ticketing: '))+esc(record.effectiveFrom)+' – '+esc(record.effectiveTo)+'</span>':'')+
       (record.airline==='OZ'&&record.month==='2026-12'?'<span>'+esc(decemberPeriodNote())+'</span>':'')+'</div>';
   }
   function nativeCell(record,multiplier){return record?'<strong>'+esc(amount(record.amount*multiplier,record.currency))+'</strong><span class="calculator-unit">'+t('1인 편도 ','Per person, one way ')+esc(amount(record.amount,record.currency))+'</span>'+info(record):info(null);}
@@ -231,7 +232,7 @@
     badge.textContent=value.baseMonth+' → '+value.targetMonth;
     var note=document.querySelector('.saving-note');if(note)note.textContent=t('‘확인 중’은 사이트의 확인 상태이며 항공사의 미공시를 뜻하지 않습니다. 최종 금액은 예약 화면에서 확인하세요.','“Checking” refers to this site’s review, not whether the airline has published a notice. Confirm the final amount when booking.');
     if(note&&(value.baseMonth==='2026-12'||value.targetMonth==='2026-12')&&(value.airline==='all'||value.airline==='OZ'))note.appendChild(document.createTextNode(' '+decemberPeriodNote()));
-    document.querySelectorAll('.saving-metric-label')[1].textContent=t('통화별 최저액','Lowest by currency');
+    document.querySelectorAll('.saving-metric-label')[1].textContent={"ko":"발권 기준 통화별 최저액","en":"Lowest by currency on issue","ja":"発券基準の通貨別最低額","zh":"按出票日计各币种最低额","fr":"Minimum à l’émission par devise","de":"Minimum je Währung bei Ausstellung"}[window.getCurrentLang()];
     var headers=el('savingTableWrap').querySelectorAll('thead th');
     [t('항공사 · 노선 · 부과 기준','Airline · route · charging basis'),value.baseMonth,value.targetMonth,t('월별 차액 · 변동률','Monthly difference · change')].forEach(function(label,i){if(headers[i])headers[i].textContent=label;});
     el('savingTableWrap').querySelectorAll('tbody tr').forEach(function(row){row.children[1].setAttribute('data-month',value.baseMonth);row.children[2].setAttribute('data-month',value.targetMonth);row.children[3].setAttribute('data-label',t('월별 차액 · 변동률','Monthly difference · change'));});
@@ -247,11 +248,14 @@
     var value=conditions(context),rows=getRows(context,value),multiplier=context.passengers*context.trip;
     rows.sort(function(a,b){return Number(b.comparison.valid)-Number(a.comparison.valid);});
     var available=rows.filter(function(row){return row.base||row.target;});
-    var lowest=core.lowestVerified(rows.map(function(row){return row.target;}));
+    // The headline compares issuance-based amounts only. YP has a separate payment schedule.
+    var paymentBased=available.some(function(row){return row.code==='YP';})&&[value.baseMonth,value.targetMonth].some(function(m){return m==='2026-12'||m==='2027-01';});
+    var lowest=core.lowestVerified(rows.filter(function(row){return row.code!=='YP'||!['2026-12','2027-01'].includes(value.targetMonth);}).map(function(row){return row.target;}));
     el('savingCarrierCount').textContent=String(available.length);
     el('savingBestJune').textContent=Object.keys(lowest).map(function(currency){return amount(lowest[currency]*multiplier,currency);}).join(' / ')||'—';
     el('savingHeadline').textContent=context.route?context.origin+' → '+context.destination:t('노선을 선택하세요','Choose a route');
     el('savingImpact').textContent=t('항공사 간 차이는 같은 통화 안에서 확인하세요. 월별 차액 = 비교 월 − 기준 월.','Compare airlines within each currency. Monthly difference = comparison month − baseline month.');
+    if(paymentBased)el('savingImpact').textContent+=' '+window.AeroSourceTrust.paymentNote(window.getCurrentLang());
     var table=el('savingTableWrap');
     table.innerHTML=rows.length?'<table class="saving-table calculator-month-table"><caption>'+esc(context.origin+' → '+context.destination+' · '+value.baseMonth+' → '+value.targetMonth)+'</caption><thead><tr><th></th><th></th><th></th><th></th></tr></thead><tbody>'+rows.map(function(row){return '<tr data-airline="'+esc(row.code)+'"><td><span class="saving-airline-name">'+esc(row.name)+' ('+row.code+')</span><span class="saving-route-note">'+esc(context.origin+' → '+context.destination)+'</span><span class="calculator-unit">'+esc(row.base&&row.base.band||'—')+' → '+esc(row.target&&row.target.band||'—')+'</span></td><td>'+nativeCell(row.base,multiplier)+'</td><td>'+nativeCell(row.target,multiplier)+'</td><td>'+delta(row,multiplier)+'</td></tr>';}).join('')+'</tbody></table>':'<div class="saving-empty">'+t('선택한 노선의 공식 데이터를 찾을 수 없습니다. 출발지와 도착지를 다시 선택하세요.','No official data for this route. Please select an origin and destination.')+'</div>';
     table.dataset.resultStatus=available.length?'valid':'no_result';

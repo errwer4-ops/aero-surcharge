@@ -164,50 +164,50 @@
   "ko": [
     "2027년 1월",
     "1월 공시 확인 중",
-    "1월 1~31일 발권 · 한국 출발 1인 편도",
-    "1월 공시를 확인한 항공사는 대한항공·진에어·이스타항공·에어서울·트리니티항공·제주항공·에어부산입니다. 빈칸은 0원이 아닙니다.",
+    "1월 1~31일 발권 · 한국 출발 1인 편도 · YP 결제일",
+    "1월 공시를 확인한 항공사는 대한항공·진에어·이스타항공·에어서울·트리니티항공·제주항공·에어부산·에어프레미아입니다. 빈칸은 0원이 아닙니다. 에어프레미아(YP)는 결제일로 요율을 정하고 발권일 환율로 원화로 환산합니다.",
     "12월 → 1월 비교"
   ],
   "en": [
     "January 2027",
     "January unverified",
-    "Issued Jan 1–31 · one way from Korea per person",
-    "January notices are verified for KE, LJ, ZE, RS, TW, 7C and BX. Gaps indicate missing amounts, not zero.",
+    "Issued Jan 1–31 · one way from Korea per person · YP payment date",
+    "January notices are verified for KE, LJ, ZE, RS, TW, 7C, BX and YP. Gaps indicate missing amounts, not zero. Air Premia (YP) uses the payment date for the rate and the ticket issue date for conversion to KRW.",
     "Dec → Jan comparison"
   ],
   "ja": [
     "2027年1月",
     "1月は未確認",
-    "1月1〜31日発券・韓国発1名片道",
-    "1月はKE・LJ・ZE・RS・TW・7C・BXの公示を確認済みです。空欄は金額未確認で、0円ではありません。",
+    "1月1〜31日発券・韓国発1名片道 · YP 決済日",
+    "1月はKE・LJ・ZE・RS・TW・7C・BX・YPの公示を確認済みです。空欄は金額未確認で、0円ではありません。 エアプレミア（YP）は決済日で金額が決まり、発券日の為替レートでウォンに換算します。",
     "12月 → 1月の比較"
   ],
   "zh": [
     "2027年1月",
     "1月待核实",
-    "1月1日至31日出票 · 韩国出发每人单程",
-    "1月已核实 KE、LJ、ZE、RS、TW、7C、BX 的公告。空白表示暂无金额，并非零元。",
+    "1月1日至31日出票 · 韩国出发每人单程 · YP 付款日",
+    "1月已核实 KE、LJ、ZE、RS、TW、7C、BX、YP 的公告。空白表示暂无金额，并非零元。 普莱米娅航空（YP）按付款日确定费率，按出票日汇率折算韩元。",
     "12月 → 1月对比"
   ],
   "fr": [
     "Janvier 2027",
     "Janvier non vérifié",
-    "Billets émis du 1 au 31 janvier · aller simple par personne au départ de Corée",
-    "Les avis de janvier sont vérifiés pour KE, LJ, ZE, RS, TW, 7C et BX. Une case vide indique un montant inconnu.",
+    "Billets émis du 1 au 31 janvier · aller simple par personne au départ de Corée · YP paiement",
+    "Les avis de janvier sont vérifiés pour KE, LJ, ZE, RS, TW, 7C, BX et YP. Une case vide indique un montant inconnu. Chez Air Premia (YP), la date de paiement fixe le montant et le taux du jour d’émission sert à la conversion en KRW.",
     "Déc. → janv."
   ],
   "de": [
     "Januar 2027",
     "Januar ungeprüft",
-    "Ausstellung 1.–31. Januar · ab Korea pro Person und Strecke",
-    "Für Januar sind KE, LJ, ZE, RS, TW, 7C und BX bestätigt. Leere Felder stehen für fehlende Beträge.",
+    "Ausstellung 1.–31. Januar · ab Korea pro Person und Strecke · YP Zahlungstag",
+    "Für Januar sind KE, LJ, ZE, RS, TW, 7C, BX und YP bestätigt. Leere Felder stehen für fehlende Beträge. Bei Air Premia (YP) zählt der Zahlungstag für den Zuschlag und der Ausstellungstag für den Wechselkurs in KRW.",
     "Dez. → Jan."
   ]
 };
   AIRLINES.forEach(function(a){
-    var jan=window.AeroSourceTrust&&window.AeroSourceTrust.getNotice(a.code,'2027-01');
-    var dec=window.AeroSourceTrust&&window.AeroSourceTrust.getNotice(a.code,'2026-12');
-    if(a.code!=='RS')dec=window.AeroDecemberNotices&&window.AeroDecemberNotices.getNotice(a.code);
+    var jan=window.AeroSourceTrust&&window.AeroSourceTrust.getComparisonNotice(a.code,'2027-01');
+    var dec=window.AeroSourceTrust&&window.AeroSourceTrust.getComparisonNotice(a.code,'2026-12');
+    if(a.code!=='RS'&&a.code!=='YP')dec=window.AeroDecemberNotices&&window.AeroDecemberNotices.getNotice(a.code);
     var valid=jan&&dec&&jan.status==='source_reconciled'&&jan.currency===a.currency&&
       jan.bands.length===dec.bands.length&&jan.bands.every(function(b,i){return b===dec.bands[i];});
     var indices=valid&&(dec.displayBandIndices||jan.amounts.map(function(_,i){return i;}));

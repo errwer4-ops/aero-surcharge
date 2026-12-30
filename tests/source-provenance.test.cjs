@@ -8,7 +8,7 @@ const { normalizeRecord } = require('../lib/validation');
 const { reconcileRecord } = require('../lib/validation/provenance');
 const notices = loadNotices(fs.readFileSync('public/_shared.js', 'utf8'));
 function row(code = '7C', month = '2026.11', index = 0) {
-  const entry = trust.getNotice(code, month);
+  const entry = trust.getComparisonNotice(code, month);
   return { airline: code, month, currency: entry.currency, sourceUrl: entry.sourceUrl,
     direction: entry.direction, departureCountry: entry.departureCountry,
     bandIndex: index, band: entry.bands[index], amount: entry.amounts[index] };
@@ -119,7 +119,7 @@ test('reviewed manifest is immutable and independent receipts agree', () => {
   const receipt = JSON.parse(fs.readFileSync('docs/review-evidence/source-reconciliation.json', 'utf8'));
   const january = require('../docs/review-evidence/20261217-market-sources.json');
   const janEntries = trust.manifest.filter(entry => entry.month === '2027.01');
-  assert.deepEqual(janEntries.map(n=>n.airline), ['KE','LJ','ZE','RS','TW','7C','BX']);
+  assert.deepEqual(janEntries.map(n=>n.airline), ['KE','LJ','ZE','RS','TW','7C','BX','YP']);
   const extra = require('../docs/review-evidence/20261218-market-sources.json');
   for (const notice of extra.notices) {
     const {evidence, ...reviewed} = trust.getNotice(notice.airline, '2027.01');
@@ -229,4 +229,20 @@ test('common six-language overview counts only source-reconciled notices and kee
   delete context.window.AeroSourceTrust;
   vm.runInNewContext(shared.slice(start, end), context);
   assert.equal(context.window.NOVEMBER_2026_SOURCE_REVIEW.verifiedCount, 0);
+});
+
+test('YP payment periods and ticketing FX apply to exactly the reviewed routes',()=>{
+  const receipt=require('../docs/review-evidence/20261230-yp.json');
+  for(const item of receipt.notices){
+    const {evidence,...notice}=trust.getComparisonNotice('YP',item.month);
+    assert.equal(trust.getNotice('YP',item.month),null);
+    assert.equal(trust.evaluate({...row('YP',item.month,0),route:'ICN-NRT'}).status,'unresolved');
+    const conditions={applicationBasis:'payment_date',conversionBasis:'ticketing_date'};
+    assert.deepEqual(notice,item);
+    assert.equal(notice.applicationBasis,'payment_date');
+    assert.equal(notice.conversionBasis,'ticketing_date');
+    assert.deepEqual(notice.displayBandIndices,[0,1,null,2,3,4,5]);
+    notice.routesByGroup.forEach((group,i)=>group.forEach(route=>assert.equal(trust.evaluate({...conditions,...row('YP',item.month,i),route}).status,'verified')));
+    for(const route of ['ICN-JFK','PUS-NRT','NRT-ICN','ICN-HKG'])assert.equal(trust.evaluate({...conditions,...row('YP',item.month,0),route}).status,'unresolved');
+  }
 });

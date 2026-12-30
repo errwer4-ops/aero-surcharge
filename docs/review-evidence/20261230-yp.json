@@ -1,0 +1,136 @@
+{
+  "notices": [
+    {
+      "airline": "YP",
+      "month": "2026.12",
+      "status": "source_reconciled",
+      "sourceUrl": "https://www.airpremia.com/a/ko/customer/notice/821",
+      "currency": "USD",
+      "direction": "one_way",
+      "departureCountry": "KR",
+      "publishedAt": "2026-11-24T15:00:34+09:00",
+      "effectiveFrom": "2026-12-01",
+      "effectiveTo": "2026-12-31",
+      "sourceVerifiedAt": "2026-12-30T00:12:56.304Z",
+      "applicationBasis": "payment_date",
+      "conversionBasis": "ticketing_date",
+      "bands": [
+        "~999",
+        "1000~1499",
+        "2000~2499",
+        "4000~4999",
+        "5000~6499",
+        "6500~"
+      ],
+      "amounts": [
+        45,
+        59,
+        99,
+        173,
+        218,
+        273
+      ],
+      "routesByGroup": [
+        [
+          "ICN-NRT",
+          "ICN-CTS",
+          "ICN-NGB"
+        ],
+        [
+          "ICN-HKG"
+        ],
+        [
+          "ICN-SGN",
+          "ICN-BKK"
+        ],
+        [
+          "ICN-HNL"
+        ],
+        [
+          "ICN-LAX",
+          "ICN-SFO"
+        ],
+        [
+          "ICN-IAD",
+          "ICN-EWR"
+        ]
+      ],
+      "displayBandIndices": [
+        0,
+        1,
+        null,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "airline": "YP",
+      "month": "2027.01",
+      "status": "source_reconciled",
+      "sourceUrl": "https://www.airpremia.com/a/ko/customer/notice/837",
+      "currency": "USD",
+      "direction": "one_way",
+      "departureCountry": "KR",
+      "publishedAt": "2026-12-29T15:30:34+09:00",
+      "effectiveFrom": "2027-01-01",
+      "effectiveTo": "2027-01-31",
+      "sourceVerifiedAt": "2026-12-30T00:12:56.304Z",
+      "applicationBasis": "payment_date",
+      "conversionBasis": "ticketing_date",
+      "bands": [
+        "~999",
+        "1000~1499",
+        "2000~2499",
+        "4000~4999",
+        "5000~6499",
+        "6500~"
+      ],
+      "amounts": [
+        30,
+        40,
+        66,
+        116,
+        146,
+        182
+      ],
+      "routesByGroup": [
+        [
+          "ICN-NRT",
+          "ICN-CTS",
+          "ICN-NGB"
+        ],
+        [
+          "ICN-HKG"
+        ],
+        [
+          "ICN-SGN",
+          "ICN-BKK"
+        ],
+        [
+          "ICN-HNL"
+        ],
+        [
+          "ICN-LAX",
+          "ICN-SFO"
+        ],
+        [
+          "ICN-IAD",
+          "ICN-EWR"
+        ]
+      ],
+      "displayBandIndices": [
+        0,
+        1,
+        null,
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  ],
+  "airportReference": "https://www.airpremia.com/a/ko/customer/notice/schedule/805",
+  "review": "Korea departures only. Payment selects the USD schedule. KRW uses the ticketing date exchange rate. Infants under two without a seat exempt. No retroactive adjustment. Only listed routes, no inferred 1500–1999 amount."
+}

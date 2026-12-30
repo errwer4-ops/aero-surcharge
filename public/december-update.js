@@ -328,6 +328,15 @@
   }
 };
   var airPremia=window.AeroAirPremiaDecember, yp=airPremia&&api.getNotice('YP')===airPremia.notice?airPremia:null;
+  // The home archive may show YP without registering it as an issuance-based fare.
+  if(!yp&&airPremia&&document.getElementById('monthPreview')){
+    var receipt=window.AeroSourceTrust.getComparisonNotice('YP','2026.12');
+    if(receipt&&receipt.applicationBasis==='payment_date'&&receipt.sourceUrl===airPremia.notice.url&&JSON.stringify(receipt.amounts)===JSON.stringify(airPremia.notice.amounts)){
+      yp=airPremia;
+      var issuanceApi=api;
+      api=Object.assign({},api,{notices:api.notices.concat(yp.notice),getNotice:function(code){return code==='YP'?yp.notice:issuanceApi.getNotice(code);}});
+    }
+  }
   if(yp)Object.keys(copy).forEach(function(lang){
     var c=copy[lang],a=yp.copy[lang];
     Object.assign(c,{summary:a.summary,count:a.count,pending:a.pending,yp:a.yp,guide:a.guide,ypBasis:a.basis});

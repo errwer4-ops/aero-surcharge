@@ -19,7 +19,7 @@
     var trust = evaluator || root.AeroSourceTrust;
     if (!trust && typeof module === 'object' && module.exports) { try { trust=require('./source-provenance.js'); } catch (_) {} }
     if (!trust || typeof trust.evaluate !== 'function') return {status:'unresolved',reason:'source_verification_unavailable'};
-    return trust.evaluate({airline:record.airline,month:record.month,currency:record.currency,sourceUrl:record.sourceUrl,amount:record.amount,bandIndex:record.bandIndex,band:record.sourceBand,direction:record.direction,departureCountry:record.departureCountry,route:record.origin+'-'+record.destination});
+    return trust.evaluate({applicationBasis:record.applicationBasis,conversionBasis:record.conversionBasis,airline:record.airline,month:record.month,currency:record.currency,sourceUrl:record.sourceUrl,amount:record.amount,bandIndex:record.bandIndex,band:record.sourceBand,direction:record.direction,departureCountry:record.departureCountry,route:record.origin+'-'+record.destination});
   }
   function technicallyValid(record) {
     return !!record && record.validationStatus==='passed' && money(record.amount) && month(record.month) && /^[A-Z0-9]{2}$/.test(record.airline||'') && /^[A-Z]{3}$/.test(record.origin||'') && /^[A-Z]{3}$/.test(record.destination||'') && /^[A-Z]{3}$/.test(record.currency||'') && typeof record.basis==='string' && !!record.basis && record.direction==='one_way' && !!safeUrl(record.sourceUrl) && ![record.effectiveFrom,record.effectiveTo].some(function(date){return date && (!Number.isFinite(Date.parse(date)) || date.slice(0,7)!==record.month);});
@@ -38,7 +38,7 @@
     var i=officialRouteGroupIndex(notice,origin,destination);
     if(i<0 || !money(notice.amounts[i]))return null;
     var band=notice.bands[i];
-    return reconcile({airline:notice.airline,month:notice.month.replace('.','-'),origin:origin,destination:destination,
+    return reconcile({applicationBasis:notice.applicationBasis,conversionBasis:notice.conversionBasis,airline:notice.airline,month:notice.month.replace('.','-'),origin:origin,destination:destination,
       currency:notice.currency,direction:notice.direction,departureCountry:notice.departureCountry,
       basis:notice.airline==='ZE'?'route-group-'+(i+1):basis||band,
       band:band,sourceBand:band,bandIndex:i,amount:notice.amounts[i],
@@ -49,6 +49,7 @@
     if (!base || !target || !money(base.amount) || !money(target.amount)) return { valid:false, reason:'missing' };
     if (!isConfirmed(base,evaluator) || !isConfirmed(target,evaluator)) return { valid:false, reason:'unconfirmed' };
     if (!month(base.month) || !month(target.month) || base.month === target.month) return { valid:false, reason:'same_month' };
+    if (base.applicationBasis!==target.applicationBasis || base.conversionBasis!==target.conversionBasis) return {valid:false,reason:'conditions'};
     if (['airline','origin','destination','basis','sourceBand','currency','direction'].some(function (key) { return !base[key] || base[key] !== target[key]; })) return { valid:false, reason:'conditions' };
     var difference = target.amount - base.amount;
     return { valid:true, difference:difference, percent:base.amount === 0 ? null : difference / base.amount * 100, currency:base.currency };

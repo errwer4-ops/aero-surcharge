@@ -15,13 +15,14 @@ const currencies = ['KRW', 'USD', 'JPY', 'EUR', 'GBP', 'CNY', 'AUD', 'SGD', 'HKD
 const reviewed = trust.manifest.filter(n => n.month === '2026.11' && n.status === 'source_reconciled');
 assert.equal(reviewed.length, 9, 'nine independently reviewed November notices');
 const decemberReviewed = trust.manifest.filter(n => n.month === '2026.12' && n.status === 'source_reconciled');
-assert.deepEqual(decemberReviewed.map(n=>n.airline).sort(),['7C','BX','KE','LJ','OZ','RS','TW','ZE'],'eight December notices independently reviewed');
+assert.deepEqual(decemberReviewed.map(n=>n.airline).sort(),['7C','BX','KE','LJ','OZ','RS','TW','YP','ZE'],'nine December notices independently reviewed');
 const decemberExpected = Object.fromEntries(decemberReviewed.map(n=>[n.airline,n]));
-// YP is a separately reviewed, payment-date notice, outside the common
+// YP is reviewed by payment date. Check against a second receipt outside the
 // ticket-issuance calculator manifest. Use independent source evidence here.
 const ypDecember = require('../docs/review-evidence/20261127-yp-december-graph.json');
 assert.deepEqual(ypDecember.amounts,[45,59,99,173,218,273]);
 assert.equal(ypDecember.applicationBasis,'payment_date');
+assert.deepEqual(decemberExpected.YP.amounts,ypDecember.amounts);
 decemberExpected.YP={currency:ypDecember.currency,sourceUrl:ypDecember.sourceUrl,amounts:ypDecember.displayAmounts};
 const rsDecember=require('../docs/review-evidence/20261201-rs-december.json').notice;
 assert.deepEqual(rsDecember.amounts,[64200,73600,91000,104400,112400]);
@@ -232,7 +233,7 @@ async function verifyDecemberTooltip(page,x,label){
     report.currencySelectorOptions=await page.locator('#navCurr option').evaluateAll(options=>options.map(option=>option.value));
     assert.deepEqual([...report.currencySelectorOptions].sort(),[...currencies].sort(),'nine real currency options');
     assert.deepEqual(initial.monthKeys,['dec','jan']);
-    assert.deepEqual(initial.points.filter(p=>p.month==='jan').map(p=>p.code).sort(),['7C','BX','KE','LJ','RS','TW','ZE']);
+    assert.deepEqual(initial.points.filter(p=>p.month==='jan').map(p=>p.code).sort(),['7C','BX','KE','LJ','RS','TW','YP','ZE']);
     verifyDecember(initial,'initial December');
     await page.selectOption('#filterMonth','recent4');
     verifyNovember(await capture(page),'recent four');

@@ -27,7 +27,7 @@ async function main(){
       const context=AeroCalculatorBridge.contextFor('ICN','NRT');
       return AeroCalculatorPlatform.getRows(context,{airline:'all',baseMonth:'2026-11',targetMonth:'2026-12'}).map(r=>({code:r.code,base:r.base,target:r.target,comparison:r.comparison}));
     });
-    assert.deepEqual(december.filter(r=>r.target).map(r=>r.code).sort(),['7C','BX','KE','LJ','OZ','RS','TW','ZE'],'only the eight verified December notices enter the calculator');
+    assert.deepEqual(december.filter(r=>r.target).map(r=>r.code).sort(),['7C','BX','KE','LJ','OZ','RS','TW','YP','ZE'],'only the nine verified December notices enter the calculator');
     const decemberRS=december.find(r=>r.code==='RS');assert.equal(decemberRS.target.amount,73600);assert.equal(decemberRS.target.direction,'one_way');
     const decemberTW=december.find(r=>r.code==='TW');assert.equal(decemberTW.base.amount,76000);assert.equal(decemberTW.target.amount,69600);assert.equal(decemberTW.target.currency,'KRW');assert.equal(decemberTW.comparison.valid,true);assert.equal(decemberTW.comparison.difference,-6400);assert.equal(decemberTW.target.effectiveTo,'2026-12-31');
     for(const [code,current,next] of [['RS',73600,49300],['TW',69600,46600]]){
@@ -45,8 +45,8 @@ async function main(){
     assert.equal(decemberKE.base.amount,76000);assert.equal(decemberKE.target.amount,69500);assert.equal(decemberKE.comparison.difference,-6500);assert.equal(decemberKE.comparison.valid,true);
     assert.equal(decemberOZ.base.amount,92200);assert.equal(decemberOZ.target.amount,84300);assert.equal(decemberOZ.comparison.difference,-7900);assert.equal(decemberOZ.comparison.valid,true);
     assert.equal(decemberKE.target.effectiveTo,'2026-12-31');assert.equal(decemberOZ.target.effectiveFrom,'2026-12-01');assert.equal(decemberOZ.target.effectiveTo,'2026-12-16','Asiana is never expanded to a whole-month rate');
-    for(const result of december.filter(r=>!['7C','BX','KE','LJ','OZ','RS','TW','ZE'].includes(r.code))){assert.equal(result.target,null);assert.equal(result.comparison.valid,false);}
-    assert.equal(await page.locator('#savingBestJune').innerText(),'KRW 69,500 / USD 50','December minima stay separate by original currency');
+    for(const result of december.filter(r=>!['7C','BX','KE','LJ','OZ','RS','TW','YP','ZE'].includes(r.code))){assert.equal(result.target,null);assert.equal(result.comparison.valid,false);}
+    assert.equal(await page.locator('#savingBestJune').innerText(),'KRW 69,500 / USD 50','December issuance-based minima stay separate by original currency');
     for(const language of ['ko','en','ja','zh','fr','de']){
       await page.evaluate(language=>{setCurrentLang(language);applyLanguage();AeroCalculatorBridge.update();},language);
       assert.equal(await page.locator('#savingBaseMonth').inputValue(),'2026-11');assert.equal(await page.locator('#savingTargetMonth').inputValue(),'2026-12');
@@ -112,8 +112,8 @@ async function main(){
     }
     await checkChangedFeed(false);await checkChangedFeed(true);
     const home=await context.newPage();await home.goto(base+'/index.html');await home.waitForFunction(()=>window.OFFICIAL_ROUTE_MAP && OFFICIAL_ROUTE_MAP.BX['PUS-UBN'] && document.getElementById('destSelect').querySelector('option[value="UBN"]'));
-    const comparisons=await home.evaluate(()=>['KE','LJ','ZE','RS','TW','7C','BX'].flatMap(code=>
-      AeroSourceTrust.getNotice(code,'2027-01').routesByGroup.flat().map(pair=>{
+    const comparisons=await home.evaluate(()=>['KE','LJ','ZE','RS','TW','7C','BX','YP'].flatMap(code=>
+      AeroSourceTrust.getComparisonNotice(code,'2027-01').routesByGroup.flat().map(pair=>{
         const [dep,arr]=pair.split('-');
         if(!document.querySelector('#destSelect option[value="'+arr+'"]'))throw Error('missing destination '+arr);
         const row=renderHomeMonthComparison({dep,arr}).find(r=>r.code===code);
@@ -125,8 +125,8 @@ async function main(){
       return {code,pair,dec:row.base?.amount,jan:row.target.amount,diff:row.comparison.difference};
     }),comparisons);
     assert.deepEqual(calculator,comparisons,'home and calculator agree on every January route, including missing baselines');
-    assert.equal(comparisons.length,376);
-    assert.equal(comparisons.filter(x=>x.diff!==undefined).length,362);
+    assert.equal(comparisons.length,387);
+    assert.equal(comparisons.filter(x=>x.diff!==undefined).length,373);
     await home.locator('#originAirportInput').fill('PUS');await home.locator('#destAirportInput').fill('UBN');await home.locator('#searchBtn').click();
     await home.locator('#routeArchive > summary').click();
     const homeBx=home.locator('#cardsGrid .al-card').filter({has:home.locator('a[href*="noticeDetail?id=4407"]')});

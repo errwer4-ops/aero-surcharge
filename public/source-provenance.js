@@ -1983,6 +1983,150 @@
     "method": "official_notice_browser_table_and_list_date",
     "sha256": "d1fe5623ce1118404be748af251c2965bf929cf2de80191d89616750e41ed99b"
   }
+},
+{
+  "airline": "YP",
+  "month": "2026.12",
+  "status": "source_reconciled",
+  "sourceUrl": "https://www.airpremia.com/a/ko/customer/notice/821",
+  "currency": "USD",
+  "direction": "one_way",
+  "departureCountry": "KR",
+  "publishedAt": "2026-11-24T15:00:34+09:00",
+  "effectiveFrom": "2026-12-01",
+  "effectiveTo": "2026-12-31",
+  "sourceVerifiedAt": "2026-12-30T00:12:56.304Z",
+  "applicationBasis": "payment_date",
+  "conversionBasis": "ticketing_date",
+  "bands": [
+    "~999",
+    "1000~1499",
+    "2000~2499",
+    "4000~4999",
+    "5000~6499",
+    "6500~"
+  ],
+  "amounts": [
+    45,
+    59,
+    99,
+    173,
+    218,
+    273
+  ],
+  "routesByGroup": [
+    [
+      "ICN-NRT",
+      "ICN-CTS",
+      "ICN-NGB"
+    ],
+    [
+      "ICN-HKG"
+    ],
+    [
+      "ICN-SGN",
+      "ICN-BKK"
+    ],
+    [
+      "ICN-HNL"
+    ],
+    [
+      "ICN-LAX",
+      "ICN-SFO"
+    ],
+    [
+      "ICN-IAD",
+      "ICN-EWR"
+    ]
+  ],
+  "displayBandIndices": [
+    0,
+    1,
+    null,
+    2,
+    3,
+    4,
+    5
+  ],
+  "evidence": {
+    "id": "YP-2026.12",
+    "file": "docs/review-evidence/20261230-yp.json",
+    "sha256": "72dbc65b940488fdadae49b27bfb89d43351b43065faeab8df78b56e875a2451",
+    "hashEncoding": "utf8_lf",
+    "method": "official_notice_browser_table_and_list_date"
+  }
+},
+{
+  "airline": "YP",
+  "month": "2027.01",
+  "status": "source_reconciled",
+  "sourceUrl": "https://www.airpremia.com/a/ko/customer/notice/837",
+  "currency": "USD",
+  "direction": "one_way",
+  "departureCountry": "KR",
+  "publishedAt": "2026-12-29T15:30:34+09:00",
+  "effectiveFrom": "2027-01-01",
+  "effectiveTo": "2027-01-31",
+  "sourceVerifiedAt": "2026-12-30T00:12:56.304Z",
+  "applicationBasis": "payment_date",
+  "conversionBasis": "ticketing_date",
+  "bands": [
+    "~999",
+    "1000~1499",
+    "2000~2499",
+    "4000~4999",
+    "5000~6499",
+    "6500~"
+  ],
+  "amounts": [
+    30,
+    40,
+    66,
+    116,
+    146,
+    182
+  ],
+  "routesByGroup": [
+    [
+      "ICN-NRT",
+      "ICN-CTS",
+      "ICN-NGB"
+    ],
+    [
+      "ICN-HKG"
+    ],
+    [
+      "ICN-SGN",
+      "ICN-BKK"
+    ],
+    [
+      "ICN-HNL"
+    ],
+    [
+      "ICN-LAX",
+      "ICN-SFO"
+    ],
+    [
+      "ICN-IAD",
+      "ICN-EWR"
+    ]
+  ],
+  "displayBandIndices": [
+    0,
+    1,
+    null,
+    2,
+    3,
+    4,
+    5
+  ],
+  "evidence": {
+    "id": "YP-2027.01",
+    "file": "docs/review-evidence/20261230-yp.json",
+    "sha256": "72dbc65b940488fdadae49b27bfb89d43351b43065faeab8df78b56e875a2451",
+    "hashEncoding": "utf8_lf",
+    "method": "official_notice_browser_table_and_list_date"
+  }
 }
 ]; // REVIEWED_MANIFEST
   function freeze(value) { if (value && typeof value === 'object') { Object.keys(value).forEach(function (key) { freeze(value[key]); }); Object.freeze(value); } return value; }
@@ -1999,14 +2143,20 @@
       return url.href;
     } catch (_) { return null; }
   }
+  // The legacy lookup is strictly for ticket issuance. Payment schedules are opt-in.
   function getNotice(airline, targetMonth) {
+    var entry = getComparisonNotice(airline, targetMonth);
+    return entry && entry.applicationBasis === 'payment_date' ? null : entry;
+  }
+  function getComparisonNotice(airline, targetMonth) {
     return manifest.find(function (entry) { return entry.airline === airline && entry.month === month(targetMonth); }) || null;
   }
   function unresolved(reason) { return { status:'unresolved', sourceVerificationStatus:'unresolved', sourceVerifiedAt:null, reason:reason }; }
   function reconcile(record, requireRoute) {
     record = record || {};
     if (record.status === 'forecast' || record.dataStatus === 'forecast' || /forecast|prediction/.test(record.sourceType || '')) return unresolved('forecast_is_not_a_notice');
-    var entry = getNotice(record.airline, record.month);
+    var entry = getComparisonNotice(record.airline, record.month);
+    if (entry && entry.applicationBasis === 'payment_date' && (record.applicationBasis !== entry.applicationBasis || record.conversionBasis !== entry.conversionBasis)) return unresolved('payment_conditions_missing');
     if (!entry) return unresolved('reviewed_source_missing');
     if (entry.status !== 'source_reconciled') return unresolved('source_review_pending');
     if (!urlKey(record.sourceUrl) || urlKey(record.sourceUrl) !== urlKey(entry.sourceUrl)) return unresolved('source_notice_mismatch');
@@ -2049,5 +2199,14 @@
     });
     return { verified:verified, pending:pending, verifiedCount:verified.length, pendingCount:pending.length };
   }
-  return freeze({ version:'1', evaluate:evaluate, evaluateNotice:evaluateNotice, getNotice:getNotice, summarize:summarize, manifest:manifest });
+  var paymentNotes = {
+  "ko": "에어프레미아(YP)는 결제일로 요율을 정하고 발권일 환율로 원화로 환산합니다.",
+  "en": "Air Premia (YP) uses the payment date for the rate and the ticket issue date for conversion to KRW.",
+  "ja": "エアプレミア（YP）は決済日で金額が決まり、発券日の為替レートでウォンに換算します。",
+  "zh": "普莱米娅航空（YP）按付款日确定费率，按出票日汇率折算韩元。",
+  "fr": "Chez Air Premia (YP), la date de paiement fixe le montant et le taux du jour d’émission sert à la conversion en KRW.",
+  "de": "Bei Air Premia (YP) zählt der Zahlungstag für den Zuschlag und der Ausstellungstag für den Wechselkurs in KRW."
+};
+  function paymentNote(lang) { return paymentNotes[lang] || paymentNotes.en; }
+  return freeze({ paymentNote:paymentNote, getComparisonNotice:getComparisonNotice, version:'1', evaluate:evaluate, evaluateNotice:evaluateNotice, getNotice:getNotice, summarize:summarize, manifest:manifest });
 });
