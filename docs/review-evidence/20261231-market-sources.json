@@ -1,0 +1,449 @@
+{
+  "cutoff": "2026-12-31T09:00:00+09:00",
+  "reviewedAt": "2026-12-31T00:07:23.517Z",
+  "webSources": [
+    "https://commodityscope.com/markets/jet-singapore-fob",
+    "https://www.imo.org/en/mediacentre/hottopics/pages/middle-east-highlighted-incidents.aspx",
+    "https://www.iea.org/reports/oil-market-report-december-2026",
+    "https://www.opec.org/press-releases.html",
+    "https://www.koreanair.com/contents/footer/customer-support/notice/2027/2701-infuel",
+    "https://www.airpremia.com/a/ko/customer/notice",
+    "https://www.airpremia.com/a/ko/customer/notice/821",
+    "https://www.airpremia.com/a/ko/customer/notice/837",
+    "https://www.airbusan.com/content/common/customercenter/noticeDetail?id=4442",
+    "https://www.airbusan.com/content/common/customercenter/noticeDetail?id=4431",
+    "https://www.ukmto.org/-/media/ukmto/products/20261229-ukmto_warning_279_26.pdf?rev=0a2db7c551c94303a03f6ac5969332c6"
+  ],
+  "review": "See report for dates and limits. HTTP receipts do not establish publication time or dynamic content.",
+  "receipts": [
+    {
+      "id": "iata",
+      "url": "https://www.iata.org/contentassets/9036deaf9c984009a3515fd6aa1c5e24/fuel_price_analysis.jpg",
+      "post": false,
+      "receivedAt": "2026-12-31T00:00:08.396Z",
+      "lastModified": "Sat, 26 Dec 2026 09:07:17 GMT",
+      "sha256": "1248532c659d430d83163f0daeb243abc2e09e0b898c50179f3f4136d4b93dc2"
+    },
+    {
+      "id": "imo",
+      "url": "https://www.imo.org/en/mediacentre/hottopics/pages/middle-east-highlighted-incidents.aspx",
+      "post": false,
+      "receivedAt": "2026-12-31T00:00:09.386Z",
+      "lastModified": null,
+      "sha256": "ac1f08aedb0634f05aef9d3769a2fe37ec62c02168f46a8d4d84f7173c4adf22"
+    },
+    {
+      "id": "windward",
+      "url": "https://insights.windward.ai/",
+      "post": false,
+      "receivedAt": "2026-12-31T00:00:09.176Z",
+      "lastModified": "Wed, 23 Dec 2026 20:49:22 GMT",
+      "sha256": "c18f60e9e946118f167c8004743fc2e944bc61ca872b2ed42f948e8ac4f3fdb3"
+    },
+    {
+      "id": "LJ",
+      "url": "https://www.hanjinsabre.com/Airlinegroup/BoardView/?CDA=LJ&TAB=3&BID=90147",
+      "post": false,
+      "receivedAt": "2026-12-31T00:00:08.523Z",
+      "lastModified": null,
+      "sha256": "fd0ea44b410bb4b904b85e03d14ae7e872b4e8fb22923d742e26a1a70e519110"
+    },
+    {
+      "id": "ZE",
+      "url": "https://www.hanjinsabre.com/Airlinemain/BoardView/?CDA=ZE&TAB=3&BID=90153",
+      "post": false,
+      "receivedAt": "2026-12-31T00:00:08.515Z",
+      "lastModified": null,
+      "sha256": "2d2c45b67db2b5c9df97a343855b831cd9eb202fee6eae818b58a6e48e5c2d4d"
+    },
+    {
+      "id": "TW",
+      "url": "https://www.trinityairways.com/app/customerCenter/notice/retrieve/12752",
+      "post": false,
+      "receivedAt": "2026-12-31T00:00:08.519Z",
+      "lastModified": null,
+      "sha256": "fa1d409431f2dc23afcc3a1bc484f3f01237a36c24cfc32708c2fa605d8aa0fe"
+    },
+    {
+      "id": "RS",
+      "url": "https://www.hanjinsabre.com/Airlinemain/Main/RS",
+      "post": false,
+      "receivedAt": "2026-12-31T00:00:08.520Z",
+      "lastModified": null,
+      "sha256": "cfbc90c6737b05a21ae3d61ac968578407500ff3549e7df440edfe4febee8db1"
+    },
+    {
+      "id": "ZE-table",
+      "url": "https://cdn.topasweb.com/topas-attach/board/editor/202611/202611171247168542590.png",
+      "post": false,
+      "receivedAt": "2026-12-31T00:00:08.388Z",
+      "lastModified": "Tue, 17 Nov 2026 03:47:17 GMT",
+      "sha256": "cc8692602dd609c256aa48f63ed75184be23b437b41aed3ccb3f7e1cd6a8bd56"
+    },
+    {
+      "id": "opec29",
+      "url": "https://www.opec.org/pr-detail/623-29-november-2026.html",
+      "post": false,
+      "receivedAt": "2026-12-31T00:00:09.557Z",
+      "lastModified": "Wed, 30 Dec 2026 15:55:45 GMT",
+      "sha256": "c68cbe39d39ed42deb8abbb54eb92a25bfd4cb6cce5587ec68d22ebb90d5f6ad"
+    },
+    {
+      "id": "opec42",
+      "url": "https://www.opec.org/pr-detail/628-29-november-2026.html",
+      "post": false,
+      "receivedAt": "2026-12-31T00:00:09.522Z",
+      "lastModified": "Wed, 30 Dec 2026 15:55:44 GMT",
+      "sha256": "f42233082ad8adccc8fe46e96ce582eb6c232fe6211b05280a9ce2e553d92cc2"
+    },
+    {
+      "id": "7C",
+      "url": "https://www.jejuair.net/ko/customerServiceCenter/noticeDetail.json",
+      "post": "0000000890",
+      "receivedAt": "2026-12-31T00:00:09.211Z",
+      "lastModified": null,
+      "sha256": "160315665570830493c1a75f89aa48ecc2b41d9f60a8bd932478da1cddb35d77"
+    },
+    {
+      "id": "RS-december",
+      "url": "https://www.hanjinsabre.com/Airlinemain/BoardView/?CDA=RS&TAB=3&BID=90302",
+      "post": false,
+      "receivedAt": "2026-12-31T00:00:08.517Z",
+      "lastModified": null,
+      "sha256": "b691fdce10650a2d19d5dde0bf078257c2d9b2171822c10c291744e676b04b78"
+    },
+    {
+      "id": "RS-table",
+      "url": "https://www.hanjinsabre.com/dext5editordata/2026/11/20261130_14001746_47468.png",
+      "post": false,
+      "receivedAt": "2026-12-31T00:00:08.604Z",
+      "lastModified": "Mon, 30 Nov 2026 05:00:17 GMT",
+      "sha256": "f3084a99f3327c34c2f9bdb3bc9a7d66c85cb53212a32c5a8493fc5762de3ae3"
+    },
+    {
+      "id": "mops",
+      "url": "https://mobile.newsis.com/view_amp.html?ar_id=NISX20261216_0003911460",
+      "post": false,
+      "receivedAt": "2026-12-31T00:00:08.527Z",
+      "lastModified": null,
+      "sha256": "d65a815a97d90eb2c4c2d870b453c88150f63bb34c227b3c86cd4bda90505f2d"
+    },
+    {
+      "id": "stage",
+      "url": "https://www.yna.co.kr/view/AKR20261216130200003",
+      "post": false,
+      "receivedAt": "2026-12-31T00:00:08.533Z",
+      "lastModified": null,
+      "sha256": "dfb82ea69416855ea2fb3bdd2527e38bc60c605e506bb92b9b6b607bc9117a72"
+    },
+    {
+      "id": "inventory",
+      "url": "https://www.eia.gov/petroleum/supply/weekly/archive/2026/2026_12_23/download/psw01.2.csv",
+      "post": false,
+      "receivedAt": "2026-12-31T00:00:08.667Z",
+      "lastModified": "Wed, 23 Dec 2026 16:53:28 GMT",
+      "sha256": "93d8e4ca15c3b36f1b215942ee0f7b1d5000d4a3bfa1ba25cfba6b87c813da85"
+    },
+    {
+      "id": "LJ-list",
+      "url": "https://www.hanjinsabre.com/Airlinemain/Main/LJ",
+      "post": false,
+      "receivedAt": "2026-12-31T00:00:08.677Z",
+      "lastModified": null,
+      "sha256": "7d47d31bb4a5681153182e13f6906c1eabbaf73024dea9f4ab54fa134d9ae3cc"
+    },
+    {
+      "id": "ZE-list",
+      "url": "https://www.hanjinsabre.com/Airlinemain/Main/ZE",
+      "post": false,
+      "receivedAt": "2026-12-31T00:00:08.551Z",
+      "lastModified": null,
+      "sha256": "91e64cce66e634b59da2830f4c278eeeb0b16a240ac233e17bc43c0e8a559daa"
+    },
+    {
+      "id": "BX-list",
+      "url": "https://www.hanjinsabre.com/Airlinemain/Main/BX",
+      "post": false,
+      "receivedAt": "2026-12-31T00:00:08.582Z",
+      "lastModified": null,
+      "sha256": "2bfa74cd5c97307eb6da758e5dcb0a36f02a15e749a6f18c2bbce5e91ef0c9f9"
+    },
+    {
+      "id": "7C-list",
+      "url": "https://www.hanjinsabre.com/Airlinemain/Main/7C",
+      "post": false,
+      "receivedAt": "2026-12-31T00:00:08.703Z",
+      "lastModified": null,
+      "sha256": "66570064f04862c4b880337b7e1418a53ca5be30dc9340231784830d4dfc003a"
+    },
+    {
+      "id": "TW-list",
+      "url": "https://www.hanjinsabre.com/Airlinemain/Main/TW",
+      "post": false,
+      "receivedAt": "2026-12-31T00:00:08.727Z",
+      "lastModified": null,
+      "sha256": "da08e7fbb62b0d4bd3b768bf6d20cf125bf2d9e51a7f03f10b5f3692c03f22f7"
+    },
+    {
+      "id": "YP-list",
+      "url": "https://www.hanjinsabre.com/Airlinemain/Main/YP",
+      "post": false,
+      "receivedAt": "2026-12-31T00:00:08.734Z",
+      "lastModified": null,
+      "sha256": "730cd7b98d1e7e73690beaa106b8079afb984d56fd3e450653d114d9b0b6d80b"
+    },
+    {
+      "id": "twList",
+      "url": "https://www.trinityairways.com/app/customerCenter/notice",
+      "post": false,
+      "receivedAt": "2026-12-31T00:00:08.601Z",
+      "lastModified": null,
+      "sha256": "dacf48155b4a3b103329879972c69916d7f06b9925cdfb48bacfd11808727cba"
+    },
+    {
+      "id": "LJ-jan",
+      "url": "https://www.hanjinsabre.com/Airlinemain/BoardView/?CDA=LJ&TAB=3&BID=90455",
+      "post": false,
+      "receivedAt": "2026-12-31T00:00:08.649Z",
+      "lastModified": null,
+      "sha256": "e987d58549af7def7235330713985fa303ed154f0332d8e7e2fa0fe43ec603b2"
+    },
+    {
+      "id": "ZE-jan",
+      "url": "https://www.hanjinsabre.com/Airlinemain/BoardView/?CDA=ZE&TAB=3&BID=90452",
+      "post": false,
+      "receivedAt": "2026-12-31T00:00:08.585Z",
+      "lastModified": null,
+      "sha256": "8a1727c39adbdfb8c8e3913a9b7215e54448f7b8d439bb2998962b42b9df61c5"
+    },
+    {
+      "id": "ZE-jan-table",
+      "url": "https://cdn.topasweb.com/topas-attach/board/editor/202612/202612161601435529926.png",
+      "post": false,
+      "receivedAt": "2026-12-31T00:00:08.466Z",
+      "lastModified": "Wed, 16 Dec 2026 07:01:44 GMT",
+      "sha256": "ccaa4c5e560a167c167321356d4de77d712af0219f331273c472769048b62235"
+    },
+    {
+      "id": "7C-page",
+      "url": "https://www.jejuair.net/ko/customerServiceCenter/notice.do?limit=25&pageNum=1",
+      "post": false,
+      "receivedAt": "2026-12-31T00:00:08.595Z",
+      "lastModified": null,
+      "sha256": "97a345bb1ea7811433ec82065a94971064b842ddfd46c82487511ee7d58d365e"
+    },
+    {
+      "id": "TW-gds",
+      "url": "https://www.hanjinsabre.com/Airlinemain/BoardView/?CDA=TW&TAB=3&BID=90481",
+      "post": false,
+      "receivedAt": "2026-12-31T00:00:08.554Z",
+      "lastModified": null,
+      "sha256": "6c6c74206e89f90522ada3e0d788715f5a7ea49a941b567fdec229644ce33c53"
+    },
+    {
+      "id": "TW-jan",
+      "url": "https://www.trinityairways.com/app/customerCenter/notice/retrieve/12763",
+      "post": false,
+      "receivedAt": "2026-12-31T00:00:08.700Z",
+      "lastModified": null,
+      "sha256": "34337f5be397eb1af29047a8bec3ee9b0354cc55f67a9b57db8bbcf1d5084a72"
+    },
+    {
+      "id": "twTable",
+      "url": "https://cdn.topasweb.com/topas-attach/board/editor/202612/202612181407240306656.png",
+      "post": false,
+      "receivedAt": "2026-12-31T00:00:08.497Z",
+      "lastModified": "Fri, 18 Dec 2026 05:07:25 GMT",
+      "sha256": "1a898bf2a43f4d7900ddfe4a63e0249e48792f0756e7b2c4defc8148eddaa58f"
+    },
+    {
+      "id": "twGroups",
+      "url": "https://cdn.topasweb.com/topas-attach/board/editor/202612/202612181405582945292.png",
+      "post": false,
+      "receivedAt": "2026-12-31T00:00:08.500Z",
+      "lastModified": "Fri, 18 Dec 2026 05:05:59 GMT",
+      "sha256": "d88bdc16134a6eae18cae4153e4bdce490064bc5f686ecd4a320a2fea1befec0"
+    },
+    {
+      "id": "rsMain",
+      "url": "https://flyairseoul.com/CW/ko/main.do",
+      "post": false,
+      "receivedAt": "2026-12-31T00:00:08.566Z",
+      "lastModified": null,
+      "sha256": "9d6f18b5f2fad44e86915cbc141020a1a5266763141dc2d217e1f1fc5b7b9a57"
+    },
+    {
+      "id": "rsPage",
+      "url": "https://flyairseoul.com/CW/ko/noticeList.do",
+      "post": false,
+      "receivedAt": "2026-12-31T00:00:08.562Z",
+      "lastModified": null,
+      "sha256": "9633d7667349800d41ec670757de644145cb895807c78c2e8b821cc1d14cf0de"
+    },
+    {
+      "id": "RS-jan",
+      "url": "https://flyairseoul.com/CW/ko/noticeContent.do?seq=11363&pageNo=1",
+      "post": false,
+      "receivedAt": "2026-12-31T00:00:08.531Z",
+      "lastModified": null,
+      "sha256": "38c9455305021f7a56e80852cb9222763812db99324b36654f734161380cbe6c"
+    },
+    {
+      "id": "RS-dec",
+      "url": "https://flyairseoul.com/CW/ko/noticeContent.do?seq=11283&pageNo=1",
+      "post": false,
+      "receivedAt": "2026-12-31T00:00:08.535Z",
+      "lastModified": null,
+      "sha256": "6d770570c8e9083136e55c7f6495cb1b7b5b4a39379d611d27d60c68419cb1b9"
+    },
+    {
+      "id": "rsRoutes",
+      "url": "https://flyairseoul.com/CW/ko/destinations_infor.do",
+      "post": false,
+      "receivedAt": "2026-12-31T00:00:08.538Z",
+      "lastModified": null,
+      "sha256": "a69ecafaff18e16c4ee1764f350672df69b3805997c1b2afb25dce2e91e0e4ea"
+    },
+    {
+      "id": "iataPage",
+      "url": "https://www.iata.org/en/publications/economics/fuel-monitor/",
+      "receivedAt": "2026-12-31T00:00:09.506Z",
+      "lastModified": null,
+      "sha256": "c17d274bb1c95fbdef8cd4f3339fe6afbd0ce312bb976d556b4a307a653cfdeb"
+    },
+    {
+      "id": "7C-jan",
+      "url": "https://www.jejuair.net/ko/customerServiceCenter/noticeDetail.json",
+      "post": "0000000909",
+      "receivedAt": "2026-12-31T00:00:09.235Z",
+      "lastModified": null,
+      "sha256": "2811af853845e5934bed92cc1f7807f75fde88a3804bd236c3032249c3d7ee2f"
+    },
+    {
+      "id": "7C-public",
+      "url": "https://www.jejuair.net/ko/customerServiceCenter/noticeDetail.do?billboardNo=0000000909&pageNum=1",
+      "receivedAt": "2026-12-31T00:00:08.573Z",
+      "lastModified": null,
+      "sha256": "c47f95969804aed62e4f670bd91266a47aa94f5fc0450a6566ac0ea08a9a23bc"
+    },
+    {
+      "id": "invBefore",
+      "url": "https://www.eia.gov/petroleum/supply/weekly/archive/2026/2026_12_16/download/psw01.2.csv",
+      "receivedAt": "2026-12-31T00:00:08.747Z",
+      "lastModified": "Wed, 16 Dec 2026 16:04:32 GMT",
+      "sha256": "3c960f93f7691f82ef4857d573a9eef6895fc5c8e792f04abdb80b4457ce781e"
+    },
+    {
+      "id": "wire",
+      "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4451304",
+      "receivedAt": "2026-12-31T00:00:08.592Z",
+      "lastModified": null,
+      "sha256": "cd4291517d48c0698456bc1d4109c87227adba41b4352ecc0ca6b775a2e21dc9"
+    },
+    {
+      "id": "xinhua",
+      "url": "https://www1.xinhuanet.com/fortune/20261225/e2a56edebfe94022a18060c639d67694/c.html",
+      "receivedAt": "2026-12-31T00:00:09.204Z",
+      "lastModified": null,
+      "sha256": "01f9a7f18047a8b885731f53d080585a65f0497eb2b5f160b2ab50dca5bed686"
+    },
+    {
+      "id": "wire28",
+      "url": "https://www.rigzone.com/news/wire/crude_falls_as_stronger_dollar_limits_gains-28-dec-2026-185416-article/",
+      "receivedAt": "2026-12-31T00:00:10.481Z",
+      "lastModified": "Tue, 29 Dec 2026 6:0:0 GMT",
+      "sha256": "98954cca33dfdc1063e5236678f6ee186e52ed1f9fdcc03a0ddb84cacf507233"
+    },
+    {
+      "id": "fx28",
+      "url": "https://www.yna.co.kr/view/AKR20261228117300002",
+      "receivedAt": "2026-12-31T00:00:08.537Z",
+      "lastModified": null,
+      "sha256": "59941045bac2e90a49e6d6657501fe90aa67042d4053513a41f853ea26cd69a6"
+    },
+    {
+      "id": "fx25",
+      "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4451335",
+      "receivedAt": "2026-12-31T00:00:08.606Z",
+      "lastModified": null,
+      "sha256": "7a8e4b3b7098dd6fbc143e141cd2b36bb2b599947230b5bbbad79f7e09401810"
+    },
+    {
+      "id": "sea28",
+      "url": "https://www.seanews.com.tr/article/one-injured-as-bulker-ocean-freedom-sustains-damage-in-hormuz",
+      "receivedAt": "2026-12-31T00:00:10.410Z",
+      "lastModified": null,
+      "sha256": "226924e0374be72a87c8ba164a97c6a303b4612ac0874d0b28f6a8755c889a9a"
+    },
+    {
+      "id": "fx28b",
+      "url": "https://prod.biz.chosun.com/policy/policy_sub/2026/12/28/LUZ35FVDA5FMPP462EBVISLS7A/",
+      "receivedAt": "2026-12-31T00:00:11.738Z",
+      "lastModified": "Thu, 31 Dec 2026 00:00:11 GMT",
+      "sha256": "161a46a31b0bbf5e889cb83997444a407dfe46f99f58651ee026e25b4aaf5619"
+    },
+    {
+      "id": "xin28",
+      "url": "https://www.news.cn/20261229/c1531fc3448b4ef299fd829ee32ced4a/c.html",
+      "receivedAt": "2026-12-31T00:00:09.703Z",
+      "lastModified": null,
+      "sha256": "132c7a34b6a97dc6ac8397e85c83f57ef5889e7f6a19e3bcf7f4d4904151758c"
+    },
+    {
+      "id": "xin29",
+      "url": "https://www.news.cn/20261230/b0f35094f8ec4eab97f900ba12255d88/c.html",
+      "receivedAt": "2026-12-31T00:00:09.650Z",
+      "lastModified": null,
+      "sha256": "73e33e8e9d8ea5c515c741dce354bb33da92393d45ce8c2ebe7e94fb6baab14c"
+    },
+    {
+      "id": "wire29",
+      "url": "https://www.rigzone.com/news/wire/oil_falls_as_middle_east_crude_flows_hold-29-dec-2026-185427-article/",
+      "receivedAt": "2026-12-31T00:00:09.868Z",
+      "lastModified": "Tue, 29 Dec 2026 6:0:0 GMT",
+      "sha256": "c087a3e3e179fb747c55c683837142bcbca8a6ac2298bc12255848bc0f47ea8c"
+    },
+    {
+      "id": "fx29",
+      "url": "https://www.yna.co.kr/view/AKR20261229131400002",
+      "receivedAt": "2026-12-31T00:00:08.839Z",
+      "lastModified": null,
+      "sha256": "1215ff604abce5584d2e5b083f54eadb7b2141ae266575342de86bcf089889a9"
+    },
+    {
+      "id": "sea29",
+      "url": "https://www.bairdmaritime.com/amp/story/security/incidents/acts-of-war/strait-hormuz-vessels-projectile-strikes",
+      "receivedAt": "2026-12-31T00:00:09.072Z",
+      "lastModified": null,
+      "sha256": "bf44a218619f2b8936763a31148f811f780d6c9f60fc0729e5376683843f90c8"
+    },
+    {
+      "id": "eia30",
+      "url": "https://www.eia.gov/petroleum/supply/weekly/archive/2026/2026_12_30/download/psw01.2.csv",
+      "receivedAt": "2026-12-31T00:00:09.138Z",
+      "lastModified": "Wed, 30 Dec 2026 16:06:46 GMT",
+      "sha256": "88debb673dd4ff901d533530555b7d8486a97d7e0fd6607b86c187294de41d98"
+    },
+    {
+      "id": "fx30",
+      "url": "https://www.yna.co.kr/view/AKR20261230139800002",
+      "receivedAt": "2026-12-31T00:01:18.819Z",
+      "lastModified": null,
+      "sha256": "47ed88d07d5d9b3b094882b6b01246bb3c19aa0710271cc3e3b6d9a51d6c2ce0"
+    },
+    {
+      "id": "xin30",
+      "url": "https://www.news.cn/20261231/7467dbb9b87e443fad91120fcf411ee5/c.html",
+      "receivedAt": "2026-12-31T00:01:19.875Z",
+      "lastModified": null,
+      "sha256": "88a1b116c96a2fbb7dbfc7195a5c779a749335263651653b773795a9b1abb773"
+    },
+    {
+      "id": "wire30",
+      "url": "https://live.euronext.com/en/financial-news/oil-down-3-us-inventories-rise-prices-still-sharply-year",
+      "receivedAt": "2026-12-31T00:01:19.205Z",
+      "lastModified": "Wed, 30 Dec 2026 19:50:54 GMT",
+      "sha256": "579cbc158a9f215a0c70747ebd7a2d0c9e515c5f7d31c0c0fed1ff17bd03fdec"
+    }
+  ]
+}
