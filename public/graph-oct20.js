@@ -395,7 +395,7 @@
       var rateNote=typeof rate==='number'&&Number.isFinite(rate)&&rate>0?' '+graphLabels[lang][4]+': 1 USD = '+(1/rate).toLocaleString('en-US',{maximumFractionDigits:2})+' KRW. '+graphLabels[lang][5]:'';
       if(copy)Object.assign(p,{desc:copy.summary,sub:copy.short,notice:copy.summary,intro:copy.period,card1Body:t[5],note:t[5]+rateNote,table:copy.period+' '+t[4],faq1:copy.summary,pending:missing[lang]});
       var d=decemberCopy[lang];
-      Object.assign(p,{title:d.title,h1:d.h1,desc:window.I18N[lang]['graph.interface.intro']+' '+janLabels[lang][3]+' '+d.summary,sub:d.summary,notice:d.summary,intro:d.period,
+      Object.assign(p,{title:d.title,h1:d.h1,desc:window.I18N[lang]['graph.interface.intro']+' '+janLabels[lang][3]+' '+d.summary,sub:({"ko":"1월 8개사 적용 · 에어프레미아는 결제일 기준. 아시아나 12월 공시는 16일 발권분까지입니다.","en":"January covers eight carriers. Air Premia uses payment date. Asiana covered tickets issued through 16 December.","ja":"1月は8社。エアプレミアは決済日基準。アシアナの12月分は16日発券まで。","zh":"1月共8家。Air Premia 按付款日，韩亚12月公告适用至16日出票。","fr":"Janvier couvre huit compagnies. Air Premia retient le paiement. Asiana couvrait les émissions jusqu’au 16 décembre.","de":"Januar umfasst acht Airlines. Bei Air Premia zählt die Zahlung. Asiana galt bis zur Ausstellung am 16. Dezember."})[lang],notice:d.summary,intro:d.period,
         answerTitle:d.answerTitle,answerBody:d.answerBody,card1:d.h1,card1Body:d.note,card2:d.answerTitle,card2Body:d.answerBody,
         note:d.note+rateNote,table:d.period+' '+d.answerBody,faq1:janLabels[lang][3]+' '+d.summary+' '+d.period,faqQ:d.answerTitle,faqA:d.answerBody,
         related:d.answerTitle,change:d.compare.replace('{previous}',novemberCopy[lang][8]).replace('{current}',d.thDec)});

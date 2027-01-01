@@ -171,11 +171,11 @@
     Object.keys(text).forEach(function(lang){
       var c=text[lang],period=api&&typeof api.copy==='function'?api.copy(lang,now):null;
       var nextLabel=period&&period.nextLabel||c.nextMonthLabel;
-      c.line1=period&&period.summary||c.statusFallback;
+      c.line1=period&&(period.homeSummary||period.summary)||c.statusFallback;
       if(state&&state.currentMonth==='2026-12'&&window.AeroDecemberView&&window.AeroDecemberView.isVerified())c.line1=({ko:'12월 공시는 현재 적용 중입니다. 공시표에서 항공사별 발권기간과 원통화를 확인하세요. 아시아나는 12월 16일까지, 에어프레미아는 결제일 기준입니다. 아래 11월 카드는 과거 기록입니다.',en:'December notices now apply. Check each airline’s issuance period and original currency in the notice tables. Asiana ends December 16; Air Premia uses payment date. November cards below are archived.',ja:'12月公示を現在適用中です。公示表の発券期間と元通貨を確認してください。アシアナは16日まで、エアプレミアは決済日基準。下の11月カードは過去記録です。',zh:'12月公告当前适用，请查看各航司出票期间和原币种。韩亚截至16日，Air Premia按付款日。下方11月卡片为历史记录。',fr:'Les avis de décembre s’appliquent : vérifiez période d’émission et devise. Asiana jusqu’au 16 ; Air Premia selon le paiement. Les cartes de novembre ci-dessous sont archivées.',de:'Dezember-Mitteilungen gelten: Ausstellungszeitraum und Originalwährung prüfen. Asiana bis zum 16.; Air Premia nach Zahlungstag. November-Karten darunter sind archiviert.'})[lang];
       c.s3=hasNextNotice?c.reflected:nextLabel+' · '+c.waitLabel;
       // A calendar rollover must not relabel the existing forecast as a new one.
-      var targetLabel=hasNextForecast?new Intl.DateTimeFormat(lang,{year:'numeric',month:'long',timeZone:'UTC'}).format(new Date(market.forecastTargetMonth+'-01T00:00:00Z')):'';
+      var targetLabel=state&&state.currentMonth==='2026-12'&&market.forecastTargetMonth==='2027-02'?nextLabel:hasNextForecast?new Intl.DateTimeFormat(lang,{year:'numeric',month:'long',timeZone:'UTC'}).format(new Date(market.forecastTargetMonth+'-01T00:00:00Z')):'';
       c.quick2=(hasNextForecast?targetLabel+' ':'')+c.forecastLabel.replace(/^—\s*/, '');
       c.quick2d=hasNextForecast?c.quickForecastDesc:c.statusFallback;
       var announced=window.AeroDecemberNotices;
@@ -185,6 +185,9 @@
       if(state&&state.nextMonth==='2027-01'&&window.AeroSourceTrust&&window.AeroSourceTrust.getNotice('KE','2027-01')){
         c.s3='2026.12 → 2027.01';
         c.quick2d=({ko:'1월 공시 확인 항공사와 발권월별 차이',en:'January notices and ticketing month differences',ja:'1月の公示と発券月別の差額',zh:'1月公告及出票月差额',fr:'Avis de janvier et écarts selon le mois d’émission',de:'Januar-Mitteilungen und Monatsvergleich'})[lang];
+      }
+      if(state&&state.currentMonth==='2027-01'&&market.forecastTargetMonth==='2027-02'){
+        c.quick2d={"ko":"2월 산정 중 · 단계와 금액 미확정","en":"February rates and tier still pending","ja":"2月分は算定中・段階と金額は未確定","zh":"2月仍在计算中，档位和金额未定","fr":"Février en cours de calcul, palier et montants à confirmer","de":"Februar in Berechnung, Stufe und Beträge noch offen"}[lang];
       }
       // Keep the relation available to renderers without rewriting stored data.
       c.noticeRelation=state&&state.relation||'archive';

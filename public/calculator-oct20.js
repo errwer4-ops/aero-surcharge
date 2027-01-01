@@ -186,6 +186,14 @@
   (window.NOVEMBER_2026_OFFICIAL_NOTICES||[]).forEach(function(n){noticeLinks[n.code.toLowerCase()]=n.url;});
   Object.keys(base).forEach(function(lang){
     var p=base[lang];
+    p.alert={
+      ko:'1월 공시 8개사 중 7개사는 발권일, 에어프레미아는 결제일 기준입니다. 결제 전에 공시와 예약 화면을 확인하세요.',
+      en:'Seven carriers use the ticket issue date for January rates. Air Premia uses the payment date. Check the notice and booking screen before paying.',
+      ja:'1月分は7社が発券日、エアプレミアは決済日が基準です。決済前に公式案内と予約画面をご確認ください。',
+      zh:'1月费率中，7家航司按出票日，Air Premia 按付款日。付款前请核对公告和预订页面。',
+      fr:'Pour janvier, sept compagnies retiennent la date d’émission et Air Premia celle du paiement. Vérifiez l’avis et la réservation avant de payer.',
+      de:'Im Januar zählt bei sieben Airlines der Ausstellungstag, bei Air Premia der Zahlungstag. Prüfen Sie vor der Zahlung die Mitteilung und die Buchung.'
+    }[lang];
     var values={'calc.metaTitle':p.title,'calc.metaDesc':p.desc,'calc.pageSub':p.sub,'calc.h1':p.h1,'calc.notice':p.notice,'calc.alert':p.alert,'calc.intro':p.intro,'calc.answer.title':p.answerTitle,'calc.answer.body':p.answerBody,'calc.card3.body':p.answerBody,'calc.readiness.title':p.readyTitle,'calc.readiness.badge':p.readyBadge,'calc.readiness.body':p.readyBody,'calc.readiness.link':p.readyLink,'calc.related.june':p.readyLink,'calc.related.may':p.readyLink,'calc.faq.july.title':p.faqTitle,'calc.faq.july.body':p.faqBody};
     Object.keys(noticeLinks).forEach(function(code){
       var key='calc.official.item.'+code,oldValue=(window.I18N[lang]||{})[key]||'';
@@ -298,6 +306,7 @@
       }
     }
     var faqAnswers=document.querySelectorAll('#calculatorFaq .faq-a');
+    if(faqAnswers[4] && base[lang()])faqAnswers[4].textContent=base[lang()].alert;
     if(faqAnswers[0])faqAnswers[0].textContent=periodNotes[lang()]||periodNotes.en;
     if(window.AeroCalculatorPlatform)window.AeroCalculatorPlatform.refreshSurface();
     var faqItems=Array.from(document.querySelectorAll('#calculatorFaq .faq-item')).map(function(el){var q=el.querySelector('.faq-q'),a=el.querySelector('.faq-a');return q&&a?{'@type':'Question',name:q.textContent,acceptedAnswer:{'@type':'Answer',text:a.textContent}}:null;}).filter(Boolean);

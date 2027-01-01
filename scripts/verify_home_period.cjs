@@ -53,7 +53,7 @@ async function main(){
     const staticContext=await context({javaScriptEnabled:false}),staticPage=await staticContext.newPage();
     await staticPage.goto(origin+'/');const initial=await content(staticPage);assertHome(initial,'JavaScript disabled');
     assert.equal(initial.states.filter(s=>s==='11월 과거 공시').length,9,'initial nine published November notices');
-    assert.match(initial.summary,/12월 공시는 현재 적용 중/);assert.match(initial.summary,/11월 카드는 과거 기록/);
+    assert.match(initial.summary,/1월 공시는 현재 적용 중/);assert.match(initial.summary,/2월은 산정 중/);assert.match(initial.summary,/11월 카드는 과거 기록/);
     await staticPage.screenshot({path:path.join(out,'initial-no-javascript.png'),fullPage:true});
     results.push({case:'initial-no-javascript',intro:initial.intro,summary:initial.summary,ypLink:initial.ypLink});await staticContext.close();
 
@@ -94,15 +94,15 @@ async function main(){
       await page.clock.setFixedTime(new Date(after));await page.evaluate(()=>window.dispatchEvent(new Event('focus')));await page.waitForTimeout(4500);
       const state=await page.evaluate(()=>AeroNoticePeriod.state()),view=await content(page);
       assert.equal(state.currentMonth,current);assert.equal(state.nextMonth,next);assert.equal(state.relation,relation);assert.equal(state.noticeMonth,'2026-11');assert.equal(state.verifiedCount,9);
-      if(current==='2026-12')assert.match(view.summary,/12월 공시는 현재 적용 중/,'verified December notices apply');else assert.equal(view.summary,await page.evaluate(()=>AeroNoticePeriod.copy('ko').summary),'visible summary follows Korea month boundary');
+      if(current==='2026-12')assert.match(view.summary,/12월 공시는 현재 적용 중/,'verified December notices apply');else assert.equal(view.summary,await page.evaluate(()=>{const copy=AeroNoticePeriod.copy('ko');return AeroNoticePeriod.state().currentMonth==='2027-01'?copy.homeSummary:copy.summary;}),'visible summary follows Korea month boundary');
       assert.equal(await page.evaluate(()=>JSON.stringify(NOVEMBER_2026_OFFICIAL_NOTICES)),original,'clock change does not modify reviewed data');
       assert.equal(state.sourceVerifiedAt,'2026-10-29T07:54:00+09:00','clock does not renew source verification');
       if(relation==='archive'){
-        if(current==='2026-12')assert.match(view.summary,/11월 카드는 과거 기록/);else {assert.match(view.summary,/자료 확인 대기/);assert.match(view.summary,/11월 공시는 과거 기록/);}
+        if(current==='2027-01'){assert.match(view.summary,/1월 공시는 현재 적용 중/);assert.match(view.summary,/에어프레미아는 결제일/);assert.match(view.summary,/11월 카드는 과거 기록/);}else if(current==='2026-12')assert.match(view.summary,/11월 카드는 과거 기록/);else {assert.match(view.summary,/자료 확인 대기/);assert.match(view.summary,/11월 공시는 과거 기록/);}
         assert.doesNotMatch(view.body,/11월 발권분 현재 적용|11월 현재 공시/,'old November notices cannot become current future data');
         assert.equal(await page.evaluate(()=>AeroHomePlatform.landingState('YP').current.status),'missing','unsupported month has no current amount');
         if(state.nextMonth==='2027-01')assert.match(view.forecastLabel,/2027년 1월.*전망/,'reviewed January outlook stays separate from archived November rates');
-        else {assert.equal(view.forecastLabel,'유류할증료 전망','no invented February outlook');assert.doesNotMatch(view.forecastLabel,/2월/);}
+        else if(state.nextMonth==='2027-02'){assert.match(view.forecastLabel,/2027년 2월.*전망/);assert.equal(await page.evaluate(()=>AERO_MARKET_NUMBERS_LATEST.februaryStageEstimate),null);}else {assert.equal(view.forecastLabel,'유류할증료 전망','no invented outlook');}
       }
       assert.deepEqual(errors,[],after+' console exceptions');results.push({case:'KST boundary',before,after,state,summary:view.summary,beforeSignal:beforeView.nextSignal,forecastLabel:view.forecastLabel});await ctx.close();
     }

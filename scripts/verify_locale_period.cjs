@@ -63,6 +63,12 @@ async function main(){
           assert.doesNotMatch(text,archive[lang]);
         }
         assert(await page.locator('#jejuJanuary').isVisible());
+      }else if(date==='2026-12-31T15:00:00Z'){
+        const january={ko:/1월 요율 적용 중.*11월 공시 기록/,en:/January 2027 rates in effect.*November 2026 archive/,ja:/1月分を適用中.*11月の記録/,zh:/1月费率生效.*11月存档/,fr:/janvier 2027 en vigueur.*novembre 2026/,de:/Januar 2027 gelten.*November 2026/};
+        for(const text of [subline,description]){
+          assert.match(text,january[lang],name+' '+lang+' '+text);
+          assert.doesNotMatch(text,archive[lang]);
+        }
       }else{
         assert.match(subline,expected[lang],name+' '+lang+' '+date);
         assert.match(description,expected[lang],name+' metadata follows period');
